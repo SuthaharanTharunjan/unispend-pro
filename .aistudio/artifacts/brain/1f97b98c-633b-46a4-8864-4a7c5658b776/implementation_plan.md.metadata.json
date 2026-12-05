@@ -1,6 +1,6 @@
 {
-  "summary": "Revised plan incorporating fixes for mobile typography hierarchy, existing Gist balance corruption on new devices, clean multi-account switching via GitHub Token/Gist ID without data mixing, the 2-strip PC desktop header, full bug audit, and repository cleanup with README.",
-  "updatedAt": "2026-12-05T17:43:40.992344680Z",
+  "summary": "Plan for redesigning the UniSpend Pro desktop header into a unified 1-row 3-zone command bar, adding sliding tab indicator + directional slide-fade tab transitions on PC and mobile, introducing Stark Arc HUD and Cyberpunk Neon themes (Dark & Light), fixing the mobile Safe Sync / Load / Merge controls visibility and sheet scrolling, and calibrating mobile text (down from 8/10 to ~6.5-7/10 keeping icon size) and PC scale (up from 7/10 to 8/10 for text and icons).",
+  "updatedAt": "2026-12-05T18:21:20.262629221Z",
   "requestFeedback": true,
   "userFacing": true
 }
