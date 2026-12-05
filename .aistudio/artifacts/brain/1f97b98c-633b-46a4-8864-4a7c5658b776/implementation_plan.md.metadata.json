@@ -1,6 +1,6 @@
 {
-  "summary": "Revised plan keeping clean, maintainable separated files (HTML + CSS + JS) that work directly on both PC double-click (file://) and GitHub Pages without requiring a single giant HTML file or Node.js to run.",
-  "updatedAt": "2026-12-05T16:31:03.972434736Z",
+  "summary": "Revised plan for a single self-contained, fast mobile-optimized index.html fixing top-header right-edge clipping on mobile screens, pruning unused icon CSS for fast loading, and ensuring full compatibility with Brave, PC double-click, and GitHub Pages.",
+  "updatedAt": "2026-12-05T16:57:57.447082919Z",
   "requestFeedback": true,
   "userFacing": true
 }

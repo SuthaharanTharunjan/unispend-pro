@@ -1,64 +1,8 @@
-import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
-import fs from 'fs';
-import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
     base: './',
-    plugins: [
-      {
-        name: 'serve-prebuilt-classic-assets',
-        configureServer(server) {
-          server.middlewares.use((req, res, next) => {
-            const urlPath = (req.url || '').split('?')[0];
-            if (urlPath === '/assets/app.css' || urlPath === '/assets/app.js' || urlPath === '/assets/charts.js') {
-              const filePath = path.resolve(__dirname, urlPath.slice(1));
-              if (fs.existsSync(filePath)) {
-                res.setHeader(
-                  'Content-Type',
-                  urlPath.endsWith('.css') ? 'text/css; charset=utf-8' : 'application/javascript; charset=utf-8'
-                );
-                res.setHeader('Cache-Control', 'no-cache');
-                fs.createReadStream(filePath).pipe(res);
-                return;
-              }
-            }
-            next();
-          });
-        },
-      },
-      react(),
-      tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
-      {
-        name: 'copy-unbundled-src-assets',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
-        },
-      },
-    ],
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
-    },
-    build: {
-      target: ['es2018', 'chrome70', 'safari13'],
-      cssCodeSplit: true,
-    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
