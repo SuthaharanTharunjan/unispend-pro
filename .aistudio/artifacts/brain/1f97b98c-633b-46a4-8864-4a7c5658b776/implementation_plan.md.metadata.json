@@ -1,0 +1,6 @@
+{
+  "summary": "Revised plan keeping clean, maintainable separated files (HTML + CSS + JS) that work directly on both PC double-click (file://) and GitHub Pages without requiring a single giant HTML file or Node.js to run.",
+  "updatedAt": "2026-12-05T16:31:03.972434736Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

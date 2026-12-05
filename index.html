@@ -1,0 +1,2099 @@
+<!doctype html>
+<html lang="en" class="dark" data-theme="classic" data-density="comfortable">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#070b14" />
+    <title>UniSpend Pro | Daily University Expense, Wallet &amp; Sync Suite</title>
+    <meta name="description" content="Daily University Expense, Wallet, Budget &amp; Cloud Sync Suite" />
+    <meta property="og:title" content="UniSpend Pro | Daily University Expense, Wallet &amp; Sync Suite" />
+    <meta property="og:description" content="Daily University Expense, Wallet, Budget &amp; Cloud Sync Suite" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Offline-Safe & GitHub Pages Stylesheet (Compiled Tailwind + Themes + Embedded Phosphor Duotone Fonts) -->
+    <link rel="stylesheet" href="./assets/app.css" />
+  </head>
+<body class="min-h-screen antialiased selection:bg-sky-500 selection:text-white pb-28 lg:pb-12">
+
+ <!-- ===================================================================
+ TOP NAVIGATION BAR (Responsive Mobile 2-Row & Desktop Single-Row)
+ =================================================================== -->
+ <header class="sticky top-0 z-30 glass-nav border-b px-2.5 sm:px-5 lg:px-8 2xl:px-10 py-2 sm:py-2.5">
+ <div class="w-full max-w-[1600px] mx-auto flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap sm:items-center sm:justify-between gap-2 lg:gap-4">
+ <!-- Top Row on Mobile: Brand, Sync Status Pill & Quick Mobile Wallet/CSV Actions -->
+ <div class="flex items-center justify-between gap-2">
+ <div class="flex items-center gap-2 shrink-0">
+ <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-sky-500/25 cursor-pointer" onclick="openSyncModal()">
+ <i class="ph-duotone ph-graduation-cap text-xl sm:text-2xl text-white"></i>
+ <span id="headerSyncDot" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-amber-400 ring-2 ring-slate-950" title="Click to configure GitHub Cloud Sync"></span>
+ </div>
+ <div>
+ <div class="flex items-center gap-1.5">
+ <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white">UniSpend <span class="bg-gradient-to-r from-sky-400 to-emerald-400 bg-clip-text text-transparent">Pro</span></h1>
+ <button onclick="openSyncModal()" id="syncStatusPill" class="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition" title="Configure GitHub Gist Cloud Sync">
+ <i id="syncStatusIcon" class="ph-duotone ph-cloud-arrow-up text-sm"></i>
+ <span id="syncStatusText">LOCAL MODE</span>
+ </button>
+ </div>
+ <p class="text-[10px] text-slate-400 hidden sm:block">
+ <span id="headerVaultLabel" class="font-mono text-sky-400">Offline Ready</span> • 
+<button onclick="syncNowManual()" class="hover:text-white underline font-medium">Sync Now</button>
+ </p>
+ </div>
+ </div>
+
+ <!-- Mobile-Only Quick Wallet, Customize, Lock & Sync Buttons on Top Right -->
+ <div class="flex sm:hidden items-center gap-1.5">
+ <button type="button" onclick="openWalletModal('overview')" class="usp-hdr-btn bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-mono font-bold" data-help="Open My Wallet to add money, record ATM withdrawals, or count cash notes">
+ <i class="ph-duotone ph-wallet text-base"></i>
+ <span id="headerMobileCashQuickLabel">$0.00</span>
+ </button>
+ <button type="button" onclick="openCustomizeModal()" class="usp-hdr-icon-btn bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-slate-700" aria-label="Customize Theme &amp; Preferences" data-help="Change theme, Dark/Light mode, hide irrelevant campus fees, or set a PIN lock">
+ <i class="ph-duotone ph-palette text-base"></i>
+ </button>
+ <button type="button" onclick="syncNowManual()" class="usp-hdr-icon-btn bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30" aria-label="Sync Now" data-help="Sync your ledger and wallet with your private GitHub Gist cloud vault">
+ <i id="mobSyncNowIcon" class="ph-duotone ph-arrows-clockwise text-base"></i>
+ </button>
+ <button type="button" id="mobHeaderLockBtn" onclick="lockAppNow()" class="hidden usp-hdr-icon-btn bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35" aria-label="Lock App" data-help="Lock UniSpend Pro immediately behind your PIN">
+ <i class="ph-duotone ph-lock-simple text-base"></i>
+ </button>
+ </div>
+ </div>
+
+ <!-- PC / Tablet Segmented Navigation Tabs (5 Tabs) -->
+ <nav class="hidden lg:flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800/90">
+ <button onclick="switchTab('overview')" id="pc-tab-overview" class="usp-tab-active px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-sm whitespace-nowrap" data-help="Overview dashboard: live Cash &amp; Bank balances, Today's Safe Pocket, Magic Bar, and Quick Log">
+ <i class="ph-duotone ph-squares-four text-base"></i>
+ <span>Overview</span>
+ </button>
+ <button onclick="switchTab('analytics')" id="pc-tab-analytics" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition text-slate-400 hover:text-white whitespace-nowrap" data-help="Interactive monthly spend calendar, 14-day pulse, and spending charts">
+ <i class="ph-duotone ph-calendar-check text-base"></i>
+ <span>Calendar &amp; Graphs</span>
+ </button>
+ <button onclick="switchTab('insights')" id="pc-tab-insights" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition text-slate-400 hover:text-white whitespace-nowrap" data-help="Smart savings tips and category cap alerts tailored to your active categories">
+ <i class="ph-duotone ph-brain text-base"></i>
+ <span>Insights</span>
+ <span id="navAlertBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-rose-500/20 text-rose-300 border border-rose-500/40">0</span>
+ </button>
+ <button onclick="switchTab('hub')" id="pc-tab-hub" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition text-slate-400 hover:text-white whitespace-nowrap" data-help="Split group bills, settle partial IOUs, manage recurring bills, incomes, and savings goals">
+ <i class="ph-duotone ph-users-three text-base"></i>
+ <span>Student Hub</span>
+ <span id="navIouBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/40">0</span>
+ </button>
+ <button onclick="switchTab('history')" id="pc-tab-history" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition text-slate-400 hover:text-white whitespace-nowrap" data-help="Full searchable expense ledger, encrypted backups, CSV import/export, and recovery snapshots">
+ <i class="ph-duotone ph-shield-check text-base"></i>
+ <span>Ledger &amp; Backup</span>
+ </button>
+ </nav>
+
+ <!-- Right Controls (Second compact row on mobile, right bar on desktop) -->
+ <div class="flex items-center justify-between sm:justify-end gap-1.5">
+ <div class="flex items-center gap-1.5 flex-1 sm:flex-initial">
+ <select id="currencySelector" onchange="handleCurrencyChange(this.value)" aria-label="Currency Selector" class="flex-1 sm:flex-initial bg-slate-900/95 border border-sky-500/35 hover:border-sky-400 text-sky-300 font-mono font-semibold text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:border-sky-400 transition cursor-pointer">
+ <option value="USD">🇺🇸 USD ($)</option>
+ <option value="LKR">🇱🇰 LKR (Rs.)</option>
+ <option value="EUR">🇪🇺 EUR (€)</option>
+ <option value="GBP">🇬🇧 GBP (£)</option>
+ <option value="CAD">🇨🇦 CAD (C$)</option>
+ <option value="AUD">🇦🇺 AUD (A$)</option>
+ <option value="SGD">🇸🇬 SGD (S$)</option>
+ <option value="JPY">🇯🇵 JPY (¥)</option>
+ <option value="INR">🇮🇳 INR (₹)</option>
+ <option value="MYR">🇲🇾 MYR (RM)</option>
+ </select>
+
+ <select id="timeFilter" onchange="applyFilters()" aria-label="Time Period Filter" class="flex-1 sm:flex-initial bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:border-sky-500 transition">
+ <option value="all">All Time</option>
+ <option value="current_month">This Month</option>
+ <option value="last_30">Last 30d</option>
+ <option value="last_90">Semester</option>
+ </select>
+ </div>
+
+ <div class="flex items-center gap-1.5 shrink-0">
+ <button type="button" onclick="syncNowManual()" id="topSyncNowBtn" class="hidden sm:inline-flex usp-hdr-btn bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30" data-help="Sync your ledger and wallet now with your private GitHub Gist cloud vault">
+ <i id="topSyncNowIcon" class="ph-duotone ph-arrows-clockwise text-base"></i>
+ <span class="hidden 2xl:inline">Sync</span>
+ </button>
+
+ <button type="button" onclick="openWalletModal('overview')" class="hidden sm:inline-flex usp-hdr-btn bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30" data-help="Open My Wallet to top up funds, record ATM cash withdrawals, calibrate balances, or count banknotes">
+ <i class="ph-duotone ph-wallet text-base"></i>
+ <span id="headerCashQuickLabel" class="font-mono">$0.00</span>
+ </button>
+
+ <button type="button" onclick="openBudgetModal()" class="usp-hdr-btn bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700" data-help="Adjust your overall monthly living budget and individual category spending caps">
+ <i class="ph-duotone ph-sliders-horizontal text-sky-400 text-base"></i>
+ <span class="sm:hidden text-[11px]">Caps</span>
+ </button>
+
+ <button type="button" onclick="toggleColorMode()" class="usp-hdr-icon-btn bg-slate-800/90 hover:bg-slate-700 text-amber-300 border border-slate-700" aria-label="Toggle Dark or Light Mode" data-help="Switch quickly between Dark Mode and Light Mode for your active theme">
+ <i id="headerModeIcon" class="ph-duotone ph-sun text-base"></i>
+ </button>
+
+ <button type="button" onclick="openCustomizeModal()" class="hidden sm:inline-flex usp-hdr-icon-btn bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-slate-700" aria-label="Customize App" data-help="Open Customization Studio: switch themes, hide irrelevant fees (like Rent/Tuition), set PIN lock, or reset preferences">
+ <i class="ph-duotone ph-palette text-base"></i>
+ </button>
+
+ <button type="button" id="headerHintsToggleBtn" onclick="toggleHelpHints(true)" class="usp-hdr-icon-btn bg-sky-500/15 text-sky-300 border border-sky-500/35" aria-label="Toggle Action Help Hints" data-help="Toggle desktop hover &amp; mobile long-press button explanations on or off">
+ <i id="headerHintsIcon" class="ph-duotone ph-question text-base"></i>
+ </button>
+
+ <button type="button" id="headerLockBtn" onclick="lockAppNow()" class="hidden usp-hdr-icon-btn bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35" aria-label="Lock App Now" data-help="Lock UniSpend Pro immediately so your PIN is required to view balances">
+ <i class="ph-duotone ph-lock-simple text-base"></i>
+ </button>
+
+ <button type="button" onclick="exportToCSV(false)" class="hidden xl:inline-flex usp-hdr-btn usp-solid-btn bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-md shadow-emerald-500/20" data-help="Download your expenses immediately as a spreadsheet-ready CSV file">
+ <i class="ph-duotone ph-download-simple text-base"></i>
+ <span>CSV</span>
+ </button>
+ </div>
+ <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="handleCSVUpload(event)">
+ <input type="file" id="jsonFileInput" accept=".json,.enc.json" class="hidden" onchange="handleJSONVaultUpload(event)">
+ </div>
+ </div>
+ </header>
+
+ <!-- ===================================================================
+ MAIN WORKSPACE CONTAINER
+ =================================================================== -->
+ <main class="w-full max-w-[1600px] mx-auto px-2.5 sm:px-5 lg:px-8 2xl:px-10 pt-3 sm:pt-5">
+
+ <!-- ===================================================================
+ TAB 1: OVERVIEW, TODAY'S SAFE POCKET, MAGIC BAR & QUICK LOG
+ =================================================================== -->
+ <section id="tab-overview" class="tab-panel space-y-3.5 sm:space-y-4 lg:space-y-5">
+
+ <!-- LIVE MY WALLET & CASH-IN-HAND TRACKER BAR -->
+ <div id="sectionWalletBar" class="glass-card rounded-2xl p-3.5 sm:p-4 lg:p-5 border border-emerald-500/30 bg-gradient-to-r from-emerald-950/35 via-slate-900/90 to-sky-950/30">
+ <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
+ <!-- 3 Live Wallet Balances (2+1 Grid on Mobile, 3 Columns on Tablet/PC) -->
+ <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 flex-1 min-w-0">
+ <!-- 1. Physical Cash in Wallet -->
+ <div onclick="openWalletModal('calibrate')" class="group bg-slate-950/85 hover:bg-slate-950 p-3 rounded-xl border border-emerald-500/35 cursor-pointer transition flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2" data-help="Tap to calibrate your exact physical cash balance in your wallet">
+ <div class="min-w-0">
+ <div class="flex items-center gap-1.5">
+ <span class="usp-icon-badge w-6 h-6 bg-emerald-500/15 text-emerald-400">
+ <i class="ph-duotone ph-money text-sm"></i>
+ </span>
+ <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 truncate">Cash</span>
+ </div>
+ <h3 id="walletCashDisplay" class="text-lg sm:text-xl font-extrabold font-mono text-emerald-400 mt-1 truncate">$0.00</h3>
+ <p id="walletCashFlowSub" class="text-[10px] sm:text-[11px] font-mono text-slate-400 break-words leading-tight mt-0.5">Ledger Spent: $0.00</p>
+ </div>
+ <span id="walletCashStatusBadge" class="self-start sm:self-center px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">
+ Healthy
+ </span>
+ </div>
+
+ <!-- 2. Bank / Debit / QR Balance -->
+ <div onclick="openWalletModal('calibrate')" class="group bg-slate-950/75 hover:bg-slate-950 p-3 rounded-xl border border-slate-800 hover:border-sky-500/35 cursor-pointer transition flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2" data-help="Tap to calibrate your exact Bank, Debit Card, or QR Pay balance">
+ <div class="min-w-0">
+ <div class="flex items-center gap-1.5">
+ <span class="usp-icon-badge w-6 h-6 bg-sky-500/15 text-sky-400">
+ <i class="ph-duotone ph-bank text-sm"></i>
+ </span>
+ <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">Bank / QR</span>
+ </div>
+ <h3 id="walletBankDisplay" class="text-lg sm:text-xl font-extrabold font-mono text-sky-300 mt-1 truncate">$0.00</h3>
+ <p id="walletBankFlowSub" class="text-[10px] sm:text-[11px] font-mono text-slate-400 break-words leading-tight mt-0.5">Ledger Spent: $0.00</p>
+ </div>
+ <span class="self-start sm:self-center px-2 py-0.5 rounded-lg text-[10px] font-mono bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">Bank/QR</span>
+ </div>
+
+ <!-- 3. Total Liquid Money -->
+ <div onclick="openWalletModal('overview')" class="group col-span-2 sm:col-span-1 bg-slate-950/75 hover:bg-slate-950 p-3 rounded-xl border border-slate-800 hover:border-indigo-500/35 cursor-pointer transition flex items-center justify-between gap-2" data-help="Combined Cash + Bank money available right now. Tap to open full Wallet Manager">
+ <div class="min-w-0">
+ <div class="flex items-center gap-1.5">
+ <span class="usp-icon-badge w-6 h-6 bg-indigo-500/15 text-indigo-400">
+ <i class="ph-duotone ph-vault text-sm"></i>
+ </span>
+ <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Liquid</span>
+ </div>
+ <h3 id="walletTotalDisplay" class="text-lg sm:text-xl font-extrabold font-mono text-white mt-1 truncate">$0.00</h3>
+ <p id="walletAidFlowSub" class="text-[10px] sm:text-[11px] font-mono text-indigo-300 break-words leading-tight mt-0.5">Cash + Bank Available</p>
+ </div>
+ <span class="text-[10px] font-mono text-indigo-300 shrink-0">Manage →</span>
+ </div>
+ </div>
+
+ <!-- 4 Quick Wallet Action Buttons (Grid 2x2 on Mobile, Row on Tablet/PC) -->
+ <div class="grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2 shrink-0">
+ <button type="button" onclick="openWalletModal('topup')" class="usp-btn usp-btn-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold shadow-md shadow-emerald-500/15" data-help="Add new allowance, stipend, or deposit directly into your Wallet Cash or Bank">
+ <i class="ph-duotone ph-plus-circle text-base"></i>
+ <span>Add Money</span>
+ </button>
+ <button type="button" onclick="openWalletModal('atm')" class="usp-btn usp-btn-md bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35" data-help="Move money between Bank and Wallet Cash (like an ATM withdrawal) without counting it as an expense">
+ <i class="ph-duotone ph-arrows-left-right text-base"></i>
+ <span>ATM Transfer</span>
+ </button>
+ <button type="button" onclick="openWalletModal('calibrate')" class="usp-btn usp-btn-md bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/35" data-help="Overwrite exact Cash or Bank balances to snap them back to reality">
+ <i class="ph-duotone ph-scales text-base"></i>
+ <span>Calibrate</span>
+ </button>
+ <button type="button" onclick="openWalletModal('counter')" class="usp-btn usp-btn-md bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35" data-help="Tally your physical banknotes &amp; coins to set your exact cash balance">
+ <i class="ph-duotone ph-coins text-base"></i>
+ <span>Note Counter</span>
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <!-- "TODAY'S SAFE POCKET" & DAILY STREAK BAR -->
+ <div id="sectionSafePocket" class="glass-card rounded-2xl p-3 sm:p-4 border border-sky-500/25 bg-gradient-to-r from-slate-900/90 via-slate-900/80 to-indigo-950/30">
+ <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3 items-center">
+ <!-- Today's Safe Pocket Remaining -->
+ <div class="col-span-2 lg:col-span-2 flex items-center justify-between bg-slate-950/80 p-3 rounded-xl border border-slate-800/90">
+ <div class="min-w-0">
+ <div class="flex items-center gap-1.5">
+ <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" id="pocketDot"></span>
+ <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-300">Today's Safe Pocket</p>
+ </div>
+ <h2 id="todayPocketLeft" class="text-lg sm:text-2xl font-extrabold font-mono text-emerald-400 mt-0.5 truncate">$0.00</h2>
+ <p class="text-[10px] font-mono text-slate-400 mt-0.5">
+ Spent Today: <strong id="todaySpentVal" class="text-white">$0.00</strong> / <span id="todaySafeLimitVal">$0.00</span>
+ </p>
+ </div>
+ <div class="text-right shrink-0 pl-2 flex flex-col items-end gap-1">
+ <span id="dailyStreakPill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+ 🔥 0d Streak
+ </span>
+ <button type="button" onclick="openCalendarOnDate(getLocalISODate())" class="text-[10px] font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1 bg-sky-500/10 px-2 py-0.5 rounded-lg border border-sky-500/25 transition">
+ <i class="ph-bold ph-calendar-blank"></i>
+ <span>Open Calendar</span>
+ </button>
+ </div>
+ </div>
+
+ <!-- 7-Day Avg Burn -->
+ <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80">
+ <div class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+ <i class="ph-bold ph-flame text-base"></i>
+ </div>
+ <div class="min-w-0">
+ <p class="text-[10px] text-slate-400 uppercase font-semibold truncate">7-Day Avg Burn</p>
+ <p id="stripAvgBurn" class="text-xs sm:text-sm font-mono font-bold text-sky-300 truncate">$0.00 / d</p>
+ </div>
+ </div>
+
+ <!-- Budget Runway -->
+ <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80">
+ <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+ <i class="ph-bold ph-hourglass-high text-base"></i>
+ </div>
+ <div class="min-w-0">
+ <p class="text-[10px] text-slate-400 uppercase font-semibold truncate">Budget Runway</p>
+ <p id="stripRunwayDays" class="text-xs sm:text-sm font-mono font-bold text-amber-300 truncate">30+ days</p>
+ </div>
+ </div>
+
+ <!-- Net Monthly Cashflow -->
+ <div class="col-span-2 lg:col-span-1 flex items-center justify-between lg:justify-start gap-2.5 p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 cursor-pointer" onclick="switchTab('hub')" title="Manage Monthly Stipends &amp; Incomes">
+ <div class="flex items-center gap-2.5 min-w-0">
+ <div class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
+ <i class="ph-bold ph-arrows-left-right text-base"></i>
+ </div>
+ <div class="min-w-0">
+ <p class="text-[10px] text-slate-400 uppercase font-semibold truncate">Net Cashflow</p>
+ <p id="stripNetCashflow" class="text-xs sm:text-sm font-mono font-bold text-indigo-300 truncate">+$0.00</p>
+ </div>
+ </div>
+ <span class="lg:hidden text-[10px] text-indigo-400 font-semibold">Hub →</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- SMART DUE RECURRING BILLS ALERT STRIP -->
+ <div id="dueRecurringBanner" class="hidden glass-card rounded-2xl p-3 sm:px-4 border border-amber-500/40 bg-amber-950/20 flex flex-wrap items-center justify-between gap-2">
+ <!-- Populated dynamically by JS -->
+ </div>
+
+ <!-- Primary 4 KPI Bento Cards -->
+ <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
+ <!-- 1. Total Spend -->
+ <div class="glass-card glass-card-interactive rounded-2xl p-3 sm:p-4 cursor-pointer" onclick="switchTab('history')">
+ <div class="flex items-start justify-between gap-2">
+ <div class="min-w-0">
+ <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">Total Spend</p>
+ <h2 id="kpiTotalSpent" class="text-base sm:text-2xl font-extrabold font-mono text-white mt-0.5 truncate">$0.00</h2>
+ </div>
+ <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+ <i class="ph-bold ph-wallet text-base sm:text-lg"></i>
+ </div>
+ </div>
+ <div class="mt-2 flex items-center justify-between text-[10px] sm:text-[11px] gap-1">
+ <span id="kpiTransactionCount" class="text-slate-400 truncate">0 items</span>
+ <span id="kpiLivingSpend" class="font-mono font-semibold text-sky-400 truncate">Living: $0.00</span>
+ </div>
+ </div>
+
+ <!-- 2. Living Budget Left & Progress -->
+ <div class="glass-card glass-card-interactive rounded-2xl p-3 sm:p-4 cursor-pointer" onclick="openBudgetModal()">
+ <div class="flex items-start justify-between gap-2">
+ <div class="min-w-0">
+ <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">Monthly Budget Left</p>
+ <h2 id="kpiBudgetLeftCard" class="text-base sm:text-2xl font-extrabold font-mono text-emerald-400 mt-0.5 truncate">$0.00</h2>
+ </div>
+ <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+ <i class="ph-bold ph-target text-base sm:text-lg"></i>
+ </div>
+ </div>
+ <div class="mt-2">
+ <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+ <div id="kpiBudgetBar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+ </div>
+ <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+ <span id="kpiBudgetCapLabel" class="font-mono text-slate-300 truncate">Cap: $0.00</span>
+ <span id="kpiBudgetUsedPct">0%</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- 3. Top Variable Category + % Share of Living Spend -->
+ <div class="glass-card glass-card-interactive rounded-2xl p-3 sm:p-4 cursor-pointer" onclick="switchTab('analytics')">
+ <div class="flex items-start justify-between gap-2">
+ <div class="min-w-0">
+ <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">Top Living Category</p>
+ <h2 id="kpiTopCategory" class="text-sm sm:text-lg font-extrabold text-amber-300 mt-1 truncate">None</h2>
+ </div>
+ <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+ <i class="ph-bold ph-fire text-base sm:text-lg"></i>
+ </div>
+ </div>
+ <div class="mt-2 flex items-center justify-between text-[10px] sm:text-[11px] gap-1">
+ <span id="kpiTopCategoryAmt" class="font-mono text-slate-200 font-semibold truncate">$0.00</span>
+ <span id="kpiTopCategoryShare" class="font-mono text-amber-400 truncate">0% of variable</span>
+ </div>
+ </div>
+
+ <!-- 4. Potential Monthly Savings & Alerts -->
+ <div class="glass-card glass-card-interactive rounded-2xl p-3 sm:p-4 cursor-pointer" onclick="switchTab('insights')">
+ <div class="flex items-start justify-between gap-2">
+ <div class="min-w-0">
+ <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">Savable / Mo</p>
+ <h2 id="kpiPotentialSavings" class="text-base sm:text-2xl font-extrabold font-mono text-purple-400 mt-0.5 truncate">$0.00</h2>
+ </div>
+ <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+ <i class="ph-bold ph-sparkle text-base sm:text-lg"></i>
+ </div>
+ </div>
+ <div class="mt-2 flex items-center justify-between text-[10px] sm:text-[11px] gap-1">
+ <span id="kpiHighAlertCount" class="text-rose-400 font-medium truncate">0 alerts</span>
+ <span class="text-purple-300 flex items-center gap-0.5 shrink-0">Insights <i class="ph-bold ph-arrow-right"></i></span>
+ </div>
+ </div>
+ </div>
+
+ <!-- MAGIC BAR (`/` SHORTCUT) + CUSTOMIZABLE 1-TAP PRESETS -->
+ <div id="sectionMagicBar" class="glass-card rounded-2xl p-3 sm:px-4 border border-slate-800/90 space-y-2.5">
+ <form onsubmit="handleMagicBarSubmit(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+ <div class="relative flex-1">
+ <i class="ph-fill ph-magic-wand absolute left-3 top-1/2 -translate-y-1/2 text-sky-400 text-sm"></i>
+ <input type="text" id="magicBarInput" oninput="handleMagicBarPreview(this.value)" placeholder="Press '/' • Type &quot;Cafeteria lunch 8.50+3&quot; or &quot;Bank taxi 24/3&quot; &amp; Enter" 
+class="w-full bg-slate-900/95 border border-slate-700/80 focus:border-sky-400 rounded-xl pl-9 pr-28 py-2 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none transition">
+ <span id="magicMathBadge" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40"></span>
+ </div>
+ <div class="flex items-center justify-between sm:justify-end gap-1.5">
+ <button type="button" id="magicPayModeBtn" onclick="toggleMagicPayMode()" class="usp-btn usp-btn-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-mono font-bold" data-help="Toggle whether Magic Bar expenses deduct from Wallet Cash or Bank / QR by default">
+ <span id="magicPayModeLabel">💵 Cash</span>
+ </button>
+ <button type="submit" class="usp-btn usp-btn-md usp-solid-btn bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-md shadow-sky-500/20" data-help="Parse your text and math expression, auto-pick a category, and log the expense immediately">
+ <i class="ph-bold ph-lightning"></i>
+ <span>Log Now</span>
+ </button>
+ <button type="button" onclick="toggleCustomPresetDrawer()" class="usp-btn usp-btn-md bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700" data-help="Create or remove your own 1-tap quick expense chips below">
+ <i class="ph-bold ph-plus-circle"></i>
+ <span class="hidden sm:inline">Custom Chip</span>
+ </button>
+ </div>
+ </form>
+
+ <!-- Customizable 1-Tap Preset Chips Strip (Click chip = Fill Form, Click ⚡ = Instant Log) -->
+ <div class="flex items-center gap-1.5">
+ <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 shrink-0 hidden sm:inline">1-Tap:</span>
+ <div id="quickPresetsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 flex-1">
+ <!-- Populated dynamically -->
+ </div>
+ </div>
+
+ <!-- Collapsible Custom Preset Chip Creator Drawer -->
+ <div id="customPresetDrawer" class="hidden pt-2 border-t border-slate-800/90">
+ <form onsubmit="handleAddCustomPreset(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2 items-center bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+ <input type="text" id="presetEmojiInput" maxlength="4" placeholder="🥗" value="🥗" required
+ class="col-span-1 sm:col-span-1 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-center text-xs text-white">
+ <input type="text" id="presetLabelInput" maxlength="28" placeholder="Chip Name (e.g. Campus Coffee)" required
+ class="col-span-1 sm:col-span-3 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+ <input type="text" inputmode="decimal" id="presetAmountInput" placeholder="Amount (e.g. 5+2)" required
+ class="col-span-1 sm:col-span-2 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white">
+ <select id="presetCategoryInput" class="col-span-1 sm:col-span-2 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+ <!-- Populated by JS -->
+ </select>
+ <select id="presetPaymentInput" class="col-span-1 sm:col-span-2 bg-slate-950 border border-emerald-500/40 rounded-lg px-2 py-1.5 text-xs text-emerald-300 font-semibold">
+ <option value="Physical Wallet (Cash)">💵 Wallet Cash</option>
+ <option value="Bank / Debit / QR Pay">🏦 Bank / QR</option>
+ </select>
+ <div class="col-span-1 sm:col-span-2 flex gap-1.5">
+ <button type="submit" class="flex-1 py-1.5 px-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">Save</button>
+ <button type="button" onclick="togglePresetDeleteMode()" id="btnPresetDeleteMode" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs transition" title="Toggle delete buttons on chips">
+ <i class="ph-bold ph-trash"></i>
+ </button>
+ </div>
+ </form>
+ </div>
+ </div>
+
+ <!-- Main Overview Bento Grid: Quick Add Form (Left) + Top Alert & Recent 5 (Right) -->
+ <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
+ 
+<!-- Quick Add / Edit Expense Card -->
+ <div id="expenseFormContainer" class="lg:col-span-5 glass-card rounded-2xl p-4 sm:p-5 border border-slate-800 neon-border-sky">
+ <div class="flex items-center justify-between mb-3">
+ <h3 id="formTitle" class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+ <i class="ph-bold ph-plus-circle text-sky-400 text-lg"></i>
+ <span>Log University Expense</span>
+ </h3>
+ <button id="cancelEditBtn" onclick="resetExpenseForm()" class="hidden text-xs text-rose-400 hover:underline font-medium">Cancel Edit</button>
+ </div>
+
+ <form id="expenseForm" onsubmit="saveExpense(event)" class="space-y-3">
+ <input type="hidden" id="expenseId">
+
+ <div>
+ <label class="block text-xs font-medium text-slate-300 mb-1">Description / Item *</label>
+ <input type="text" id="expDesc" required maxlength="120" placeholder="e.g., Cafeteria Lunch, Metro Pass, Lab Manual" 
+class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition">
+ </div>
+
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <div>
+ <div class="flex items-center justify-between mb-1">
+ <label class="text-xs font-medium text-slate-300">Amount (<span id="formCurrencyLabel" class="text-sky-400 font-mono">$</span>) *</label>
+ <span id="expMathPreview" class="hidden text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/30"></span>
+ </div>
+ <input type="text" inputmode="decimal" id="expAmount" required oninput="handleAmountMathPreview(this.value)" placeholder="12.50 or 8+4.50" 
+class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition">
+ </div>
+ <div>
+ <label class="block text-xs font-medium text-slate-300 mb-1">Date *</label>
+ <input type="date" id="expDate" required
+ class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-2.5 py-2 text-sm text-white focus:outline-none focus:border-sky-500 transition">
+ </div>
+ </div>
+
+ <div>
+ <label class="block text-xs font-medium text-slate-300 mb-1">University Category (<span id="expCategoryCountLabel">18</span>) *</label>
+ <select id="expCategory" required
+ class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500 transition">
+ </select>
+ </div>
+
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <div>
+ <div class="flex items-center justify-between mb-1">
+ <label class="text-xs font-medium text-slate-300">Deduct From Account *</label>
+ <span id="formWalletImpactHint" class="text-[10px] font-mono text-emerald-400">💵 Wallet Cash</span>
+ </div>
+ <select id="expPayment" onchange="updateFormWalletHint(true)"
+ class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500 transition">
+ <option value="Physical Wallet (Cash)">💵 Physical Wallet (Cash)</option>
+ <option value="Bank / Debit / QR Pay">🏦 Bank / Debit / QR Pay</option>
+ <option value="Campus Card / Scholarship">🎓 Campus Card / Scholarship</option>
+ </select>
+ </div>
+ <div>
+ <label class="block text-xs font-medium text-slate-300 mb-1">Priority / Type</label>
+ <select id="expNeedType"
+ class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500 transition">
+ <option value="Essential">Essential (Need)</option>
+ <option value="Optional">Optional (Want)</option>
+ <option value="Recurring">Recurring Sub</option>
+ </select>
+ </div>
+ </div>
+ <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+ <span class="text-[10px] text-slate-400">Quick Account:</span>
+ <button type="button" id="btnQuickCash" onclick="setFormPaymentQuick('cash')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-mono font-bold transition">💵 Wallet Cash</button>
+ <button type="button" id="btnQuickBank" onclick="setFormPaymentQuick('bank')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-sky-300 border border-slate-700 text-[11px] font-mono font-semibold transition">🏦 Bank / QR</button>
+ <button type="button" id="btnQuickAid" onclick="setFormPaymentQuick('none')" class="px-2 py-1 rounded-lg bg-slate-800 text-purple-300 border border-slate-700 text-[11px] font-mono font-semibold transition">🎓 Aid</button>
+ </div>
+
+ <div>
+ <label class="block text-xs font-medium text-slate-300 mb-1">Notes (Optional)</label>
+ <input type="text" id="expNotes" maxlength="160" placeholder="e.g., Split with classmates, Midterm week" 
+class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-1.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition">
+ </div>
+
+ <div class="flex gap-2 pt-1">
+ <button type="submit" id="submitExpenseBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/20 transition flex items-center justify-center gap-2">
+ <i class="ph-bold ph-check-circle text-base"></i>
+ <span>Save Expense</span>
+ </button>
+ <button type="button" onclick="switchTab('hub')" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-semibold transition flex items-center gap-1" title="Split a bill with friends">
+ <i class="ph-bold ph-users-three text-sm"></i>
+ <span>Split</span>
+ </button>
+ </div>
+ </form>
+ </div>
+
+ <!-- Right Column: Top Action Banner + Recent 5 Activity (with 1-Tap Account Switch & Repeat) -->
+ <div class="lg:col-span-7 space-y-4">
+ 
+<!-- Top Actionable Recommendation Banner -->
+ <div id="overviewTopInsightBanner" class="glass-card rounded-2xl p-4 border-l-4 border-l-rose-500 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ </div>
+
+ <!-- Recent 5 Transactions List -->
+ <div class="glass-card rounded-2xl p-4 sm:p-5 border border-slate-800">
+ <div class="flex items-center justify-between mb-3">
+ <div>
+ <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+ <i class="ph-bold ph-clock-counter-clockwise text-sky-400"></i>
+ <span>Recent Campus Activity</span>
+ </h3>
+ <p class="text-[11px] text-slate-400">Tap <span class="text-emerald-300 font-mono">💵 Cash</span> / <span class="text-sky-300 font-mono">🏦 Bank</span> badge to flip account • Tap <code class="text-emerald-300">↻</code> to repeat</p>
+ </div>
+ <button onclick="switchTab('history')" class="text-xs text-sky-400 hover:text-sky-300 font-semibold flex items-center gap-1 bg-sky-500/10 px-2.5 py-1.5 rounded-xl border border-sky-500/20 shrink-0">
+ <span>Full Ledger</span>
+ <i class="ph-bold ph-arrow-right"></i>
+ </button>
+ </div>
+
+ <div id="recentTransactionsList" class="divide-y divide-slate-800/70">
+ <!-- Populated by JS -->
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- ===================================================================
+ TAB 2: INTERACTIVE CALENDAR, ANALYTICS, 14-DAY PULSE & AUDIT TABLE
+ =================================================================== -->
+ <section id="tab-analytics" class="tab-panel hidden space-y-4">
+ <div class="glass-card rounded-2xl p-3.5 px-4 flex flex-wrap items-center justify-between gap-3">
+ <div>
+ <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+ <i class="ph-bold ph-calendar-check text-sky-400 text-lg"></i>
+ <span>Interactive Spend Calendar &amp; Visual Analytics</span>
+ </h2>
+ <p class="text-xs text-slate-400">Tap any date on the calendar to inspect transactions, switch Cash/Bank accounts, or log an expense.</p>
+ </div>
+ <label class="flex items-center gap-2 cursor-pointer bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-xl text-xs text-slate-200 select-none">
+ <input type="checkbox" id="excludeFixedToggle" onchange="updateDashboard()" checked class="sr-only peer">
+ <div class="w-8 h-4 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all relative peer-checked:bg-sky-500"></div>
+ <span>Focus on Daily Living (Exclude Tuition &amp; Housing)</span>
+ </label>
+ </div>
+
+ <!-- INTERACTIVE MONTHLY SPEND CALENDAR & DAY INSPECTOR -->
+ <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
+ <!-- Left 7 Cols: Interactive Monthly Calendar Grid -->
+ <div class="lg:col-span-7 glass-card rounded-2xl p-3.5 sm:p-4 border border-sky-500/25">
+ <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+ <div class="flex items-center gap-1.5 sm:gap-2">
+ <button type="button" onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 flex items-center justify-center transition" title="Previous Month">
+ <i class="ph-bold ph-caret-left"></i>
+ </button>
+ <h3 id="calendarMonthTitle" class="text-sm sm:text-base font-extrabold text-white min-w-[135px] text-center font-mono">November 2026</h3>
+ <button type="button" onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 flex items-center justify-center transition" title="Next Month">
+ <i class="ph-bold ph-caret-right"></i>
+ </button>
+ <button type="button" onclick="jumpCalendarToToday()" class="px-2.5 py-1 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-[11px] font-semibold transition">
+ Today
+ </button>
+ </div>
+
+ <!-- Legend Pills -->
+ <div class="flex flex-wrap items-center gap-1 text-[10px] font-mono">
+ <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">$0 Day</span>
+ <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">Safe</span>
+ <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">Over Cap</span>
+ <span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">• Bill</span>
+ </div>
+ </div>
+
+ <!-- Monthly Calendar Summary Strip -->
+ <div class="grid grid-cols-3 gap-2 mb-3 bg-slate-950/75 p-2.5 rounded-xl border border-slate-800/90 text-center">
+ <div>
+ <p class="text-[10px] text-slate-400 uppercase font-semibold">Month Living Spend</p>
+ <p id="calMonthTotalLabel" class="text-xs sm:text-sm font-mono font-bold text-white mt-0.5">$0.00</p>
+ </div>
+ <div>
+ <p class="text-[10px] text-slate-400 uppercase font-semibold">Zero-Spend Days</p>
+ <p id="calZeroDaysLabel" class="text-xs sm:text-sm font-mono font-bold text-emerald-400 mt-0.5">0 days</p>
+ </div>
+ <div>
+ <p class="text-[10px] text-slate-400 uppercase font-semibold">Days Under Cap</p>
+ <p id="calUnderCapDaysLabel" class="text-xs sm:text-sm font-mono font-bold text-sky-300 mt-0.5">0 / 0</p>
+ </div>
+ </div>
+
+ <!-- Weekday Headers -->
+ <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+ <div>Sun</div>
+ <div>Mon</div>
+ <div>Tue</div>
+ <div>Wed</div>
+ <div>Thu</div>
+ <div>Fri</div>
+ <div>Sat</div>
+ </div>
+
+ <!-- 7-Col Interactive Day Cells Grid -->
+ <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5">
+ <!-- Populated by JS -->
+ </div>
+ </div>
+
+ <!-- Right 5 Cols: Selected Day Inspector & Quick Date Logger -->
+ <div class="lg:col-span-5 glass-card rounded-2xl p-4 border border-slate-800 flex flex-col justify-between space-y-3">
+ <div>
+ <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-800">
+ <div>
+ <div class="flex items-center gap-2">
+ <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">Selected Day</span>
+ <span id="calSelectedDayBadge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Zero Spend</span>
+ </div>
+ <h3 id="calSelectedDateTitle" class="text-sm sm:text-base font-extrabold text-white mt-1">Today</h3>
+ </div>
+ <div class="text-right">
+ <p class="text-[10px] text-slate-400 uppercase">Day Total</p>
+ <p id="calSelectedDayTotal" class="text-base sm:text-lg font-mono font-extrabold text-white">$0.00</p>
+ </div>
+ </div>
+
+ <!-- Quick Inline Expense Logger for Selected Date (with Explicit Cash/Bank Selector!) -->
+ <form onsubmit="handleCalendarQuickLog(event)" class="mt-3 bg-slate-900/85 p-2.5 rounded-xl border border-slate-800 space-y-2">
+ <div class="flex items-center justify-between text-[10px] text-slate-400">
+ <span class="font-semibold text-sky-300 flex items-center gap-1"><i class="ph-bold ph-plus-circle"></i> Quick-Log on <strong id="calQuickLogDateLabel" class="font-mono text-white">Selected Date</strong></span>
+ <button type="button" onclick="jumpToFullFormWithSelectedDate()" class="text-sky-400 hover:underline">Full Form →</button>
+ </div>
+ <div class="grid grid-cols-12 gap-1.5">
+ <input type="text" id="calQuickDesc" required maxlength="80" placeholder="Item (e.g. Lunch, Bus)"
+ class="col-span-7 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-500">
+ <input type="text" inputmode="decimal" id="calQuickAmt" required placeholder="Amt (e.g. 5+2)"
+ class="col-span-5 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-sky-500">
+ </div>
+ <div class="grid grid-cols-12 gap-1.5">
+ <select id="calQuickCat" class="col-span-7 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white focus:outline-none focus:border-sky-500">
+ <!-- Populated by JS -->
+ </select>
+ <select id="calQuickPay" class="col-span-5 bg-slate-950 border border-emerald-500/40 rounded-lg px-2 py-1.5 text-[11px] text-emerald-300 font-semibold focus:outline-none">
+ <option value="Physical Wallet (Cash)">💵 Wallet Cash</option>
+ <option value="Bank / Debit / QR Pay">🏦 Bank / QR</option>
+ <option value="Campus Card / Scholarship">🎓 Campus Aid</option>
+ </select>
+ </div>
+ <button type="submit" class="w-full py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-xs transition flex items-center justify-center gap-1">
+ <i class="ph-bold ph-check"></i>
+ <span>Add Expense to This Date</span>
+ </button>
+ </form>
+
+ <!-- Due Recurring Bills on Selected Day -->
+ <div id="calSelectedDueBills" class="hidden mt-2.5 space-y-1.5"></div>
+
+ <!-- Transactions List for Selected Date -->
+ <div class="mt-3">
+ <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Transactions on This Date</h4>
+ <div id="calSelectedDayList" class="divide-y divide-slate-800/70 max-h-60 lg:max-h-80 overflow-y-auto pr-1">
+ <!-- Populated by JS -->
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- 14-Day Daily Spend Pulse Strip -->
+ <div class="glass-card rounded-2xl p-4 border border-slate-800/90">
+ <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+ <div>
+ <h3 class="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
+ <i class="ph-bold ph-activity text-emerald-400"></i>
+ <span>14-Day Daily Spend Pulse</span>
+ </h3>
+ <p class="text-[11px] text-slate-400">Daily living spend intensity over the past two weeks • Emerald bars = Zero-Spend days</p>
+ </div>
+ <div id="pulseStreakBadge" class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+ 0 Zero-Spend Days
+ </div>
+ </div>
+ <div id="spendPulseGrid" class="grid grid-cols-7 sm:grid-cols-[repeat(14,minmax(0,1fr))] gap-1.5 sm:gap-2 items-end pt-2">
+ <!-- Populated by JS -->
+ </div>
+ </div>
+
+ <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+ <!-- Category Breakdown Doughnut -->
+ <div class="glass-card rounded-2xl p-4 lg:col-span-5 flex flex-col justify-between">
+ <div class="flex items-center justify-between mb-2">
+ <div>
+ <h3 class="text-xs sm:text-sm font-semibold text-white">Category Share</h3>
+ <p class="text-[11px] text-slate-400" id="doughnutSubtitle">Daily Living Categories</p>
+ </div>
+ </div>
+ <div class="relative h-64 sm:h-72 w-full flex items-center justify-center">
+ <canvas id="categoryDoughnutChart"></canvas>
+ </div>
+ </div>
+
+ <!-- Weekly / Monthly Spending Timeline -->
+ <div class="glass-card rounded-2xl p-4 lg:col-span-7 flex flex-col justify-between">
+ <div class="flex items-center justify-between gap-2 mb-2">
+ <div>
+ <h3 class="text-xs sm:text-sm font-semibold text-white">Needs vs. Wants Timeline</h3>
+ <p class="text-[11px] text-slate-400">Spot exam-week delivery or weekend social spikes</p>
+ </div>
+ <div class="flex bg-slate-900 p-0.5 rounded-lg border border-slate-800 text-xs">
+ <button id="btnTrendWeekly" onclick="setTrendGrouping('weekly')" class="px-2.5 py-1 rounded-md bg-sky-500 text-white font-medium transition">Weekly</button>
+ <button id="btnTrendMonthly" onclick="setTrendGrouping('monthly')" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">Monthly</button>
+ </div>
+ </div>
+ <div class="relative h-64 sm:h-72 w-full">
+ <canvas id="spendingTrendChart"></canvas>
+ </div>
+ </div>
+ </div>
+
+ <!-- Actual Spend vs Recommended Budget Limit -->
+ <div class="glass-card rounded-2xl p-4">
+ <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+ <div class="flex items-center gap-2 flex-wrap">
+ <h3 class="text-xs sm:text-sm font-semibold text-white">Actual Spend vs. Monthly Category Cap</h3>
+ <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-mono">Red = Over Cap</span>
+ </div>
+ <button onclick="openBudgetModal()" class="text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1 font-medium">
+ <i class="ph-bold ph-pencil-simple"></i> Edit Caps
+ </button>
+ </div>
+ <div class="relative h-64 sm:h-72 w-full">
+ <canvas id="budgetComparisonChart"></canvas>
+ </div>
+ </div>
+
+ <!-- CATEGORY BREAKDOWN AUDIT TABLE -->
+ <div class="glass-card rounded-2xl p-4 border border-slate-800">
+ <div class="flex items-center justify-between mb-3">
+ <div>
+ <h3 class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+ <i class="ph-bold ph-table text-sky-400"></i>
+ <span>Category Breakdown &amp; Cap Utilization Table</span>
+ </h3>
+ <p class="text-[11px] text-slate-400">Sorted by highest spend • Click any category to filter the ledger</p>
+ </div>
+ </div>
+ <div class="overflow-x-auto">
+ <table class="w-full text-left border-collapse text-xs">
+ <thead class="bg-slate-900/90 text-[10px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+ <tr>
+ <th class="py-2.5 px-3">Category</th>
+ <th class="py-2.5 px-2 text-center">Items</th>
+ <th class="py-2.5 px-3 text-right">Total Spent</th>
+ <th class="py-2.5 px-3 text-right">Monthly Limit</th>
+ <th class="py-2.5 px-3 w-36 hidden sm:table-cell">% of Limit</th>
+ <th class="py-2.5 px-3 text-right">Status</th>
+ </tr>
+ </thead>
+ <tbody id="categorySummaryTableBody" class="divide-y divide-slate-800/60">
+ <!-- Populated by JS -->
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </section>
+
+ <!-- ===================================================================
+ TAB 3: SMART INSIGHTS & ACTIONABLE RECOMMENDATIONS
+ =================================================================== -->
+ <section id="tab-insights" class="tab-panel hidden space-y-4">
+ <div class="glass-card rounded-2xl p-4 sm:p-5 border border-indigo-500/25">
+ <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+ <div class="flex items-center gap-3">
+ <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 via-purple-500 to-indigo-600 flex items-center justify-center shrink-0 shadow-lg shadow-purple-500/20">
+ <i class="ph-bold ph-brain text-xl text-white"></i>
+ </div>
+ <div>
+ <div class="flex items-center gap-2 flex-wrap">
+ <h2 class="text-sm sm:text-base font-bold text-white">Smart Student Spend Analyzer</h2>
+ <span id="healthScoreBadge" class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Score: 85/100</span>
+ </div>
+ <p class="text-xs text-slate-400 mt-0.5">Pinpoints high university categories and calculates your exact monthly savings potential in <span id="insightsCurrencyName" class="text-sky-300 font-semibold">USD</span>.</p>
+ </div>
+ </div>
+ <button onclick="openBudgetModal()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-sky-300 border border-slate-700 transition flex items-center gap-1.5 shrink-0">
+ <i class="ph-bold ph-sliders"></i> Adjust Thresholds
+ </button>
+ </div>
+
+ <div id="insightsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-4">
+ <!-- Populated by JavaScript -->
+ </div>
+ </div>
+ </section>
+
+ <!-- ===================================================================
+ TAB 4: STUDENT HUB (SPLITTER & BIDIRECTIONAL IOUs, RECURRING, INCOMES, GOALS)
+ =================================================================== -->
+ <section id="tab-hub" class="tab-panel hidden space-y-4 lg:space-y-5">
+ <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-4 lg:gap-5 items-start">
+
+ <!-- 1. Classmate Bill Splitter & Bidirectional IOU Ledger (4 cols) -->
+ <div class="md:col-span-1 xl:col-span-4 glass-card rounded-2xl p-4 sm:p-5 border border-sky-500/25 flex flex-col justify-between">
+ <div>
+ <div class="flex items-center justify-between mb-3">
+ <div class="flex items-center gap-2">
+ <div class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
+ <i class="ph-bold ph-users-three text-base"></i>
+ </div>
+ <div>
+ <h3 class="text-sm font-bold text-white">Bill Splitter &amp; IOU Ledger</h3>
+ <p class="text-[11px] text-slate-400">Split group bills or track "Owes Me" / "I Owe"</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Group Bill Splitter Form (Supports "I Paid" & "Friend Paid" + Per-Friend IOUs) -->
+ <form onsubmit="handleSplitBill(event)" class="space-y-2 bg-slate-900/70 p-3 rounded-xl border border-slate-800">
+ <div class="flex items-center justify-between">
+ <span class="text-[10px] font-mono uppercase font-bold text-sky-400">Group Bill Splitter</span>
+ <span class="text-[10px] text-slate-400">Cent-balanced 1/N shares</span>
+ </div>
+ <select id="splitPayerMode" onchange="updateSplitPreview()" class="w-full bg-slate-950 border border-sky-500/40 rounded-lg px-2 py-1.5 text-xs text-sky-300 font-semibold focus:outline-none">
+ <option value="me">💳 I Paid Full Bill (Friends Owe Me)</option>
+ <option value="friend">🤝 Friend Paid (I Owe My Share)</option>
+ </select>
+ <input type="text" id="splitDesc" required maxlength="100" placeholder="Group Bill (e.g., Pizza / Shared Taxi)" 
+class="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-500">
+ <div class="grid grid-cols-2 gap-2">
+ <input type="text" inputmode="decimal" id="splitTotal" required oninput="updateSplitPreview()" placeholder="Total Bill" 
+class="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-sky-500">
+ <input type="number" id="splitCount" required min="2" max="30" value="3" oninput="updateSplitPreview()" title="People count including you"
+ class="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-sky-500">
+ </div>
+ <div class="grid grid-cols-2 gap-2">
+ <select id="splitCategory" class="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-sky-500">
+ <option value="Dining Out, Cafeteria & Coffee">Dining &amp; Cafeteria</option>
+ </select>
+ <div id="splitPaymentWrap">
+ <select id="splitPayment" class="w-full bg-slate-950 border border-emerald-500/40 rounded-lg px-2 py-1.5 text-xs text-emerald-300 font-semibold focus:outline-none">
+ <option value="cash">💵 Paid via Cash</option>
+ <option value="bank">🏦 Paid via Bank/QR</option>
+ </select>
+ </div>
+ </div>
+ <input type="text" id="splitFriends" maxlength="80" placeholder="Friend(s) e.g. Alex, Jordan (comma = separate IOUs)" 
+class="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-500">
+
+ <div class="flex items-center justify-between text-[11px] bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800">
+ <span class="text-slate-400">Your Share: <strong id="splitMySharePreview" class="font-mono text-sky-400">$0.00</strong></span>
+ <span class="text-slate-400"><span id="splitOwedLabel">Friends Owe:</span> <strong id="splitOwedPreview" class="font-mono text-amber-400">$0.00</strong></span>
+ </div>
+
+ <button type="submit" class="usp-btn usp-btn-md usp-solid-btn w-full bg-sky-500 hover:bg-sky-400 text-white" data-help="Split the bill evenly without rounding drift. Logs your share and creates per-friend IOUs automatically.">
+ <i class="ph-bold ph-users-three"></i>
+ <span>Split Bill &amp; Create IOU</span>
+ </button>
+ </form>
+
+ <!-- Direct Bidirectional IOU Adder ("Owes Me" vs "I Owe" + Wallet Impact Choice) -->
+ <form onsubmit="handleAddDirectIou(event)" class="mt-2.5 p-2.5 rounded-xl bg-slate-900/50 border border-slate-800 space-y-2">
+ <div class="grid grid-cols-12 gap-1.5">
+ <select id="iouDirection" class="col-span-5 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white">
+ <option value="owed_to_me">🟢 Owes Me</option>
+ <option value="i_owe">🔴 I Owe</option>
+ </select>
+ <input type="text" id="iouPerson" required maxlength="40" placeholder="Friend Name" 
+class="col-span-4 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+ <input type="text" inputmode="decimal" id="iouAmount" required placeholder="Amt" 
+class="col-span-3 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-mono text-white">
+ </div>
+ <div class="grid grid-cols-12 gap-1.5">
+ <input type="text" id="iouDesc" required maxlength="60" placeholder="Reason (e.g. Lent cash / Printout)" 
+class="col-span-5 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+ <select id="iouAccount" class="col-span-4 bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1.5 text-[11px] text-slate-200" title="Choose whether this IOU immediately changes your current Wallet Cash or Bank balance">
+ <option value="record_only">📝 Record Only</option>
+ <option value="cash">💵 From/To Cash</option>
+ <option value="bank">🏦 From/To Bank</option>
+ </select>
+ <button type="submit" class="col-span-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-xs font-semibold shrink-0">+ IOU</button>
+ </div>
+ </form>
+
+ <!-- Active Pending IOUs List -->
+ <div class="mt-3">
+ <div class="flex items-center justify-between mb-1.5 text-xs">
+ <span class="text-slate-400">Owed to You: <strong id="totalOwedToMeEl" class="font-mono text-emerald-400">$0.00</strong></span>
+ <span class="text-slate-400">You Owe: <strong id="totalIOweEl" class="font-mono text-rose-400">$0.00</strong></span>
+ </div>
+ <div id="iouListContainer" class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+ <!-- Populated by JS -->
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- 2. Recurring Monthly Bills & Subscriptions Tracker with Due Day & Account (4 cols) -->
+ <div class="md:col-span-1 xl:col-span-4 glass-card rounded-2xl p-4 sm:p-5 border border-indigo-500/25 flex flex-col justify-between">
+ <div>
+ <div class="flex items-center justify-between mb-3">
+ <div class="flex items-center gap-2">
+ <div class="w-8 h-8 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+ <i class="ph-bold ph-calendar-plus text-base"></i>
+ </div>
+ <div>
+ <h3 class="text-sm font-bold text-white">Recurring Monthly Bills</h3>
+ <p class="text-[11px] text-slate-400">Track due days &amp; choose Cash or Bank per bill</p>
+ </div>
+ </div>
+ </div>
+
+ <form onsubmit="handleAddRecurring(event)" class="space-y-2.5 bg-slate-900/70 p-3 rounded-xl border border-slate-800">
+ <div>
+ <label class="block text-[11px] font-medium text-slate-300 mb-1">Bill / Subscription Name *</label>
+ <input type="text" id="recTitle" required maxlength="80" placeholder="e.g., Dorm Rent, Mobile Data Plan" 
+class="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+ </div>
+ <div class="grid grid-cols-12 gap-2">
+ <div class="col-span-4">
+ <label class="block text-[11px] font-medium text-slate-300 mb-1">Amount *</label>
+ <input type="text" inputmode="decimal" id="recAmount" required placeholder="45" 
+class="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-2 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-indigo-500">
+ </div>
+ <div class="col-span-3">
+ <label class="block text-[11px] font-medium text-slate-300 mb-1">Due Day</label>
+ <input type="number" id="recDueDay" required min="1" max="31" value="5" 
+class="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-2 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-indigo-500">
+ </div>
+ <div class="col-span-5">
+ <label class="block text-[11px] font-medium text-slate-300 mb-1">Pay Account</label>
+ <select id="recAccount" class="w-full bg-slate-950 border border-sky-500/40 rounded-lg px-1.5 py-1.5 text-xs text-sky-300 font-semibold focus:outline-none">
+ <option value="bank">🏦 Bank / QR</option>
+ <option value="cash">💵 Wallet Cash</option>
+ </select>
+ </div>
+ </div>
+ <div>
+ <label class="block text-[11px] font-medium text-slate-300 mb-1">Category</label>
+ <select id="recCategory" class="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+ <option value="Dorm / Housing & Rent">Dorm / Housing &amp; Rent</option>
+ <option value="Mobile Data & High-Speed Wi-Fi">Mobile Data &amp; High-Speed Wi-Fi</option>
+ <option value="Software, Cloud & Study Apps">Software, Cloud &amp; Study Apps</option>
+ <option value="Health, Gym & Medical">Health, Gym &amp; Medical</option>
+ <option value="Campus Transit & Rideshare">Campus Transit &amp; Rideshare</option>
+ </select>
+ </div>
+ <button type="submit" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-indigo-500/20">
+ <i class="ph-bold ph-plus"></i>
+ <span>Add Recurring Bill</span>
+ </button>
+ </form>
+
+ <div class="mt-4">
+ <div class="flex items-center justify-between mb-2">
+ <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Monthly Commitments</h4>
+ <span id="recurringMonthlyTotal" class="text-xs font-mono font-bold text-indigo-400">$0.00/mo</span>
+ </div>
+ <div id="recurringListContainer" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+ <!-- Populated by JS -->
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- 3. Monthly Stipends, Incomes, Goals & Affordability Simulator (4 cols) -->
+ <div class="md:col-span-2 xl:col-span-4 grid grid-cols-1 md:grid-cols-3 xl:grid-cols-1 gap-4">
+ <!-- "Can I Afford This?" Purchase Impact Simulator -->
+ <div class="glass-card rounded-2xl p-4 border border-amber-500/30">
+ <div class="flex items-center justify-between mb-2">
+ <div class="flex items-center gap-2">
+ <div class="w-7 h-7 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+ <i class="ph-bold ph-calculator text-sm"></i>
+ </div>
+ <div>
+ <h3 class="text-xs sm:text-sm font-bold text-white">"Can I Afford This?" Check</h3>
+ <p class="text-[10px] text-slate-400">Test any purchase before buying</p>
+ </div>
+ </div>
+ <span id="affordVerdictBadge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Enter Price</span>
+ </div>
+ <div class="flex gap-2">
+ <input type="text" inputmode="decimal" id="affordSimInput" oninput="runAffordabilityCheck(this.value)" placeholder="Enter item price (e.g. 45)"
+ class="flex-1 bg-slate-950 border border-slate-700/90 rounded-xl px-3 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-amber-400">
+ </div>
+ <div id="affordSimDetails" class="hidden mt-2.5 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] space-y-1">
+ <!-- Populated by JS -->
+ </div>
+ </div>
+
+ <!-- Incomes Card -->
+ <div class="glass-card rounded-2xl p-4 border border-emerald-500/25">
+ <div class="flex items-center justify-between mb-2.5">
+ <div class="flex items-center gap-2">
+ <div class="w-7 h-7 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+ <i class="ph-bold ph-hand-coins text-sm"></i>
+ </div>
+ <div>
+ <h3 class="text-xs sm:text-sm font-bold text-white">Allowances, Stipends &amp; Income</h3>
+ <p class="text-[10px] text-slate-400">Tap <span class="text-emerald-300">💵 Cash</span> / <span class="text-sky-300">🏦 Bank</span> on any item to flip</p>
+ </div>
+ </div>
+ <span id="plannerIncomeTotal" class="text-xs font-mono font-bold text-emerald-400">$0.00</span>
+ </div>
+
+ <form onsubmit="handleAddIncome(event)" class="space-y-2 bg-slate-900/70 p-2.5 rounded-xl border border-slate-800">
+ <div class="grid grid-cols-12 gap-1.5">
+ <input type="text" id="incTitle" required maxlength="80" placeholder="Source (e.g. Stipend, Part-Time)" 
+class="col-span-7 bg-slate-950 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+ <input type="text" inputmode="decimal" id="incAmount" required placeholder="Amt" 
+class="col-span-5 bg-slate-950 border border-slate-700/80 rounded-lg px-2 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-emerald-500">
+ </div>
+ <div class="grid grid-cols-12 gap-1.5">
+ <select id="incCategory" class="col-span-5 bg-slate-950 border border-slate-700/80 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+ <option value="Family Allowance">Family Allowance</option>
+ <option value="Scholarship / Stipend">Scholarship / Stipend</option>
+ <option value="Part-Time / Tutoring">Part-Time / Tutoring</option>
+ <option value="Research / Campus Grant">Campus / Research Grant</option>
+ </select>
+ <select id="incAccount" class="col-span-4 bg-slate-950 border border-emerald-500/40 rounded-lg px-2 py-1.5 text-xs text-emerald-300 font-semibold focus:outline-none">
+ <option value="cash">💵 To Wallet</option>
+ <option value="bank">🏦 To Bank</option>
+ </select>
+ <button type="submit" class="col-span-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shrink-0 transition">+ Inflow</button>
+ </div>
+ </form>
+
+ <div id="incomeListContainer" class="mt-2.5 space-y-1.5 max-h-36 overflow-y-auto pr-1">
+ <!-- Populated by JS -->
+ </div>
+ </div>
+
+ <!-- Campus Savings Goals Card -->
+ <div class="glass-card rounded-2xl p-4 border border-purple-500/25">
+ <div class="flex items-center gap-2 mb-2.5">
+ <div class="w-7 h-7 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+ <i class="ph-bold ph-shooting-star text-sm"></i>
+ </div>
+ <h3 class="text-xs sm:text-sm font-bold text-white">Campus Savings Goals</h3>
+ </div>
+
+ <form onsubmit="handleAddGoal(event)" class="flex gap-1.5 bg-slate-900/70 p-2 rounded-xl border border-slate-800 mb-2.5">
+ <input type="text" id="goalTitle" required maxlength="60" placeholder="Goal (e.g. Monitor)" 
+class="w-1/2 bg-slate-950 border border-slate-700/80 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-purple-500">
+ <input type="text" inputmode="decimal" id="goalTarget" required placeholder="Target" 
+class="w-1/3 bg-slate-950 border border-slate-700/80 rounded-lg px-2 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-purple-500">
+ <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shrink-0">Add</button>
+ </form>
+
+ <div id="goalsListContainer" class="space-y-2 max-h-40 overflow-y-auto pr-1">
+ <!-- Populated by JS -->
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- ===================================================================
+ TAB 5: EXPENSE LEDGER, CSV + FULL JSON VAULT BACKUP & RECOVERY
+ =================================================================== -->
+ <section id="tab-history" class="tab-panel hidden space-y-4">
+ 
+<!-- Data Protection, CSV Sync, Full JSON Vault & Recovery Snapshots Bar -->
+ <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+ <div id="csvDropZone" 
+ondragover="handleDragOver(event)" 
+ondragleave="handleDragLeave(event)" 
+ondrop="handleDrop(event)"
+ onclick="document.getElementById('csvFileInput').click()"
+ class="lg:col-span-5 glass-card rounded-2xl p-3.5 px-4 border-2 border-dashed border-slate-700 hover:border-sky-500/60 transition cursor-pointer flex items-center justify-between gap-3 group">
+ <div class="flex items-center gap-3">
+ <div class="w-10 h-10 rounded-xl bg-slate-800 group-hover:bg-sky-500/15 flex items-center justify-center text-sky-400 transition shrink-0">
+ <i class="ph-bold ph-file-csv text-xl"></i>
+ </div>
+ <div>
+ <h4 class="text-xs sm:text-sm font-semibold text-white">Import <code class="text-sky-300">.csv</code>, <code class="text-purple-300">.json</code> or <code class="text-emerald-300">.enc.json</code></h4>
+ <p class="text-[11px] text-slate-400">Tap or drag-and-drop a backup (5 MB max • auto-detects encrypted vaults)</p>
+ </div>
+ </div>
+ <div class="flex items-center gap-1.5 shrink-0">
+ <span class="px-2.5 py-1.5 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 text-xs font-semibold">CSV</span>
+ <button type="button" onclick="event.stopPropagation(); document.getElementById('jsonFileInput').click();" class="px-2.5 py-1.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 text-xs font-semibold" data-help="Restore a plain JSON or AES-256 encrypted .enc.json vault backup">Vault</button>
+ </div>
+ </div>
+
+ <div class="lg:col-span-7 glass-card rounded-2xl p-3.5 px-4 flex flex-wrap items-center justify-between gap-2.5">
+ <div class="flex items-center gap-2.5">
+ <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+ <i class="ph-bold ph-shield-check text-lg"></i>
+ </div>
+ <div class="text-xs">
+ <div class="flex items-center gap-2 flex-wrap">
+ <p class="font-bold text-white">Zero-Loss Protection Shield</p>
+ <label class="inline-flex items-center gap-1 cursor-pointer text-[11px] text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/30">
+ <input type="checkbox" id="autoCsvToggle" onchange="toggleAutoCsvSetting(this.checked)" class="rounded bg-slate-900 border-slate-700 text-emerald-500 focus:ring-0">
+ <span>Auto-CSV</span>
+ </label>
+ </div>
+ <p class="text-[11px] text-slate-400">Download CSV, Full JSON, or AES-256 Encrypted Vault backup</p>
+ </div>
+ </div>
+ <div class="flex items-center gap-1.5 flex-wrap">
+ <button type="button" onclick="exportToCSV(false)" class="usp-btn usp-btn-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold" data-help="Download all expenses as a CSV spreadsheet">
+ <i class="ph-bold ph-file-csv"></i><span>CSV</span>
+ </button>
+ <button type="button" onclick="exportEncryptedVaultJSON()" class="usp-btn usp-btn-sm usp-solid-btn bg-indigo-600 hover:bg-indigo-500 text-white" data-help="Export your full financial vault encrypted with an AES-256-GCM passphrase (.enc.json)">
+ <i class="ph-bold ph-lock-key"></i><span>Encrypted Vault</span>
+ </button>
+ <button type="button" onclick="exportFullVaultJSON()" class="usp-btn usp-btn-sm bg-purple-600/20 hover:bg-purple-600/35 text-purple-300 border border-purple-500/35" data-help="Export unencrypted Full JSON Vault (Expenses, Wallet, IOUs, Goals &amp; Preferences)">
+ <i class="ph-bold ph-file-code"></i><span>JSON</span>
+ </button>
+ <button type="button" onclick="clearAllDataWithProtection()" class="usp-btn usp-btn-sm bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30" data-help="Clear all logged expenses after downloading a protective CSV backup and saving a recovery snapshot">
+ <i class="ph-bold ph-trash"></i><span>Clear</span>
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Recovery Snapshots / Undo Trash Drawer -->
+ <div id="recoverySnapshotsBar" class="hidden glass-card rounded-2xl p-3.5 px-4 border border-amber-500/30 bg-amber-950/10">
+ <div class="flex flex-wrap items-center justify-between gap-2">
+ <div class="flex items-center gap-2">
+ <i class="ph-bold ph-clock-counter-clockwise text-amber-400 text-base"></i>
+ <span class="text-xs font-bold text-white">Accidental Deletion Recovery Vault (5 Slots)</span>
+ </div>
+ <div id="snapshotsList" class="flex flex-wrap items-center gap-2">
+ <!-- Populated by JS -->
+ </div>
+ </div>
+ </div>
+
+ <!-- Filterable Expense Ledger Card (Mobile Cards + Desktop Table) -->
+ <div class="glass-card rounded-2xl p-4 border border-slate-800">
+ <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-800">
+ <div>
+ <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+ <i class="ph-bold ph-list-magnifying-glass text-sky-400"></i>
+ <span>University Expense Ledger</span>
+ </h3>
+ <p class="text-[11px] text-slate-400">Click any <span class="text-emerald-300 font-mono">💵 Cash</span> or <span class="text-sky-300 font-mono">🏦 Bank</span> pill to switch account &amp; auto-update Wallet</p>
+ </div>
+
+ <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+ <div class="relative col-span-2 sm:flex-initial min-w-[140px]">
+ <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+ <input type="text" id="searchInput" oninput="handleSearchInputDebounced()" placeholder="Search items, notes..." 
+class="w-full sm:w-44 bg-slate-900/90 border border-slate-700/80 rounded-xl pl-8 pr-3 py-2 sm:py-1.5 text-sm sm:text-xs text-white placeholder-slate-400 focus:outline-none focus:border-sky-500">
+ </div>
+
+ <select id="categoryFilter" onchange="applyFilters()" class="col-span-2 sm:col-span-1 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-sky-500 sm:max-w-none">
+ <option value="all">All 18 Categories</option>
+ </select>
+
+ <select id="paymentFilter" onchange="applyFilters()" class="bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-sky-500">
+ <option value="all">All Accounts</option>
+ <option value="cash">💵 Wallet Cash</option>
+ <option value="bank">🏦 Bank / QR</option>
+ <option value="none">🎓 Campus Aid</option>
+ </select>
+
+ <select id="sortFilter" onchange="applyFilters()" class="bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-sky-500">
+ <option value="date_desc">Newest</option>
+ <option value="date_asc">Oldest</option>
+ <option value="amount_desc">Highest</option>
+ <option value="amount_asc">Lowest</option>
+ </select>
+
+ <button type="button" onclick="resetLedgerFilters()" class="col-span-2 sm:col-span-1 px-3 py-2 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition" title="Reset Search &amp; Filters">
+ Reset Filters
+ </button>
+ <button type="button" onclick="window.print()" class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-xs font-semibold transition" title="Print or Save PDF Expense Report">
+ <i class="ph-bold ph-printer"></i>
+ <span>Print / PDF</span>
+ </button>
+ </div>
+ </div>
+
+ <!-- Live Filtered Subtotal, Average & Breakdown Bar -->
+ <div class="mt-2.5 px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+ <div class="flex items-center gap-3 flex-wrap">
+ <span class="text-slate-400">Showing: <strong id="ledgerFilteredCount" class="font-mono text-white">0</strong></span>
+ <span class="text-slate-400">Subtotal: <strong id="ledgerFilteredSubtotal" class="font-mono text-sky-400">$0.00</strong></span>
+ <span class="text-slate-400 hidden sm:inline">Avg / Item: <strong id="ledgerFilteredAvg" class="font-mono text-slate-200">$0.00</strong></span>
+ </div>
+ <div class="flex items-center gap-2 text-[11px] font-mono">
+ <span class="text-emerald-400" id="ledgerCashSum">💵 Cash: $0.00</span>
+ <span class="text-slate-600">•</span>
+ <span class="text-sky-400" id="ledgerBankSum">🏦 Bank: $0.00</span>
+ </div>
+ </div>
+
+ <!-- Mobile Ergonomic Card List (< 640px) -->
+ <div id="mobileLedgerCards" class="sm:hidden divide-y divide-slate-800/70 mt-2 max-h-[520px] overflow-y-auto">
+ <!-- Populated by JS -->
+ </div>
+
+ <!-- Desktop Full Table (>= 640px) -->
+ <div class="hidden sm:block overflow-x-auto mt-2 max-h-[480px] lg:max-h-[620px] overflow-y-auto">
+ <table class="w-full text-left border-collapse">
+ <thead class="sticky top-0 bg-slate-900/95 backdrop-blur-md z-10 text-[10px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+ <tr>
+ <th class="py-2.5 px-2.5">Date</th>
+ <th class="py-2.5 px-2.5">Category</th>
+ <th class="py-2.5 px-2.5">Description</th>
+ <th class="py-2.5 px-2.5">Account</th>
+ <th class="py-2.5 px-2.5">Type</th>
+ <th class="py-2.5 px-2.5 text-right">Amount</th>
+ <th class="py-2.5 px-2.5 text-right">Actions</th>
+ </tr>
+ </thead>
+ <tbody id="expenseTableBody" class="divide-y divide-slate-800/60 text-xs sm:text-sm">
+ <!-- Populated by JavaScript -->
+ </tbody>
+ </table>
+ </div>
+
+ <!-- Empty State -->
+ <div id="emptyTableState" class="hidden py-10 text-center">
+ <i class="ph-duotone ph-receipt text-3xl text-slate-500 mb-1"></i>
+ <p class="text-xs sm:text-sm text-slate-300 font-medium">No matching university expenses</p>
+ </div>
+ </div>
+ </section>
+
+ </main>
+
+ <!-- ===================================================================
+ MOBILE FLOATING ACTION BUTTON (FAB)
+ =================================================================== -->
+ <button onclick="quickJumpToAddExpense()" class="lg:hidden fixed bottom-[78px] right-4 z-40 w-13 h-13 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-purple-600 text-white shadow-lg shadow-sky-500/25 flex items-center justify-center active:scale-95 transition border border-white/20" title="Quick Add Expense" aria-label="Quick Add Expense">
+ <i class="ph-bold ph-plus text-2xl"></i>
+ </button>
+
+ <!-- ===================================================================
+ MOBILE BOTTOM NAVIGATION BAR (5 Thumb-Friendly Tabs)
+ =================================================================== -->
+ <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 glass-nav border-t px-1.5 pt-1.5 safe-bottom-nav flex items-center justify-around">
+ <button onclick="switchTab('overview')" id="mob-tab-overview" class="is-mob-active relative flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-sky-400 font-semibold transition">
+ <i class="ph-duotone ph-squares-four text-xl"></i>
+ <span class="text-[10px]">Home</span>
+ </button>
+ <button onclick="switchTab('analytics')" id="mob-tab-analytics" class="relative flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-slate-400 font-medium transition">
+ <i class="ph-duotone ph-calendar-check text-xl"></i>
+ <span class="text-[10px]">Calendar</span>
+ </button>
+ <button onclick="switchTab('insights')" id="mob-tab-insights" class="relative flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-slate-400 font-medium transition">
+ <i class="ph-duotone ph-brain text-xl"></i>
+ <span class="text-[10px]">Insights</span>
+ <span id="mobAlertBadge" class="absolute top-0.5 right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+ </button>
+ <button onclick="switchTab('hub')" id="mob-tab-hub" class="relative flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-slate-400 font-medium transition">
+ <i class="ph-duotone ph-users-three text-xl"></i>
+ <span class="text-[10px]">Hub</span>
+ <span id="mobIouBadge" class="hidden absolute top-0.5 right-1 w-4 h-4 rounded-full bg-amber-500 text-slate-950 text-[9px] font-bold flex items-center justify-center">0</span>
+ </button>
+ <button onclick="switchTab('history')" id="mob-tab-history" class="relative flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-slate-400 font-medium transition">
+ <i class="ph-duotone ph-shield-check text-xl"></i>
+ <span class="text-[10px]">Ledger</span>
+ </button>
+ </nav>
+
+ <!-- ===================================================================
+ MODAL 1: CORS-SAFE GITHUB GIST CLOUD SYNC & INLINE PAIRING KEY
+ =================================================================== -->
+ <div id="syncModal" onclick="if(event.target===this) closeSyncModal()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+ <div class="glass-card rounded-2xl max-w-lg w-full border border-slate-700/90 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+ <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90 shrink-0">
+ <div class="flex items-center gap-2.5">
+ <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500/25 to-indigo-500/25 border border-sky-500/40 flex items-center justify-center text-sky-400">
+ <i class="ph-bold ph-cloud-arrow-up text-lg"></i>
+ </div>
+ <div>
+ <h3 class="text-sm sm:text-base font-bold text-white">GitHub Gist Cloud Sync</h3>
+ <p class="text-[11px] text-slate-400">Auto-discovers existing vault • Conflict-free merge across PC &amp; Mobile</p>
+ </div>
+ </div>
+ <button onclick="closeSyncModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition">
+ <i class="ph-bold ph-x text-base"></i>
+ </button>
+ </div>
+
+ <div class="p-4 space-y-4 overflow-y-auto">
+ <!-- Unified Live Connection Banner -->
+ <div id="modalSyncBanner" class="p-3.5 rounded-2xl border border-amber-500/30 bg-amber-500/10 flex items-center justify-between gap-3">
+ <div class="flex items-center gap-2.5 min-w-0">
+ <div id="modalSyncBannerIconWrap" class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+ <i id="modalSyncBannerIcon" class="ph-bold ph-hard-drives text-lg"></i>
+ </div>
+ <div class="min-w-0">
+ <div class="flex items-center gap-1.5">
+ <h4 id="modalSyncBannerTitle" class="text-xs sm:text-sm font-bold text-white truncate">Local Mode</h4>
+ <span id="gistSyncStatusBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900/80 text-slate-300 border border-slate-700">Unlinked</span>
+ </div>
+ <p id="lastSyncTimestampLabel" class="text-[11px] text-slate-300 truncate">Connect a free GitHub Gist below to sync devices</p>
+ </div>
+ </div>
+ <button type="button" onclick="syncNowManual()" class="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-sky-300 border border-slate-700 text-xs font-semibold flex items-center gap-1 shrink-0 transition">
+ <i id="modalQuickSyncIcon" class="ph-bold ph-arrows-clockwise"></i>
+ <span>Sync Now</span>
+ </button>
+ </div>
+
+ <!-- 1-Click Encrypted Device Pairing Key -->
+ <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-indigo-500/35 space-y-2.5">
+ <div class="flex items-center justify-between gap-2">
+ <div>
+ <h4 class="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
+ <i class="ph-bold ph-lock-key text-sm"></i>
+ <span>Encrypted Device Pairing Key (AES-256)</span>
+ </h4>
+ <p class="text-[11px] text-slate-400">Passphrase-encrypted key for safely linking your phone &amp; PC</p>
+ </div>
+ <button type="button" onclick="copyDevicePairingKey()" class="usp-btn usp-btn-sm bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40" data-help="Encrypt your GitHub token &amp; Gist ID with a temporary passphrase and copy the bundle">
+ <i class="ph-bold ph-copy"></i>
+ <span>Encrypt &amp; Copy</span>
+ </button>
+ </div>
+ <div class="flex gap-1.5">
+ <input type="text" id="pairingKeyInput" placeholder="Paste unispend_pair_v2:... key here" 
+class="flex-1 bg-slate-950 border border-slate-700/90 rounded-xl px-3 py-2 text-xs font-mono text-indigo-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+ <button type="button" onclick="applyDevicePairingKey()" class="usp-btn usp-btn-sm usp-solid-btn bg-indigo-600 hover:bg-indigo-500 text-white" data-help="Decrypt a pairing key and connect this device to your GitHub Gist vault">
+ <i class="ph-bold ph-lightning"></i>
+ <span>Pair</span>
+ </button>
+ </div>
+ </div>
+
+ <!-- Step-by-Step GitHub Gist Configuration -->
+ <div class="bg-slate-900/85 p-4 rounded-2xl border border-slate-800 space-y-3.5">
+ <div>
+ <div class="flex items-center justify-between mb-1.5">
+ <label class="text-xs font-bold text-white flex items-center gap-1.5">
+ <span class="w-4 h-4 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[10px] font-mono flex items-center justify-center">1</span>
+ <span>Personal Access Token (<code class="text-sky-300">gist</code> scope)</span>
+ </label>
+ <a href="https://github.com/settings/tokens/new?description=UniSpend+Pro+Sync&scopes=gist" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1 bg-sky-500/10 px-2 py-0.5 rounded-lg border border-sky-500/25 transition">
+ <span>Get Free Token</span>
+ <i class="ph-bold ph-arrow-square-out"></i>
+ </a>
+ </div>
+ <div class="relative">
+ <input type="password" id="gistTokenInput" oninput="handleSyncInputAutoDetect(this)" placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off"
+class="w-full bg-slate-950 border border-slate-700/90 rounded-xl pl-3 pr-9 py-2 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition">
+ <button type="button" onclick="toggleTokenVisibility()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1" data-help="Show or hide your GitHub token in this field">
+ <i id="tokenEyeIcon" class="ph-bold ph-eye text-sm"></i>
+ </button>
+ </div>
+ </div>
+
+ <div>
+ <div class="flex items-center justify-between mb-1.5">
+ <label class="text-xs font-bold text-white flex items-center gap-1.5">
+ <span class="w-4 h-4 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[10px] font-mono flex items-center justify-center">2</span>
+ <span>Vault Gist ID or URL <span class="text-[10px] font-normal text-slate-400">(Blank = auto-find or create)</span></span>
+ </label>
+ <button type="button" onclick="copyGistId()" class="text-[11px] text-sky-400 hover:underline flex items-center gap-1 font-medium">
+ <i class="ph-bold ph-copy"></i> Copy ID
+ </button>
+ </div>
+ <input type="text" id="gistIdInput" oninput="handleSyncInputAutoDetect(this)" placeholder="Leave blank to auto-find your existing Vault (or create one)" 
+class="w-full bg-slate-950 border border-slate-700/90 rounded-xl px-3 py-2 text-xs font-mono text-emerald-300 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition">
+ </div>
+
+ <!-- Session-Only Token Hardening Option -->
+ <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
+ <div>
+ <p class="text-xs font-semibold text-white flex items-center gap-1.5">
+ <i class="ph-bold ph-shield-star text-sky-400"></i>
+ <span>Session-Only Token Mode (Recommended on shared PCs)</span>
+ </p>
+ <p class="text-[11px] text-slate-400">Keeps your GitHub token out of localStorage; clears when tab closes</p>
+ </div>
+ <label class="relative inline-flex items-center cursor-pointer shrink-0">
+ <input type="checkbox" id="sessionOnlyTokenToggle" onchange="toggleSessionOnlyToken(this.checked)" class="sr-only peer">
+ <div class="w-9 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-500"></div>
+ </label>
+ </div>
+
+ <div class="flex flex-wrap gap-2 pt-1">
+ <button type="button" onclick="connectAndSyncGist(false)" class="usp-btn usp-btn-md usp-solid-btn flex-1 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-lg shadow-sky-500/20">
+ <i class="ph-bold ph-cloud-check text-sm"></i>
+ <span>Connect &amp; Sync Vault</span>
+ </button>
+ <button type="button" onclick="pullFromActiveCloud(true)" class="usp-btn usp-btn-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700" data-help="Pull latest records from your GitHub Gist and merge with local changes">
+ <i class="ph-bold ph-cloud-arrow-down text-sky-400"></i>
+ <span>Pull</span>
+ </button>
+ <button type="button" onclick="syncWithCloud(true)" class="usp-btn usp-btn-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700" data-help="Pull, merge conflicts safely, and push your latest vault to GitHub Gist">
+ <i class="ph-bold ph-cloud-arrow-up text-emerald-400"></i>
+ <span>Push</span>
+ </button>
+ </div>
+ </div>
+
+ <!-- Data Shield: Auto-CSV Protection & Disconnect -->
+ <div class="bg-slate-900/85 p-3.5 rounded-2xl border border-slate-800 space-y-2.5">
+ <div class="flex items-center justify-between">
+ <div>
+ <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+ <i class="ph-bold ph-shield-check text-emerald-400"></i>
+ <span>Data Shield: Auto-Export CSV Backup</span>
+ </h4>
+ <p class="text-[11px] text-slate-400">Automatically downloads a <code class="text-emerald-300">.csv</code> backup on updates</p>
+ </div>
+ <label class="relative inline-flex items-center cursor-pointer">
+ <input type="checkbox" id="modalAutoCsvToggle" onchange="toggleAutoCsvSetting(this.checked)" class="sr-only peer">
+ <div class="w-9 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+ </label>
+ </div>
+ <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1.5 border-t border-slate-800/80">
+ <span id="modalSnapshotCountLabel">Recovery Snapshots: Active</span>
+ <button type="button" onclick="disconnectCloudSync()" class="text-rose-400 hover:underline font-medium">Disconnect Cloud</button>
+ </div>
+ </div>
+ </div>
+
+ <div class="p-3 border-t border-slate-800 bg-slate-900/90 flex items-center justify-end shrink-0">
+ <button onclick="closeSyncModal()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">
+ Done
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <!-- ===================================================================
+ MODAL 2: BUDGET & CATEGORY THRESHOLD CONFIGURATION
+ =================================================================== -->
+ <div id="budgetModal" onclick="if(event.target===this) closeBudgetModal()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+ <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col border border-slate-700 shadow-2xl overflow-hidden">
+ <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+ <div class="flex items-center gap-2">
+ <i class="ph-bold ph-sliders text-sky-400 text-lg"></i>
+ <div>
+ <h3 class="text-sm sm:text-base font-bold text-white">Monthly Budget &amp; Limits (<span id="modalCurrencyBadge" class="text-sky-400 font-mono">USD</span>)</h3>
+ <p class="text-[11px] text-slate-400">Precision USD-anchored limits prevent currency conversion drift</p>
+ </div>
+ </div>
+ <button onclick="closeBudgetModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800">
+ <i class="ph-bold ph-x text-base"></i>
+ </button>
+ </div>
+
+ <div class="p-4 overflow-y-auto space-y-4">
+ <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+ <div>
+ <label class="text-xs sm:text-sm font-semibold text-white">Overall Monthly Living Budget</label>
+ <p class="text-[11px] text-slate-400">Target monthly spend (excluding semester Tuition)</p>
+ </div>
+ <input type="number" id="modalTotalBudget" min="1" step="any" 
+class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-sm font-mono font-bold text-emerald-400 focus:outline-none focus:border-sky-500">
+ </div>
+
+ <div>
+ <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Category Monthly Thresholds</h4>
+ <div id="modalCategoryLimitsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <!-- Dynamically populated inputs -->
+ </div>
+ </div>
+ </div>
+
+ <div class="p-3.5 border-t border-slate-800 bg-slate-900/60 flex items-center justify-end gap-2">
+ <button onclick="resetDefaultBudgets()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">
+ Defaults
+ </button>
+ <button onclick="saveBudgetSettings()" class="px-4 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-semibold transition">
+ Save Changes
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <!-- ===================================================================
+ MODAL 3: MY WALLET MANAGER, TOP-UP, ATM TRANSFER, RECONCILE & NOTE COUNTER
+ =================================================================== -->
+ <div id="walletModal" onclick="if(event.target===this) closeWalletModal()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+ <div class="glass-card rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col border border-emerald-500/35 shadow-2xl overflow-hidden">
+ <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90 shrink-0">
+ <div class="flex items-center gap-2.5">
+ <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+ <i class="ph-bold ph-wallet text-lg"></i>
+ </div>
+ <div>
+ <h3 class="text-sm sm:text-base font-bold text-white">My Wallet &amp; Bank Manager (<span id="walletModalCurrencyBadge" class="text-emerald-400 font-mono">USD</span>)</h3>
+ <p class="text-[11px] text-slate-400">Top-up funds, ATM transfers, exact calibration &amp; ledger reconciliation</p>
+ </div>
+ </div>
+ <button onclick="closeWalletModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800">
+ <i class="ph-bold ph-x text-base"></i>
+ </button>
+ </div>
+
+ <div class="p-4 overflow-y-auto space-y-4">
+ <!-- Live Balances Summary Strip -->
+ <div class="grid grid-cols-3 gap-2.5">
+ <div class="bg-slate-950 p-3 rounded-xl border border-emerald-500/30">
+ <p class="text-[10px] font-bold uppercase text-slate-400">💵 Wallet Cash</p>
+ <p id="modalWalletCashVal" class="text-sm sm:text-lg font-extrabold font-mono text-emerald-400 mt-0.5 truncate">$0.00</p>
+ </div>
+ <div class="bg-slate-950 p-3 rounded-xl border border-sky-500/30">
+ <p class="text-[10px] font-bold uppercase text-slate-400">🏦 Bank / QR</p>
+ <p id="modalWalletBankVal" class="text-sm sm:text-lg font-extrabold font-mono text-sky-400 mt-0.5 truncate">$0.00</p>
+ </div>
+ <div class="bg-slate-950 p-3 rounded-xl border border-indigo-500/30">
+ <p class="text-[10px] font-bold uppercase text-slate-400">💎 Total Liquid</p>
+ <p id="modalWalletTotalVal" class="text-sm sm:text-lg font-extrabold font-mono text-white mt-0.5 truncate">$0.00</p>
+ </div>
+ </div>
+
+ <!-- 1. QUICK TOP-UP / ADD MONEY TO WALLET OR BANK -->
+ <form onsubmit="handleWalletTopUp(event)" id="walletTopUpSection" class="bg-slate-900/90 p-3.5 rounded-2xl border border-emerald-500/40 space-y-2.5">
+ <div class="flex flex-wrap items-center justify-between gap-1">
+ <h4 class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+ <i class="ph-bold ph-plus-circle text-sm"></i>
+ <span>Quick Top-Up / Add Money (Cash or Bank Deposit)</span>
+ </h4>
+ <label class="inline-flex items-center gap-1.5 text-[10px] text-slate-300 cursor-pointer select-none">
+ <input type="checkbox" id="topUpRecordIncome" checked class="rounded bg-slate-950 border-slate-700 text-emerald-500 focus:ring-0">
+ <span>Also record in Incomes</span>
+ </label>
+ </div>
+ <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+ <select id="walletTopUpAccount" class="sm:col-span-4 bg-slate-950 border border-emerald-500/40 rounded-xl px-2.5 py-2 text-xs text-emerald-300 font-semibold focus:outline-none">
+ <option value="cash">💵 Add to Wallet Cash</option>
+ <option value="bank">🏦 Add to Bank / QR</option>
+ </select>
+ <input type="text" inputmode="decimal" id="walletTopUpAmt" required placeholder="Amount (e.g. 50 or 1000+500)"
+ class="sm:col-span-4 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono font-bold text-white focus:outline-none focus:border-emerald-500">
+ <input type="text" id="walletTopUpNote" maxlength="60" placeholder="Note (e.g. Pocket Money / Deposit)"
+ class="sm:col-span-4 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+ </div>
+ <button type="submit" class="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/15">
+ <i class="ph-bold ph-plus-circle"></i>
+ <span>Add Funds to Selected Account</span>
+ </button>
+ </form>
+
+ <!-- Grid: 2. ATM Withdrawal / Transfer + 3. Snap-to-Reality Calibration -->
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+ <!-- ATM Withdrawal / Internal Transfer -->
+ <form onsubmit="handleWalletTransfer(event)" id="walletAtmSection" class="bg-slate-900/85 p-3.5 rounded-2xl border border-sky-500/30 space-y-2.5 flex flex-col justify-between">
+ <div class="space-y-2.5">
+ <div class="flex items-center justify-between">
+ <h4 class="text-xs font-bold text-sky-300 flex items-center gap-1.5">
+ <span>🏧</span>
+ <span>ATM Withdraw / Transfer</span>
+ </h4>
+ <span class="text-[10px] font-mono text-slate-400">Moves between accounts</span>
+ </div>
+ <div class="grid grid-cols-2 gap-2">
+ <select id="walletTransferDir" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+ <option value="bank_to_cash">🏧 Bank → Wallet Cash</option>
+ <option value="cash_to_bank">🏦 Wallet Cash → Bank</option>
+ </select>
+ <input type="text" inputmode="decimal" id="walletTransferAmt" required placeholder="Amount (e.g. 50)"
+ class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono font-bold text-white focus:outline-none focus:border-sky-500">
+ </div>
+ </div>
+ <button type="submit" class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md shadow-sky-500/15">
+ <i class="ph-bold ph-arrows-left-right"></i>
+ <span>Transfer Funds Now</span>
+ </button>
+ </form>
+
+ <!-- Direct Balance Calibration ("Snap to Reality") -->
+ <form onsubmit="handleWalletCalibrate(event)" id="walletCalibrateSection" class="bg-slate-900/85 p-3.5 rounded-2xl border border-indigo-500/30 space-y-2.5 flex flex-col justify-between">
+ <div class="space-y-2.5">
+ <div class="flex items-center justify-between">
+ <h4 class="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
+ <i class="ph-bold ph-check-square-offset"></i>
+ <span>Set Exact Balance ("Snap to Reality")</span>
+ </h4>
+ <span class="text-[10px] font-mono text-slate-400">Supports math (+,-)</span>
+ </div>
+ <div class="grid grid-cols-2 gap-2">
+ <div>
+ <label class="block text-[10px] text-slate-400 mb-0.5">💵 Exact Wallet Cash</label>
+ <input type="text" inputmode="decimal" id="calibrateCashInput" required placeholder="e.g. 45"
+ class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold text-emerald-300 focus:outline-none focus:border-emerald-500">
+ </div>
+ <div>
+ <label class="block text-[10px] text-slate-400 mb-0.5">🏦 Exact Bank / QR</label>
+ <input type="text" inputmode="decimal" id="calibrateBankInput" required placeholder="e.g. 240"
+ class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold text-sky-300 focus:outline-none focus:border-sky-500">
+ </div>
+ </div>
+ </div>
+ <button type="submit" class="w-full py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md shadow-indigo-500/15">
+ <i class="ph-bold ph-check-circle"></i>
+ <span>Overwrite Exact Balances</span>
+ </button>
+ </form>
+ </div>
+
+ <!-- 4. Ledger vs. Wallet Cashflow Reconciliation Strip -->
+ <div class="bg-slate-900/85 p-3.5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <div class="space-y-1 text-xs">
+ <h4 class="font-bold text-white flex items-center gap-1.5">
+ <i class="ph-bold ph-scales text-sky-400"></i>
+ <span>Ledger Net Cashflow Check (Incomes − Expenses)</span>
+ </h4>
+ <p id="modalLedgerReconcileSummary" class="text-[11px] font-mono text-slate-300">
+ Cash Net: $0.00 • Bank Net: $0.00
+ </p>
+ </div>
+ <button type="button" onclick="reconcileWalletWithLedger()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-sky-500/20 text-sky-300 border border-sky-500/35 text-xs font-bold shrink-0 transition flex items-center gap-1.5" title="Set Wallet Cash &amp; Bank balances to match your logged Incomes minus Expenses">
+ <i class="ph-bold ph-arrows-clockwise"></i>
+ <span>Sync to Ledger Net</span>
+ </button>
+ </div>
+
+ <!-- 5. Interactive Physical Banknote & Coin Counter -->
+ <div id="walletCounterSection" class="bg-slate-900/85 p-3.5 rounded-2xl border border-amber-500/30 space-y-3">
+ <div class="flex flex-wrap items-center justify-between gap-2">
+ <div>
+ <h4 class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+ <span>💵</span>
+ <span>Physical Banknote &amp; Coin Counter</span>
+ </h4>
+ <p class="text-[11px] text-slate-400">Count the notes in your wallet to verify your exact cash-in-hand</p>
+ </div>
+ <div class="flex items-center gap-2">
+ <span class="text-xs text-slate-300">Tallied: <strong id="noteCounterTotalLabel" class="font-mono text-amber-300 text-sm">$0.00</strong></span>
+ <button type="button" onclick="clearNoteCounter()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300">Reset</button>
+ </div>
+ </div>
+
+ <div id="banknoteCounterGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+ <!-- Dynamically populated denominations -->
+ </div>
+
+ <div class="flex justify-end pt-1">
+ <button type="button" onclick="applyNoteCounterToWallet()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 shadow-md">
+ <i class="ph-bold ph-check-fat"></i>
+ <span>Set Wallet Cash to Tallied Total</span>
+ </button>
+ </div>
+ </div>
+
+ <!-- 6. Recent Wallet Activity Mini-Log -->
+ <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
+ <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Recent Wallet &amp; Bank Movements (Last 12)</h4>
+ <div id="walletHistoryList" class="divide-y divide-slate-800/70 max-h-44 overflow-y-auto text-xs">
+ <!-- Populated by JS -->
+ </div>
+ </div>
+ </div>
+
+ <div class="p-3 border-t border-slate-800 bg-slate-900/90 flex items-center justify-end shrink-0">
+ <button onclick="closeWalletModal()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">
+ Done
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <!-- ===================================================================
+ MODAL 4: FIRST-RUN WELCOME TOUR & 4-STEP GUIDED SETUP WIZARD
+ =================================================================== -->
+ <div id="onboardingModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4">
+ <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col border border-sky-500/35 shadow-2xl overflow-hidden">
+ <div class="p-4 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between gap-2 shrink-0">
+ <div class="flex items-center gap-2.5 min-w-0">
+ <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-purple-600 flex items-center justify-center text-white shrink-0 shadow-md">
+ <i class="ph-bold ph-graduation-cap text-lg"></i>
+ </div>
+ <div class="min-w-0">
+ <h3 class="text-sm sm:text-base font-extrabold text-white truncate">Welcome to UniSpend Pro</h3>
+ <p class="text-[11px] text-slate-400 truncate">Clean zero-fake-data setup tailored to your campus life</p>
+ </div>
+ </div>
+ <button type="button" onclick="onboardingSkipToCleanStart()" class="usp-btn usp-btn-sm bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 shrink-0">
+ Skip
+ </button>
+ </div>
+
+ <!-- 4-Step Progress Bar -->
+ <div class="px-4 py-2.5 border-b border-slate-800/80 bg-slate-950/60 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+ <button type="button" id="onbStepDot1" onclick="onboardingGoStep(1)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40 whitespace-nowrap">1. Feature Tour</button>
+ <button type="button" id="onbStepDot2" onclick="onboardingGoStep(2)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-400 bg-slate-900/70 border border-slate-800 whitespace-nowrap">2. Theme</button>
+ <button type="button" id="onbStepDot3" onclick="onboardingGoStep(3)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-400 bg-slate-900/70 border border-slate-800 whitespace-nowrap">3. Wallet &amp; Fees</button>
+ <button type="button" id="onbStepDot4" onclick="onboardingGoStep(4)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-400 bg-slate-900/70 border border-slate-800 whitespace-nowrap">4. Budget &amp; PIN</button>
+ </div>
+
+ <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+ <!-- STEP 1: INTERACTIVE FEATURE TOUR -->
+ <div id="onbStep1" class="space-y-3.5">
+ <div id="onbTourCard">
+ <!-- Populated dynamically by onboarding.js -->
+ </div>
+ <div class="flex items-center justify-between gap-2 pt-1">
+ <button type="button" onclick="onboardingStepTourSlide(-1)" class="usp-btn usp-btn-sm bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+ <i class="ph-bold ph-caret-left"></i><span>Prev Tip</span>
+ </button>
+ <div id="onbTourDots" class="flex items-center gap-1.5"></div>
+ <button type="button" onclick="onboardingStepTourSlide(1)" class="usp-btn usp-btn-sm bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35">
+ <span>Next Tip</span><i class="ph-bold ph-caret-right"></i>
+ </button>
+ </div>
+ </div>
+
+ <!-- STEP 2: THEME & DARK / LIGHT MODE -->
+ <div id="onbStep2" class="hidden space-y-4">
+ <div>
+ <h4 class="text-sm font-extrabold text-white">Choose Your Look</h4>
+ <p class="text-xs text-slate-400 mt-0.5">The original <strong class="text-sky-300">UniSpend Classic Dark</strong> theme is selected by default — or pick an alternative theme &amp; Dark/Light mode below.</p>
+ </div>
+ <div class="flex items-center gap-2 bg-slate-900/80 p-1.5 rounded-xl border border-slate-800">
+ <button type="button" id="onbModeDarkBtn" onclick="onboardingSetColorMode('dark')" class="usp-btn usp-btn-sm flex-1 bg-sky-500 text-white usp-solid-btn">
+ <i class="ph-bold ph-moon"></i><span>Dark Mode</span>
+ </button>
+ <button type="button" id="onbModeLightBtn" onclick="onboardingSetColorMode('light')" class="usp-btn usp-btn-sm flex-1 bg-slate-800 text-slate-300 border border-slate-700">
+ <i class="ph-bold ph-sun"></i><span>Light Mode</span>
+ </button>
+ </div>
+ <div id="onbThemeGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <!-- Populated dynamically by onboarding.js -->
+ </div>
+ </div>
+
+ <!-- STEP 3: CURRENCY, REAL BALANCES & CAMPUS FEE OPT-OUTS -->
+ <div id="onbStep3" class="hidden space-y-4">
+ <div>
+ <h4 class="text-sm font-extrabold text-white">Currency, Starting Wallet &amp; Campus Fees</h4>
+ <p class="text-xs text-slate-400 mt-0.5">Enter your real Cash &amp; Bank balances (or leave at 0). Hide fees that don't apply to you.</p>
+ </div>
+ <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+ <div>
+ <label class="block text-xs font-semibold text-slate-300 mb-1">Currency</label>
+ <select id="onbCurrencySelect" onchange="updateOnboardingCurrencySymbols()" class="w-full bg-slate-950 border border-sky-500/40 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-sky-400">
+ <option value="USD">🇺🇸 USD ($)</option>
+ <option value="LKR">🇱🇰 LKR (Rs.)</option>
+ <option value="EUR">🇪🇺 EUR (€)</option>
+ <option value="GBP">🇬🇧 GBP (£)</option>
+ <option value="CAD">🇨🇦 CAD (C$)</option>
+ <option value="AUD">🇦🇺 AUD (A$)</option>
+ <option value="SGD">🇸🇬 SGD (S$)</option>
+ <option value="JPY">🇯🇵 JPY (¥)</option>
+ <option value="INR">🇮🇳 INR (₹)</option>
+ <option value="MYR">🇲🇾 MYR (RM)</option>
+ </select>
+ </div>
+ <div>
+ <label class="block text-xs font-semibold text-slate-300 mb-1">💵 Cash on Hand (<span id="onbCurrencySymCash" class="font-mono text-emerald-400">$</span>)</label>
+ <input type="text" inputmode="decimal" id="onbCashInput" value="0" placeholder="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono font-bold text-emerald-300 focus:outline-none focus:border-emerald-500">
+ </div>
+ <div>
+ <label class="block text-xs font-semibold text-slate-300 mb-1">🏦 Bank / QR Balance (<span id="onbCurrencySymBank" class="font-mono text-sky-400">$</span>)</label>
+ <input type="text" inputmode="decimal" id="onbBankInput" value="0" placeholder="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono font-bold text-sky-300 focus:outline-none focus:border-sky-500">
+ </div>
+ </div>
+
+ <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+ <p class="text-xs font-bold text-white flex items-center gap-1.5">
+ <i class="ph-bold ph-sliders text-sky-400"></i>
+ <span>Campus Fee Opt-Outs (Hide Irrelevant Notices)</span>
+ </p>
+ <label class="flex items-start gap-2.5 cursor-pointer">
+ <input type="checkbox" id="onbFreeHostel" class="mt-0.5 rounded bg-slate-950 border-slate-700 text-sky-500 focus:ring-0">
+ <span class="text-xs text-slate-300"><strong class="text-white">Free University Hostel / Living at Home</strong> — hides <em>Dorm / Housing &amp; Rent</em> from dropdowns, caps, and insights.</span>
+ </label>
+ <label class="flex items-start gap-2.5 cursor-pointer">
+ <input type="checkbox" id="onbFreeTuition" class="mt-0.5 rounded bg-slate-950 border-slate-700 text-sky-500 focus:ring-0">
+ <span class="text-xs text-slate-300"><strong class="text-white">Free Education / Full Tuition Scholarship</strong> — hides <em>Tuition &amp; Academic Fees</em> across the app.</span>
+ </label>
+ </div>
+ </div>
+
+ <!-- STEP 4: MONTHLY BUDGET & OPTIONAL PIN LOCK -->
+ <div id="onbStep4" class="hidden space-y-4">
+ <div>
+ <h4 class="text-sm font-extrabold text-white">Monthly Living Budget &amp; Optional Privacy PIN</h4>
+ <p class="text-xs text-slate-400 mt-0.5">Set your monthly living target so Today's Safe Pocket calculates accurately from day one.</p>
+ </div>
+ <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+ <label class="block text-xs font-semibold text-slate-300">Monthly Living Budget (<span id="onbCurrencySymBudget" class="font-mono text-emerald-400">$</span>)</label>
+ <input type="text" inputmode="decimal" id="onbBudgetInput" placeholder="e.g. 400" class="w-full bg-slate-950 border border-emerald-500/40 rounded-xl px-3 py-2 text-base font-mono font-extrabold text-emerald-300 focus:outline-none focus:border-emerald-400">
+ <div id="onbBudgetPresetChips" class="flex flex-wrap gap-1.5"></div>
+ </div>
+
+ <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+ <p class="text-xs font-bold text-white flex items-center gap-1.5">
+ <i class="ph-bold ph-lock-key text-amber-400"></i>
+ <span>Optional App PIN Lock (4–6 Digits)</span>
+ </p>
+ <p class="text-[11px] text-slate-400">Protect your balances on shared devices using salted PBKDF2-SHA256 hashing. Leave blank to skip.</p>
+ <p id="onbPinAlreadyActiveNote" class="hidden text-[11px] text-emerald-300 font-semibold">A PIN lock is already active. Leave blank to keep it or enter a new PIN to replace it.</p>
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <input type="password" inputmode="numeric" maxlength="6" id="onbPinInput" placeholder="Optional 4–6 digit PIN" autocomplete="new-password" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-amber-400">
+ <input type="password" inputmode="numeric" maxlength="6" id="onbPinConfirmInput" placeholder="Confirm PIN" autocomplete="new-password" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-amber-400">
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="p-3.5 border-t border-slate-800 bg-slate-900/90 flex items-center justify-between gap-2 shrink-0">
+ <button type="button" id="onbPrevBtn" onclick="onboardingGoStep(Math.max(1, Number(document.querySelector('#onbStep2:not(.hidden)') ? 1 : document.querySelector('#onbStep3:not(.hidden)') ? 2 : 3)))" class="hidden usp-btn usp-btn-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+ <i class="ph-bold ph-arrow-left"></i><span>Back</span>
+ </button>
+ <div class="flex items-center gap-2 ml-auto">
+ <button type="button" id="onbNextBtn" onclick="onboardingGoStep(document.querySelector('#onbStep1:not(.hidden)') ? 2 : document.querySelector('#onbStep2:not(.hidden)') ? 3 : 4)" class="usp-btn usp-btn-md usp-solid-btn bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white">
+ <span>Continue</span><i class="ph-bold ph-arrow-right"></i>
+ </button>
+ <button type="button" id="onbFinishBtn" onclick="onboardingFinishSetup()" class="hidden usp-btn usp-btn-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold">
+ <i class="ph-bold ph-check-circle"></i><span>Launch Dashboard</span>
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- ===================================================================
+ MODAL 5: CUSTOMIZATION STUDIO (THEMES, CATEGORIES, LAYOUT, PIN & RESET)
+ =================================================================== -->
+ <div id="customizeModal" onclick="if(event.target===this) closeCustomizeModal()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+ <div class="glass-card rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col border border-sky-500/35 shadow-2xl overflow-hidden">
+ <div class="p-4 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between shrink-0">
+ <div class="flex items-center gap-2.5">
+ <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400">
+ <i class="ph-bold ph-palette text-lg"></i>
+ </div>
+ <div>
+ <h3 class="text-sm sm:text-base font-bold text-white">Customization Studio &amp; Security</h3>
+ <p class="text-[11px] text-slate-400">Themes, Dark/Light mode, hidden campus fees, layout &amp; PIN lock — safely resettable anytime</p>
+ </div>
+ </div>
+ <button type="button" onclick="closeCustomizeModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800">
+ <i class="ph-bold ph-x text-base"></i>
+ </button>
+ </div>
+
+ <div class="p-4 overflow-y-auto space-y-4">
+ <!-- 1. Theme & Dark/Light Mode -->
+ <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800 space-y-3">
+ <div class="flex flex-wrap items-center justify-between gap-2">
+ <div>
+ <h4 class="text-xs font-bold text-white">Theme &amp; Appearance Mode</h4>
+ <p class="text-[11px] text-slate-400">All 5 themes support both Dark Mode and crisp Light Mode</p>
+ </div>
+ <div class="flex items-center gap-1.5">
+ <button type="button" id="custModeDarkBtn" onclick="setColorMode('dark', true)" class="usp-btn usp-btn-sm bg-sky-500 text-white usp-solid-btn">
+ <i class="ph-bold ph-moon"></i><span>Dark</span>
+ </button>
+ <button type="button" id="custModeLightBtn" onclick="setColorMode('light', true)" class="usp-btn usp-btn-sm bg-slate-800 text-slate-300 border border-slate-700">
+ <i class="ph-bold ph-sun"></i><span>Light</span>
+ </button>
+ </div>
+ </div>
+ <div id="customizeThemeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+ <!-- Populated dynamically by customize.js -->
+ </div>
+ </div>
+
+ <!-- 2. Campus Fee Opt-Outs & Active Categories -->
+ <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800 space-y-3">
+ <div>
+ <h4 class="text-xs font-bold text-white">Campus Fee Opt-Outs &amp; Active Categories</h4>
+ <p class="text-[11px] text-slate-400">Hide categories that don't apply to you (like Rent for free-hostel students) — removes them from forms, caps, and notices</p>
+ </div>
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+ <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 cursor-pointer">
+ <span class="text-xs text-slate-200 font-medium">🏠 Free Hostel (Hide Rent)</span>
+ <input type="checkbox" id="custPresetFreeHostel" onchange="applyCampusFeePreset('free_hostel')" class="rounded bg-slate-900 border-slate-700 text-sky-500 focus:ring-0">
+ </label>
+ <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 cursor-pointer">
+ <span class="text-xs text-slate-200 font-medium">🎓 Free Education (Hide Tuition)</span>
+ <input type="checkbox" id="custPresetFreeTuition" onchange="applyCampusFeePreset('free_tuition')" class="rounded bg-slate-900 border-slate-700 text-sky-500 focus:ring-0">
+ </label>
+ </div>
+ <div id="customizeCategoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-52 overflow-y-auto pr-1">
+ <!-- Populated dynamically by customize.js -->
+ </div>
+ </div>
+
+ <!-- 3. Dashboard Sections, Density & Help Hints -->
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+ <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800 space-y-2">
+ <h4 class="text-xs font-bold text-white">Overview Sections</h4>
+ <label class="flex items-center justify-between text-xs text-slate-300 cursor-pointer py-1">
+ <span>Live Wallet &amp; Cash-in-Hand Bar</span>
+ <input type="checkbox" id="custSecWallet" onchange="toggleDashboardSection('walletBar')" checked class="rounded bg-slate-950 border-slate-700 text-sky-500 focus:ring-0">
+ </label>
+ <label class="flex items-center justify-between text-xs text-slate-300 cursor-pointer py-1">
+ <span>Today's Safe Pocket &amp; Streak</span>
+ <input type="checkbox" id="custSecPocket" onchange="toggleDashboardSection('safePocket')" checked class="rounded bg-slate-950 border-slate-700 text-sky-500 focus:ring-0">
+ </label>
+ <label class="flex items-center justify-between text-xs text-slate-300 cursor-pointer py-1">
+ <span>Magic Bar &amp; 1-Tap Chips</span>
+ <input type="checkbox" id="custSecMagic" onchange="toggleDashboardSection('magicBar')" checked class="rounded bg-slate-950 border-slate-700 text-sky-500 focus:ring-0">
+ </label>
+ <label class="flex items-center justify-between text-xs text-slate-300 cursor-pointer py-1">
+ <span>Top Smart Insight Banner</span>
+ <input type="checkbox" id="custSecInsight" onchange="toggleDashboardSection('topInsight')" checked class="rounded bg-slate-950 border-slate-700 text-sky-500 focus:ring-0">
+ </label>
+ </div>
+
+ <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800 space-y-3">
+ <div>
+ <h4 class="text-xs font-bold text-white mb-1.5">Display Density</h4>
+ <div class="flex items-center gap-1.5">
+ <button type="button" id="custDensityComfortable" onclick="setDisplayDensity('comfortable')" class="usp-btn usp-btn-sm flex-1 bg-sky-500 text-white usp-solid-btn">Comfortable</button>
+ <button type="button" id="custDensityCompact" onclick="setDisplayDensity('compact')" class="usp-btn usp-btn-sm flex-1 bg-slate-800 text-slate-300 border border-slate-700">Compact</button>
+ </div>
+ </div>
+
+ <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+ <div>
+ <p class="text-xs font-bold text-white">Action Help Hints</p>
+ <p class="text-[11px] text-slate-400">PC hover &amp; mobile long-press button guides</p>
+ </div>
+ <input type="checkbox" id="custHelpHintsToggle" onchange="toggleHelpHints(false)" checked class="rounded bg-slate-950 border-slate-700 text-sky-500 focus:ring-0">
+ </div>
+
+ <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+ <span class="text-xs text-slate-300">Welcome Tour &amp; Setup</span>
+ <button type="button" onclick="closeCustomizeModal(); openOnboardingWizard(true);" class="usp-btn usp-btn-sm bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">
+ <i class="ph-bold ph-compass"></i><span>Replay Tour</span>
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <!-- 4. Privacy PIN Lock & Safe Reset -->
+ <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <div>
+ <div class="flex items-center gap-2">
+ <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+ <i class="ph-bold ph-shield-check text-amber-400"></i>
+ <span>App Privacy PIN Lock</span>
+ </h4>
+ <span id="securityPinStatusBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">PIN Off</span>
+ </div>
+ <p class="text-[11px] text-slate-400 mt-0.5">Locks balances behind a 4–6 digit salted PBKDF2-SHA256 PIN</p>
+ </div>
+ <div class="flex items-center gap-1.5 shrink-0">
+ <button type="button" onclick="handleSetupOrChangePin()" class="usp-btn usp-btn-sm bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35">
+ <i class="ph-bold ph-lock-key"></i><span id="btnSetupPinLabel">Set PIN Lock</span>
+ </button>
+ <button type="button" id="btnRemovePinLock" onclick="handleRemovePinLock()" class="hidden usp-btn usp-btn-sm bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35">
+ Remove PIN
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <div class="p-3.5 border-t border-slate-800 bg-slate-900/90 flex flex-wrap items-center justify-between gap-2 shrink-0">
+ <button type="button" onclick="resetCustomizationsToDefaults()" class="usp-btn usp-btn-sm bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35" data-help="Restore default Classic Dark theme, show all categories, and reset layout — never touches your expenses or balances">
+ <i class="ph-bold ph-arrow-counter-clockwise"></i><span>Reset Customizations</span>
+ </button>
+ <button type="button" onclick="closeCustomizeModal()" class="usp-btn usp-btn-sm bg-slate-800 hover:bg-slate-700 text-white">
+ Done
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <!-- ===================================================================
+ MODAL 6: PARTIAL IOU SETTLEMENT MODAL
+ =================================================================== -->
+ <div id="partialIouModal" onclick="if(event.target===this) closePartialIouModal()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+ <div class="glass-card rounded-2xl max-w-md w-full border border-sky-500/35 shadow-2xl overflow-hidden">
+ <div class="p-4 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between">
+ <div>
+ <h3 id="partialIouTitle" class="text-sm font-bold text-white">Partial IOU Settlement</h3>
+ <p class="text-[11px] text-slate-400">Remaining: <strong id="partialIouRemaining" class="font-mono text-sky-300">$0.00</strong></p>
+ </div>
+ <button type="button" onclick="closePartialIouModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+ <i class="ph-bold ph-x text-base"></i>
+ </button>
+ </div>
+ <form onsubmit="handlePartialIouSubmit(event)" class="p-4 space-y-3">
+ <div>
+ <label class="block text-xs font-medium text-slate-300 mb-1">Amount Settled Now</label>
+ <input type="text" inputmode="decimal" id="partialIouAmount" required placeholder="e.g. 5.00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono font-bold text-white focus:outline-none focus:border-sky-500">
+ </div>
+ <div>
+ <label class="block text-xs font-medium text-slate-300 mb-1">Wallet Account</label>
+ <select id="partialIouAccount" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+ <option value="cash">💵 Wallet Cash</option>
+ <option value="bank">🏦 Bank / QR</option>
+ </select>
+ </div>
+ <div class="flex items-center justify-end gap-2 pt-1">
+ <button type="button" onclick="closePartialIouModal()" class="usp-btn usp-btn-sm bg-slate-800 text-slate-300">Cancel</button>
+ <button type="submit" class="usp-btn usp-btn-sm usp-solid-btn bg-sky-500 hover:bg-sky-400 text-white">Apply Partial Payment</button>
+ </div>
+ </form>
+ </div>
+ </div>
+
+ <!-- ===================================================================
+ MODAL 7: PRIVACY PIN LOCK OVERLAY
+ =================================================================== -->
+ <div id="pinLockOverlay" class="fixed inset-0 z-[100] hidden bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4">
+ <div class="glass-card rounded-2xl max-w-sm w-full p-6 border border-sky-500/35 shadow-2xl text-center space-y-4">
+ <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-white mx-auto shadow-lg">
+ <i class="ph-bold ph-lock-key text-2xl"></i>
+ </div>
+ <div>
+ <h3 class="text-base font-extrabold text-white">UniSpend Pro Locked</h3>
+ <p class="text-xs text-slate-400 mt-1">Enter your 4–6 digit privacy PIN to unlock your finances.</p>
+ </div>
+ <form onsubmit="handlePinUnlockSubmit(event)" class="space-y-3">
+ <input type="password" inputmode="numeric" maxlength="6" id="pinUnlockInput" placeholder="••••" autocomplete="current-password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-center text-lg font-mono tracking-[0.4em] text-white focus:outline-none focus:border-sky-400">
+ <p id="pinUnlockError" class="hidden text-xs text-rose-400 font-medium"></p>
+ <button type="submit" id="pinUnlockSubmitBtn" class="usp-btn usp-btn-lg usp-solid-btn w-full bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white">
+ <i class="ph-bold ph-lock-open"></i><span>Unlock Vault</span>
+ </button>
+ </form>
+ </div>
+ </div>
+
+ <!-- ===================================================================
+ MODAL 8: REUSABLE IN-APP SECURE PROMPT / CONFIRMATION DIALOG
+ =================================================================== -->
+ <div id="securePromptModal" onclick="if(event.target===this) closeSecureDialog(null)" class="fixed inset-0 z-[110] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+ <div class="glass-card rounded-2xl max-w-md w-full border border-slate-700 shadow-2xl overflow-hidden">
+ <div class="p-4 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between gap-2">
+ <h3 id="secureDialogTitle" class="text-sm font-bold text-white">Confirm Action</h3>
+ <button type="button" onclick="closeSecureDialog(null)" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+ <i class="ph-bold ph-x text-base"></i>
+ </button>
+ </div>
+ <form onsubmit="handleSecureDialogSubmit(event)" class="p-4 space-y-3">
+ <p id="secureDialogSubtitle" class="text-xs text-slate-300 leading-relaxed"></p>
+ <div id="secureDialogInputWrap" class="hidden space-y-2">
+ <input type="password" id="secureDialogInput1" autocomplete="off" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-sky-500">
+ <div id="secureDialogInput2Wrap" class="hidden">
+ <input type="password" id="secureDialogInput2" autocomplete="off" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-sky-500">
+ </div>
+ </div>
+ <p id="secureDialogError" class="hidden text-xs text-rose-400 font-medium"></p>
+ <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+ <button type="button" onclick="closeSecureDialog(null)" class="usp-btn usp-btn-sm bg-slate-800 hover:bg-slate-700 text-slate-300">Cancel</button>
+ <button type="button" id="secureDialogSecondaryBtn" onclick="handleSecureDialogSecondary()" class="hidden usp-btn usp-btn-sm bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35">Secondary</button>
+ <button type="submit" id="secureDialogConfirmBtn" class="usp-btn usp-btn-sm usp-solid-btn bg-sky-500 hover:bg-sky-400 text-white">Confirm</button>
+ </div>
+ </form>
+ </div>
+ </div>
+
+ <!-- Custom Toast Notification Container -->
+ <div id="toastContainer" class="fixed bottom-20 lg:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
+
+ <!-- ===================================================================
+ MODULAR PRODUCTION APPLICATION SCRIPT
+ =================================================================== -->
+
+    <!-- Classic Offline-Safe & GitHub Pages Scripts (Works on file:// double-click & HTTPS) -->
+    <script defer src="./assets/charts.js"></script>
+    <script defer src="./assets/app.js"></script>
+  </body>
+</html>
