@@ -1,11 +1,9 @@
 /**
- * UniSpend Pro — Single-File Production Verifier & Dist Builder
+ * UniSpend Pro — Single-File + PWA Production Verifier & Dist Builder
  *
- * Validates that the single self-contained `index.html`:
- *   1. Contains valid embedded CSS (<style id="unispend-styles">) with zero parse errors
- *   2. Contains valid classic JavaScript (<script id="unispend-charts"> & <script id="unispend-app">)
- *   3. Has zero broken local relative asset links or ES module tags
- *   4. Mirrors cleanly to `dist/index.html` for static hosts and build checks
+ * Validates that `index.html` remains 100% self-contained for local file:// opening
+ * while mirroring the companion PWA assets (manifest, service worker, icons) to `dist/`
+ * for seamless GitHub Pages and static hosting.
  */
 
 import fs from 'node:fs';
@@ -18,6 +16,16 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const INDEX_PATH = path.join(ROOT, 'index.html');
 const DIST_DIR = path.join(ROOT, 'dist');
+
+const PWA_ASSETS = [
+  'manifest.webmanifest',
+  'sw.js',
+  'icon.svg',
+  'pwa-192x192.png',
+  'pwa-512x512.png',
+  'pwa-maskable-512x512.png',
+  'apple-touch-icon.png',
+];
 
 function main() {
   if (!fs.existsSync(INDEX_PATH)) {
@@ -46,13 +54,23 @@ function main() {
   new vm.Script(chartsMatch[1], { filename: 'index.html#unispend-charts' });
   new vm.Script(appMatch[1], { filename: 'index.html#unispend-app' });
 
-  // Mirror single self-contained index.html into dist/
+  // Mirror self-contained index.html + companion PWA assets into dist/
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(DIST_DIR, { recursive: true });
   fs.writeFileSync(path.join(DIST_DIR, 'index.html'), html, 'utf8');
 
+  let copiedPwa = 0;
+  for (const file of PWA_ASSETS) {
+    const src = path.join(ROOT, file);
+    if (!fs.existsSync(src)) {
+      throw new Error(`Missing required PWA asset: ${file}`);
+    }
+    fs.copyFileSync(src, path.join(DIST_DIR, file));
+    copiedPwa++;
+  }
+
   const kb = (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1);
-  console.log(`Verified & packaged single self-contained index.html (${kb} KB) -> dist/index.html`);
+  console.log(`Verified & packaged index.html (${kb} KB) + ${copiedPwa} PWA assets -> dist/`);
 }
 
 try {
