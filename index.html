@@ -626,6 +626,240 @@
       border-color: var(--usp-accent) !important;
       box-shadow: 0 0 0 2px var(--usp-accent-soft);
     }
+
+    /* Full-Theme Binding for Custom Dropdown Triggers, Desktop Popups & Mobile Bottom-Sheet Pickers */
+    ::selection {
+      background-color: var(--usp-accent-soft) !important;
+      color: var(--usp-accent) !important;
+    }
+    html.light ::selection {
+      color: var(--usp-accent-strong) !important;
+    }
+    input[type="checkbox"],
+    input[type="radio"] {
+      accent-color: var(--usp-accent) !important;
+    }
+    .usp-select-trigger {
+      background-color: var(--usp-input-bg) !important;
+      border-color: var(--usp-border) !important;
+      color: #E2E8F0 !important;
+      transition: background-color .14s ease, border-color .14s ease, color .14s ease, box-shadow .14s ease;
+    }
+    .usp-select-trigger:hover {
+      background-color: var(--usp-surface-hover) !important;
+      border-color: var(--usp-accent-border) !important;
+    }
+    .usp-select-trigger.is-open,
+    .usp-select-trigger:focus-visible {
+      background-color: var(--usp-surface-2) !important;
+      border-color: var(--usp-accent) !important;
+      box-shadow: 0 0 0 2px var(--usp-accent-soft) !important;
+    }
+    .usp-select-trigger.usp-accent-sky,
+    .usp-select-trigger.usp-accent-indigo {
+      background-color: var(--usp-surface-2) !important;
+      border-color: var(--usp-accent-border) !important;
+      color: var(--usp-accent) !important;
+    }
+    .usp-select-trigger.usp-accent-sky:hover,
+    .usp-select-trigger.usp-accent-sky.is-open,
+    .usp-select-trigger.usp-accent-indigo:hover,
+    .usp-select-trigger.usp-accent-indigo.is-open {
+      background-color: var(--usp-surface-hover) !important;
+      border-color: var(--usp-accent) !important;
+      box-shadow: 0 0 0 2px var(--usp-accent-soft) !important;
+    }
+    .usp-select-trigger.usp-accent-emerald {
+      background-color: var(--usp-surface-2) !important;
+    }
+    .usp-select-caret {
+      color: var(--usp-chart-muted) !important;
+    }
+    .usp-select-trigger.is-open .usp-select-caret,
+    .usp-select-trigger:hover .usp-select-caret {
+      color: var(--usp-accent) !important;
+    }
+    html.light .usp-select-trigger {
+      background-color: var(--usp-input-bg) !important;
+      border-color: var(--usp-border) !important;
+      color: #0F172A !important;
+    }
+    html.light .usp-select-trigger:hover {
+      background-color: var(--usp-surface-hover) !important;
+      border-color: var(--usp-accent-border) !important;
+    }
+    html.light .usp-select-trigger.usp-accent-sky,
+    html.light .usp-select-trigger.usp-accent-indigo {
+      background-color: var(--usp-surface-2) !important;
+      border-color: var(--usp-accent-border) !important;
+      color: var(--usp-accent-strong) !important;
+    }
+    html.light .usp-select-trigger.usp-accent-emerald {
+      background-color: var(--usp-surface-2) !important;
+    }
+
+    /* Dropdown Popup Panel (PC) & Slide-Up Bottom Sheet (Mobile) */
+    .usp-select-portal {
+      z-index: 120 !important;
+    }
+    .usp-select-panel {
+      background-color: var(--usp-surface) !important;
+      border-color: var(--usp-accent-border) !important;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.58), 0 0 0 1px var(--usp-border) !important;
+    }
+    .usp-select-portal.is-mobile .usp-select-panel {
+      position: fixed !important;
+      top: auto !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: 78dvh !important;
+      margin: 0 !important;
+      border-color: var(--usp-border) !important;
+      border-top-color: var(--usp-accent-border) !important;
+      border-bottom: none !important;
+      border-radius: 1.5rem 1.5rem 0 0 !important;
+      padding-bottom: calc(.5rem + env(safe-area-inset-bottom, 0px)) !important;
+      opacity: 0;
+      transform: translate3d(0, 100%, 0);
+      transition: transform .18s cubic-bezier(.16,1,.3,1), opacity .15s ease;
+    }
+    .usp-select-portal.is-mobile.is-visible .usp-select-panel {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .usp-select-handle span {
+      background-color: var(--usp-accent-border) !important;
+    }
+    .usp-select-header {
+      border-bottom-color: var(--usp-border) !important;
+    }
+    .usp-select-title {
+      color: #F8FAFC !important;
+    }
+    .usp-select-close {
+      background-color: var(--usp-surface-2) !important;
+      border-color: var(--usp-border) !important;
+      color: #CBD5E1 !important;
+    }
+    .usp-select-close:hover {
+      background-color: var(--usp-surface-hover) !important;
+      border-color: var(--usp-accent-border) !important;
+      color: var(--usp-accent) !important;
+    }
+    .usp-select-search-wrap {
+      border-bottom-color: var(--usp-border) !important;
+    }
+    .usp-select-search {
+      background-color: var(--usp-input-bg) !important;
+      border-color: var(--usp-border) !important;
+      color: #F8FAFC !important;
+    }
+    .usp-select-search:focus {
+      border-color: var(--usp-accent) !important;
+      box-shadow: 0 0 0 2px var(--usp-accent-soft) !important;
+    }
+    .usp-select-option {
+      color: #CBD5E1 !important;
+    }
+    .usp-select-option:hover,
+    .usp-select-option.is-focused {
+      background-color: var(--usp-surface-hover) !important;
+      border-color: var(--usp-border-subtle) !important;
+      color: #FFFFFF !important;
+    }
+    .usp-select-option.is-selected {
+      background-color: var(--usp-accent-soft) !important;
+      border-color: var(--usp-accent-border) !important;
+      color: var(--usp-accent) !important;
+    }
+    .usp-select-check {
+      color: var(--usp-accent) !important;
+    }
+    .usp-select-check-empty {
+      color: var(--usp-chart-muted) !important;
+      opacity: .45;
+    }
+    html.light .usp-select-panel {
+      background-color: var(--usp-surface) !important;
+      border-color: var(--usp-accent-border) !important;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.16), 0 0 0 1px var(--usp-border) !important;
+    }
+    html.light .usp-select-title {
+      color: #0F172A !important;
+    }
+    html.light .usp-select-close {
+      background-color: var(--usp-surface-2) !important;
+      border-color: var(--usp-border) !important;
+      color: #334155 !important;
+    }
+    html.light .usp-select-search {
+      background-color: var(--usp-input-bg) !important;
+      border-color: var(--usp-border) !important;
+      color: #0F172A !important;
+    }
+    html.light .usp-select-option {
+      color: #1E293B !important;
+    }
+    html.light .usp-select-option:hover,
+    html.light .usp-select-option.is-focused {
+      background-color: var(--usp-surface-hover) !important;
+      color: #0F172A !important;
+    }
+    html.light .usp-select-option.is-selected {
+      background-color: var(--usp-accent-soft) !important;
+      border-color: var(--usp-accent-border) !important;
+      color: var(--usp-accent-strong) !important;
+    }
+
+    /* Full-Theme Binding for Help Popovers, Toasts, Dropzone & PIN Overlay */
+    .usp-help-popover {
+      z-index: 125 !important;
+      background-color: var(--usp-surface) !important;
+      border-color: var(--usp-accent-border) !important;
+      color: #F8FAFC !important;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.54), 0 0 0 1px var(--usp-border) !important;
+    }
+    #toastContainer {
+      z-index: 130 !important;
+    }
+    .usp-help-popover-kicker {
+      color: var(--usp-accent) !important;
+    }
+    html.light .usp-help-popover {
+      background-color: var(--usp-surface) !important;
+      border-color: var(--usp-accent-border) !important;
+      color: #0F172A !important;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16), 0 0 0 1px var(--usp-border) !important;
+    }
+    #toastContainer > div {
+      background-color: var(--usp-surface) !important;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.46), 0 0 0 1px var(--usp-border) !important;
+    }
+    html.light #toastContainer > div {
+      background-color: var(--usp-surface) !important;
+      color: #0F172A !important;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14), 0 0 0 1px var(--usp-border) !important;
+    }
+    #toastContainer > div.usp-toast-info {
+      border-color: var(--usp-accent-border) !important;
+      color: var(--usp-accent) !important;
+    }
+    html.light #toastContainer > div.usp-toast-info {
+      color: var(--usp-accent-strong) !important;
+    }
+    .usp-dropzone.is-dragover {
+      border-color: var(--usp-accent) !important;
+      background-color: var(--usp-accent-soft) !important;
+    }
+    #pinLockOverlay {
+      background-color: var(--usp-bg) !important;
+    }
+    nav.safe-bottom-nav {
+      border-top-color: var(--usp-border) !important;
+    }
     .glass-card-interactive {
       will-change: auto;
       touch-action: manipulation;
@@ -696,6 +930,31 @@
 
     .usp-wallet-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem }
     @media (min-width: 640px) { .usp-wallet-actions { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+    .usp-wallet-card-head {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: .375rem;
+      min-width: 0;
+    }
+    .usp-wallet-card-head > span {
+      align-self: flex-end;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 640px) {
+      .usp-wallet-card-head {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: .375rem;
+      }
+      .usp-wallet-card-head > span {
+        align-self: auto;
+      }
+    }
+    .usp-icon-chip svg { width: 15px; height: 15px; flex-shrink: 0 }
 
     /* PC Navigation Dock */
     .usp-pc-nav-dock {
@@ -850,6 +1109,41 @@
     /* --- 5. UNIVERSAL FLOATING TOOLS DROPDOWN PANEL (Mobile & PC) --- */
     .usp-tools-caret { transition: transform .16s cubic-bezier(.16,1,.3,1) }
     #toolsMenuBtn[aria-expanded="true"] .usp-tools-caret { transform: rotate(180deg) }
+    body.usp-tools-sheet-open { overflow: hidden }
+    .usp-tools-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 68;
+      background: rgba(2, 6, 17, 0.72);
+    }
+    html.light .usp-tools-backdrop {
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .usp-tools-sheet-handle {
+      display: none;
+      justify-content: center;
+      padding: .15rem 0 .25rem;
+      width: 100%;
+    }
+    .usp-tools-sheet-handle span {
+      width: 2.75rem;
+      height: .25rem;
+      border-radius: 999px;
+      background-color: var(--usp-accent-border);
+    }
+    .usp-tools-sheet-head {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--usp-border);
+      color: #F8FAFC;
+    }
+    html.light .usp-tools-sheet-head {
+      color: #0F172A;
+    }
     .usp-controls-tray {
       display: none !important;
       position: absolute;
@@ -861,22 +1155,54 @@
       overscroll-behavior: contain;
       padding: .85rem;
       border-radius: 1rem;
-      background-color: var(--usp-surface);
-      border: 1px solid var(--usp-border);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.56);
+      background-color: var(--usp-surface) !important;
+      border: 1px solid var(--usp-accent-border) !important;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58), 0 0 0 1px var(--usp-border);
       z-index: 65;
       flex-direction: column;
       gap: .7rem;
       transform-origin: top right;
     }
+    .usp-controls-tray [class*="border-slate-"] {
+      border-color: var(--usp-border) !important;
+    }
     .usp-controls-tray.is-open { display: flex !important; animation: uspPopoverIn .16s cubic-bezier(.16,1,.3,1) both }
-    html.light .usp-controls-tray { box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16) }
+    html.light .usp-controls-tray {
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16), 0 0 0 1px var(--usp-border);
+    }
     .usp-controls-tray .usp-tray-selects { display: grid !important; grid-template-columns: 1fr 1fr; gap: .5rem; width: 100% }
     .usp-controls-tray .usp-tray-selects .usp-select-wrap { width: 100% }
     .usp-controls-tray .usp-tray-selects .usp-select-trigger { width: 100%; min-height: 42px; justify-content: space-between }
     .usp-controls-tray .usp-tray-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: .5rem; width: 100% }
     .usp-controls-tray .usp-tray-actions button { width: 100% !important; height: auto !important; min-height: 44px; padding: .5rem .7rem !important; justify-content: flex-start !important; gap: .45rem !important; font-size: .8125rem !important }
     .usp-controls-tray .usp-tray-actions .usp-tray-full { grid-column: 1 / -1; justify-content: center !important }
+    @media (max-width: 899px) {
+      header.usp-header-shell.is-tools-open { z-index: 70 !important }
+      .usp-tools-backdrop.is-open { display: block !important; animation: uspFadeIn .14s ease-out both }
+      .usp-tools-sheet-handle { display: flex }
+      .usp-tools-sheet-head { display: flex }
+      .usp-controls-tray {
+        position: fixed !important;
+        top: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 82dvh !important;
+        margin: 0 !important;
+        border-radius: 1.5rem 1.5rem 0 0 !important;
+        border-color: var(--usp-border) !important;
+        border-top-color: var(--usp-accent-border) !important;
+        border-bottom: none !important;
+        padding: .55rem 1rem calc(1.1rem + env(safe-area-inset-bottom, 0px)) !important;
+        z-index: 70 !important;
+        transform-origin: bottom center !important;
+      }
+      .usp-controls-tray.is-open {
+        animation: uspSheetUp .22s cubic-bezier(.16, 1, .3, 1) both !important;
+      }
+    }
     @media (min-width: 900px) {
       .usp-controls-tray .usp-tray-selects .usp-select-trigger { min-height: 36px }
       .usp-controls-tray .usp-tray-actions button { min-height: 38px; padding: .45rem .65rem !important; font-size: .75rem !important }
@@ -969,7 +1295,7 @@
     @keyframes uspTabEnterLeft { 0% { opacity: 0; transform: translate3d(-16px,0,0) } 100% { opacity: 1; transform: translate3d(0,0,0) } }
     @keyframes uspFadeIn { 0% { opacity: 0 } 100% { opacity: 1 } }
     @keyframes uspModalIn { 0% { opacity: 0; transform: translate3d(0,10px,0) scale(.97) } 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) } }
-    @keyframes uspSheetUp { 0% { opacity: 0; transform: translate3d(0,20px,0) } 100% { opacity: 1; transform: translate3d(0,0,0) } }
+    @keyframes uspSheetUp { 0% { opacity: 0; transform: translate3d(0,100%,0) } 100% { opacity: 1; transform: translate3d(0,0,0) } }
     @keyframes uspPopoverIn { 0% { opacity: 0; transform: translate3d(0,-6px,0) scale(.97) } 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) } }
     @keyframes uspToastIn { 0% { opacity: 0; transform: translate3d(0,10px,0) scale(.97) } 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) } }
     @keyframes uspRevealIn { 0% { opacity: 0; transform: translate3d(0,-5px,0) } 100% { opacity: 1; transform: translate3d(0,0,0) } }
@@ -978,17 +1304,34 @@
     .tab-panel.usp-tab-enter-left { animation: uspTabEnterLeft .18s cubic-bezier(.16,1,.3,1) both }
     #syncModal:not(.hidden), #budgetModal:not(.hidden), #walletModal:not(.hidden), #customizeModal:not(.hidden), #onboardingModal:not(.hidden), #securePromptModal:not(.hidden), #partialIouModal:not(.hidden), #pinLockOverlay:not(.hidden), #pwaIosModal:not(.hidden) { animation: uspFadeIn .14s ease-out both }
     #syncModal:not(.hidden) > .glass-card, #budgetModal:not(.hidden) > .glass-card, #walletModal:not(.hidden) > .glass-card, #customizeModal:not(.hidden) > .glass-card, #onboardingModal:not(.hidden) > .glass-card, #securePromptModal:not(.hidden) > .glass-card, #partialIouModal:not(.hidden) > .glass-card, #pinLockOverlay:not(.hidden) > .glass-card, #pwaIosModal:not(.hidden) > .glass-card { animation: uspModalIn .17s cubic-bezier(.16,1,.3,1) both }
-    @media (max-width: 639px) {
-      #syncModal:not(.hidden) > .glass-card, #budgetModal:not(.hidden) > .glass-card, #walletModal:not(.hidden) > .glass-card, #customizeModal:not(.hidden) > .glass-card, #onboardingModal:not(.hidden) > .glass-card, #securePromptModal:not(.hidden) > .glass-card, #partialIouModal:not(.hidden) > .glass-card, #pwaIosModal:not(.hidden) > .glass-card { animation: uspSheetUp .18s cubic-bezier(.16,1,.3,1) both }
-      #pwaIosModal { align-items: flex-end !important; padding: 0 !important }
-      #pwaIosModal > .glass-card { padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); border-bottom: none !important; border-radius: 1.5rem 1.5rem 0 0 !important; width: 100% !important; max-width: 100% !important }
+    @media (max-width: 899px) {
+      #syncModal, #budgetModal, #walletModal, #customizeModal, #onboardingModal, #securePromptModal, #partialIouModal, #pwaIosModal {
+        align-items: flex-end !important;
+        padding: 0 !important;
+      }
+      #syncModal > .glass-card, #budgetModal > .glass-card, #walletModal > .glass-card, #customizeModal > .glass-card, #onboardingModal > .glass-card, #securePromptModal > .glass-card, #partialIouModal > .glass-card, #pwaIosModal > .glass-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 90dvh !important;
+        margin: 0 !important;
+        border-bottom: none !important;
+        border-radius: 1.5rem 1.5rem 0 0 !important;
+        padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+      }
+      #pwaIosModal > .glass-card {
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      #syncModal:not(.hidden) > .glass-card, #budgetModal:not(.hidden) > .glass-card, #walletModal:not(.hidden) > .glass-card, #customizeModal:not(.hidden) > .glass-card, #onboardingModal:not(.hidden) > .glass-card, #securePromptModal:not(.hidden) > .glass-card, #partialIouModal:not(.hidden) > .glass-card, #pwaIosModal:not(.hidden) > .glass-card {
+        animation: uspSheetUp .22s cubic-bezier(.16,1,.3,1) both !important;
+      }
     }
     .usp-select-backdrop { animation: uspFadeIn .12s ease-out both }
-    .usp-select-panel { animation: uspPopoverIn .14s cubic-bezier(.16,1,.3,1) both }
+    .usp-select-portal.is-desktop.is-visible .usp-select-panel { animation: uspPopoverIn .14s cubic-bezier(.16,1,.3,1) both }
+    .usp-select-portal.is-mobile.is-visible .usp-select-panel { animation: uspSheetUp .22s cubic-bezier(.16,1,.3,1) both }
     #toastContainer > div { animation: uspToastIn .17s cubic-bezier(.16,1,.3,1) both }
     #customPresetDrawer:not(.hidden), #dueRecurringBanner:not(.hidden), #syncAccountSwitchHint:not(.hidden), #affordabilityResultBox:not(.hidden), #pwaOfflineBanner:not(.hidden) { animation: uspRevealIn .15s cubic-bezier(.16,1,.3,1) both }
     @media (prefers-reduced-motion: reduce) {
-      .tab-panel.usp-tab-enter-right, .tab-panel.usp-tab-enter-left, .usp-controls-tray.is-open, #syncModal, #budgetModal, #walletModal, #customizeModal, #onboardingModal, #securePromptModal, #partialIouModal, #pinLockOverlay, #pwaIosModal, #syncModal > .glass-card, #budgetModal > .glass-card, #walletModal > .glass-card, #customizeModal > .glass-card, #onboardingModal > .glass-card, #securePromptModal > .glass-card, #partialIouModal > .glass-card, #pinLockOverlay > .glass-card, #pwaIosModal > .glass-card, .usp-select-backdrop, .usp-select-panel, #toastContainer > div, #customPresetDrawer, #dueRecurringBanner, #syncAccountSwitchHint, #affordabilityResultBox, #pwaOfflineBanner { animation: none !important }
+      .tab-panel.usp-tab-enter-right, .tab-panel.usp-tab-enter-left, .usp-controls-tray.is-open, .usp-tools-backdrop.is-open, #syncModal, #budgetModal, #walletModal, #customizeModal, #onboardingModal, #securePromptModal, #partialIouModal, #pinLockOverlay, #pwaIosModal, #syncModal > .glass-card, #budgetModal > .glass-card, #walletModal > .glass-card, #customizeModal > .glass-card, #onboardingModal > .glass-card, #securePromptModal > .glass-card, #partialIouModal > .glass-card, #pinLockOverlay > .glass-card, #pwaIosModal > .glass-card, .usp-select-backdrop, .usp-select-panel, #toastContainer > div, #customPresetDrawer, #dueRecurringBanner, #syncAccountSwitchHint, #affordabilityResultBox, #pwaOfflineBanner { animation: none !important }
       .usp-pc-tab-slider, .usp-mob-tab-slider { transition: none !important }
     }
 
@@ -1001,25 +1344,25 @@
       background-image: linear-gradient(180deg, rgba(255,255,255,.04) 0%, rgba(255,255,255,0) 100%);
       box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 4px 18px rgba(0,0,0,.28);
     }
-    html[data-glass="on"]:not(.light) .usp-controls-tray {
+    html[data-glass="on"]:not(.light) .usp-controls-tray,
+    html[data-glass="on"]:not(.light) .usp-select-panel {
       background-image: linear-gradient(155deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,0) 60%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 22px 48px rgba(0,0,0,.56);
     }
     html[data-glass="on"].light .glass-card {
-      background-image: linear-gradient(155deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.86) 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 6px 18px rgba(15,23,42,.06);
+      background-image: linear-gradient(155deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,0) 65%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 6px 18px rgba(15,23,42,.06);
     }
     html[data-glass="on"].light .glass-nav {
-      background-image: linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(248,250,252,.92) 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 4px 16px rgba(15,23,42,.06);
+      background-image: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 4px 16px rgba(15,23,42,.06);
     }
-    html[data-glass="on"].light .usp-controls-tray {
-      background-image: linear-gradient(155deg, rgba(255,255,255,.99) 0%, rgba(248,250,252,.94) 100%);
-      box-shadow: inset 0 1px 0 #FFFFFF, 0 20px 44px rgba(15,23,42,.15);
+    html[data-glass="on"].light .usp-controls-tray,
+    html[data-glass="on"].light .usp-select-panel {
+      background-image: linear-gradient(155deg, rgba(255,255,255,.58) 0%, rgba(255,255,255,0) 65%);
     }
     /* Mobile (< 900px): ZERO live backdrop-filter blur anywhere (including sticky top/bottom bars) & zero idle pulse repaints */
     @media (max-width: 899px) {
-      .glass-card, .glass-nav, .usp-controls-tray {
+      .glass-card, .glass-nav, .usp-controls-tray, .usp-select-panel {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
       }
@@ -1029,18 +1372,24 @@
       html:not(.light) body {
         background-image: linear-gradient(180deg, var(--usp-surface) 0%, var(--usp-bg) 220px) !important;
       }
+      html.light body {
+        background-color: var(--usp-bg) !important;
+        background-image: linear-gradient(180deg, var(--usp-surface) 0%, var(--usp-bg) 220px) !important;
+      }
     }
     @media (min-width: 900px) {
       html[data-glass="on"] .glass-card,
       html[data-glass="on"] .glass-nav,
-      html[data-glass="on"] .usp-controls-tray {
+      html[data-glass="on"] .usp-controls-tray,
+      html[data-glass="on"] .usp-select-panel {
         backdrop-filter: blur(10px) saturate(130%);
         -webkit-backdrop-filter: blur(10px) saturate(130%);
       }
     }
     html[data-glass="off"] .glass-card,
     html[data-glass="off"] .glass-nav,
-    html[data-glass="off"] .usp-controls-tray {
+    html[data-glass="off"] .usp-controls-tray,
+    html[data-glass="off"] .usp-select-panel {
       background-image: none !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
@@ -1048,7 +1397,8 @@
     }
     html[data-glass="off"].light .glass-card,
     html[data-glass="off"].light .glass-nav,
-    html[data-glass="off"].light .usp-controls-tray {
+    html[data-glass="off"].light .usp-controls-tray,
+    html[data-glass="off"].light .usp-select-panel {
       box-shadow: 0 2px 10px rgba(15,23,42,.06) !important;
     }
 
@@ -1102,7 +1452,7 @@
     }
     </style>
   </head>
-<body class="min-h-screen antialiased selection:bg-sky-500 selection:text-white pb-28 lg:pb-12">
+<body class="min-h-screen antialiased pb-28 lg:pb-12">
 
  <!-- ===================================================================
  TOP NAVIGATION BAR (Unified 1-Row Bar on BOTH Mobile & PC + Grouped Tools)
@@ -1162,7 +1512,7 @@
  </button>
 
  <button type="button" onclick="syncNowManual()" id="topSyncNowBtn" class="usp-hdr-icon-btn usp-btn-secondary" aria-label="Sync Now" data-help="Sync your ledger and wallet now with your private GitHub Gist cloud vault">
- <span id="topSyncNowIcon" class="inline-flex items-center justify-center"><svg class="usp-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span>
+ <span id="topSyncNowIcon" class="inline-flex items-center justify-center"><svg class="usp-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-15.5-6.36L3 8"/><path d="M3 3.5V8h4.5"/><path d="M3 12a9 9 0 0 0 15.5 6.36L21 16"/><path d="M21 20.5V16h-4.5"/></svg></span>
  </button>
 
  <button type="button" id="headerLockBtn" onclick="lockAppNow()" class="hidden usp-hdr-icon-btn usp-btn-secondary text-amber-300" aria-label="Lock App Now" data-help="Lock UniSpend Pro immediately so your PIN is required to view balances">
@@ -1170,14 +1520,22 @@
  </button>
 
  <button type="button" id="toolsMenuBtn" onclick="toggleToolsPopover()" aria-expanded="false" aria-controls="uspControlsTray" class="usp-hdr-btn usp-btn-secondary" aria-label="Open Tools Menu" data-help="Open Currency, Time Range, Budget Caps, Themes &amp; Glass, Dark/Light mode, Hints, Install App, and CSV Export">
- <svg class="usp-icon-svg usp-brand-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+ <svg class="usp-icon-svg usp-brand-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
  <span class="usp-tools-label">Tools</span>
  <svg class="usp-tools-caret w-3 h-3 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
  </button>
  </div>
 
- <!-- UNIVERSAL FLOATING TOOLS DROPDOWN PANEL (Works identically on Mobile & PC) -->
+ <!-- UNIVERSAL TOOLS PANEL (Bottom Sheet on Mobile <900px, Top-Right Popover on PC) -->
+ <div id="uspToolsBackdrop" class="usp-tools-backdrop" onclick="closeToolsPopover()" aria-hidden="true"></div>
  <div id="uspControlsTray" class="usp-controls-tray">
+ <div class="usp-tools-sheet-handle" aria-hidden="true"><span></span></div>
+ <div class="usp-tools-sheet-head">
+ <span class="text-sm font-bold tracking-tight">Tools &amp; Settings</span>
+ <button type="button" onclick="closeToolsPopover()" class="usp-select-close" aria-label="Close Tools Menu">
+ <i class="ph-bold ph-x"></i>
+ </button>
+ </div>
  <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80 text-[11px] text-slate-400 w-full">
  <span class="min-w-0">Vault: <span id="headerVaultLabel" class="font-mono usp-brand-accent">Offline Ready</span></span>
  <button type="button" onclick="closeToolsPopover(); openSyncModal();" class="usp-brand-accent hover:underline font-semibold shrink-0">Cloud Sync</button>
@@ -1267,10 +1625,10 @@
  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 flex-1 min-w-0">
  <!-- 1. Physical Cash in Wallet -->
  <div onclick="openWalletModal('calibrate')" class="usp-subpanel usp-subpanel-interactive group p-3 rounded-xl cursor-pointer flex flex-col justify-between gap-1.5 min-w-0" data-help="Tap to calibrate your exact physical cash balance in your wallet">
- <div class="flex items-center justify-between gap-1.5 min-w-0">
+ <div class="usp-wallet-card-head">
  <div class="flex items-center gap-1.5 min-w-0">
  <span class="usp-icon-chip text-emerald-400">
- <i class="ph-duotone ph-money text-sm"></i>
+ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><circle cx="12" cy="12" r="2.75"/><path d="M6 9.5h.01M18 14.5h.01"/></svg>
  </span>
  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 whitespace-nowrap">Cash</span>
  </div>
@@ -1284,10 +1642,10 @@
 
  <!-- 2. Bank / Debit / QR Balance -->
  <div onclick="openWalletModal('calibrate')" class="usp-subpanel usp-subpanel-interactive group p-3 rounded-xl cursor-pointer flex flex-col justify-between gap-1.5 min-w-0" data-help="Tap to calibrate your exact Bank, Debit Card, or QR Pay balance">
- <div class="flex items-center justify-between gap-1.5 min-w-0">
+ <div class="usp-wallet-card-head">
  <div class="flex items-center gap-1.5 min-w-0">
  <span class="usp-icon-chip text-sky-400">
- <i class="ph-duotone ph-bank text-sm"></i>
+ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5"/><path d="M4 9.5h16"/><path d="M6.5 9.5v7.5M12 9.5v7.5M17.5 9.5v7.5"/><path d="M3.5 17h17M2.5 20h19"/></svg>
  </span>
  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">Bank / QR</span>
  </div>
@@ -3074,8 +3432,8 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  <div>
  <h4 class="text-xs font-bold text-white mb-1.5">Display Density</h4>
  <div class="flex items-center gap-1.5">
- <button type="button" id="custDensityComfortable" onclick="setDisplayDensity('comfortable')" class="usp-btn usp-btn-sm flex-1 bg-sky-500 text-white usp-solid-btn">Comfortable</button>
- <button type="button" id="custDensityCompact" onclick="setDisplayDensity('compact')" class="usp-btn usp-btn-sm flex-1 bg-slate-800 text-slate-300 border border-slate-700">Compact</button>
+ <button type="button" id="custDensityComfortable" onclick="setDisplayDensity('comfortable')" class="usp-btn usp-btn-sm flex-1 usp-cta-primary usp-solid-btn">Comfortable</button>
+ <button type="button" id="custDensityCompact" onclick="setDisplayDensity('compact')" class="usp-btn usp-btn-sm flex-1 usp-btn-secondary">Compact</button>
  </div>
  </div>
 
@@ -3084,12 +3442,12 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  <p class="text-xs font-bold text-white">Action Help Hints</p>
  <p class="text-[11px] text-slate-400">PC hover &amp; mobile long-press button guides</p>
  </div>
- <input type="checkbox" id="custHelpHintsToggle" onchange="toggleHelpHints(false)" checked class="rounded bg-slate-950 border-slate-700 text-sky-500 focus:ring-0">
+ <input type="checkbox" id="custHelpHintsToggle" onchange="toggleHelpHints(false)" checked class="rounded bg-slate-950 border-slate-700 focus:ring-0">
  </div>
 
  <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
  <span class="text-xs text-slate-300">Welcome Tour &amp; Setup</span>
- <button type="button" onclick="closeCustomizeModal(); openOnboardingWizard(true);" class="usp-btn usp-btn-sm bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">
+ <button type="button" onclick="closeCustomizeModal(); openOnboardingWizard(true);" class="usp-btn usp-btn-sm usp-btn-secondary usp-accent-text">
  <i class="ph-bold ph-compass"></i><span>Replay Tour</span>
  </button>
  </div>
@@ -3134,11 +3492,11 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  MODAL 6: PARTIAL IOU SETTLEMENT MODAL
  =================================================================== -->
  <div id="partialIouModal" onclick="if(event.target===this) closePartialIouModal()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
- <div class="glass-card rounded-2xl max-w-md w-full border border-sky-500/35 shadow-2xl overflow-hidden">
+ <div class="glass-card rounded-2xl max-w-md w-full border shadow-2xl overflow-hidden">
  <div class="p-4 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between">
  <div>
  <h3 id="partialIouTitle" class="text-sm font-bold text-white">Partial IOU Settlement</h3>
- <p class="text-[11px] text-slate-400">Remaining: <strong id="partialIouRemaining" class="font-mono text-sky-300">$0.00</strong></p>
+ <p class="text-[11px] text-slate-400">Remaining: <strong id="partialIouRemaining" class="font-mono usp-accent-text">$0.00</strong></p>
  </div>
  <button type="button" onclick="closePartialIouModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
  <i class="ph-bold ph-x text-base"></i>
@@ -3147,18 +3505,18 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  <form onsubmit="handlePartialIouSubmit(event)" class="p-4 space-y-3">
  <div>
  <label class="block text-xs font-medium text-slate-300 mb-1">Amount Settled Now</label>
- <input type="text" inputmode="decimal" id="partialIouAmount" required placeholder="e.g. 5.00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono font-bold text-white focus:outline-none focus:border-sky-500">
+ <input type="text" inputmode="decimal" id="partialIouAmount" required placeholder="e.g. 5.00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono font-bold text-white focus:outline-none">
  </div>
  <div>
  <label class="block text-xs font-medium text-slate-300 mb-1">Wallet Account</label>
- <select id="partialIouAccount" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+ <select id="partialIouAccount" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
  <option value="cash">💵 Wallet Cash</option>
  <option value="bank">🏦 Bank / QR</option>
  </select>
  </div>
  <div class="flex items-center justify-end gap-2 pt-1">
- <button type="button" onclick="closePartialIouModal()" class="usp-btn usp-btn-sm bg-slate-800 text-slate-300">Cancel</button>
- <button type="submit" class="usp-btn usp-btn-sm usp-solid-btn bg-sky-500 hover:bg-sky-400 text-white">Apply Partial Payment</button>
+ <button type="button" onclick="closePartialIouModal()" class="usp-btn usp-btn-sm usp-btn-secondary">Cancel</button>
+ <button type="submit" class="usp-btn usp-btn-sm usp-cta-primary usp-solid-btn">Apply Partial Payment</button>
  </div>
  </form>
  </div>
@@ -3167,9 +3525,9 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  <!-- ===================================================================
  MODAL 7: PRIVACY PIN LOCK OVERLAY
  =================================================================== -->
- <div id="pinLockOverlay" class="fixed inset-0 z-[100] hidden bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4">
- <div class="glass-card rounded-2xl max-w-sm w-full p-6 border border-sky-500/35 shadow-2xl text-center space-y-4">
- <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-white mx-auto shadow-lg">
+ <div id="pinLockOverlay" class="fixed inset-0 z-[100] hidden backdrop-blur-xl flex items-center justify-center p-4">
+ <div class="glass-card rounded-2xl max-w-sm w-full p-6 border shadow-2xl text-center space-y-4">
+ <div class="w-12 h-12 rounded-2xl usp-brand-mark flex items-center justify-center mx-auto shadow-lg">
  <i class="ph-bold ph-lock-key text-2xl"></i>
  </div>
  <div>
@@ -3177,9 +3535,9 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  <p class="text-xs text-slate-400 mt-1">Enter your 4–6 digit privacy PIN to unlock your finances.</p>
  </div>
  <form onsubmit="handlePinUnlockSubmit(event)" class="space-y-3">
- <input type="password" inputmode="numeric" maxlength="6" id="pinUnlockInput" placeholder="••••" autocomplete="current-password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-center text-lg font-mono tracking-[0.4em] text-white focus:outline-none focus:border-sky-400">
+ <input type="password" inputmode="numeric" maxlength="6" id="pinUnlockInput" placeholder="••••" autocomplete="current-password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-center text-lg font-mono tracking-[0.4em] text-white focus:outline-none">
  <p id="pinUnlockError" class="hidden text-xs text-rose-400 font-medium"></p>
- <button type="submit" id="pinUnlockSubmitBtn" class="usp-btn usp-btn-lg usp-solid-btn w-full bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white">
+ <button type="submit" id="pinUnlockSubmitBtn" class="usp-btn usp-btn-lg usp-cta-primary usp-solid-btn w-full">
  <i class="ph-bold ph-lock-open"></i><span>Unlock Vault</span>
  </button>
  </form>
@@ -3190,7 +3548,7 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  MODAL 8: REUSABLE IN-APP SECURE PROMPT / CONFIRMATION DIALOG
  =================================================================== -->
  <div id="securePromptModal" onclick="if(event.target===this) closeSecureDialog(null)" class="fixed inset-0 z-[110] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
- <div class="glass-card rounded-2xl max-w-md w-full border border-slate-700 shadow-2xl overflow-hidden">
+ <div class="glass-card rounded-2xl max-w-md w-full border shadow-2xl overflow-hidden">
  <div class="p-4 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between gap-2">
  <h3 id="secureDialogTitle" class="text-sm font-bold text-white">Confirm Action</h3>
  <button type="button" onclick="closeSecureDialog(null)" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
@@ -3200,16 +3558,16 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  <form onsubmit="handleSecureDialogSubmit(event)" class="p-4 space-y-3">
  <p id="secureDialogSubtitle" class="text-xs text-slate-300 leading-relaxed"></p>
  <div id="secureDialogInputWrap" class="hidden space-y-2">
- <input type="password" id="secureDialogInput1" autocomplete="off" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-sky-500">
+ <input type="password" id="secureDialogInput1" autocomplete="off" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none">
  <div id="secureDialogInput2Wrap" class="hidden">
- <input type="password" id="secureDialogInput2" autocomplete="off" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-sky-500">
+ <input type="password" id="secureDialogInput2" autocomplete="off" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none">
  </div>
  </div>
  <p id="secureDialogError" class="hidden text-xs text-rose-400 font-medium"></p>
  <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
- <button type="button" onclick="closeSecureDialog(null)" class="usp-btn usp-btn-sm bg-slate-800 hover:bg-slate-700 text-slate-300">Cancel</button>
+ <button type="button" onclick="closeSecureDialog(null)" class="usp-btn usp-btn-sm usp-btn-secondary">Cancel</button>
  <button type="button" id="secureDialogSecondaryBtn" onclick="handleSecureDialogSecondary()" class="hidden usp-btn usp-btn-sm bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35">Secondary</button>
- <button type="submit" id="secureDialogConfirmBtn" class="usp-btn usp-btn-sm usp-solid-btn bg-sky-500 hover:bg-sky-400 text-white">Confirm</button>
+ <button type="submit" id="secureDialogConfirmBtn" class="usp-btn usp-btn-sm usp-cta-primary usp-solid-btn">Confirm</button>
  </div>
  </form>
  </div>
@@ -3217,10 +3575,10 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
 
  <!-- PWA iOS Safari Install Guide Modal -->
  <div id="pwaIosModal" onclick="if(event.target===this) closePwaIosModal()" class="fixed inset-0 z-[110] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
- <div class="glass-card rounded-2xl max-w-md w-full border border-sky-500/35 shadow-2xl overflow-hidden">
+ <div class="glass-card rounded-2xl max-w-md w-full border shadow-2xl overflow-hidden">
  <div class="p-4 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between gap-2">
  <div class="flex items-center gap-2.5 min-w-0">
- <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400 shrink-0">
+ <div class="w-9 h-9 rounded-xl usp-theme-pill flex items-center justify-center shrink-0">
  <i class="ph-duotone ph-sparkle text-lg"></i>
  </div>
  <div class="min-w-0">
@@ -3234,18 +3592,18 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  </div>
  <div class="p-4 space-y-3 text-xs text-slate-200 leading-relaxed">
  <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
- <span class="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-300 font-mono font-bold flex items-center justify-center shrink-0">1</span>
+ <span class="w-6 h-6 rounded-lg usp-theme-pill font-mono font-bold flex items-center justify-center shrink-0">1</span>
  <p>Tap the <strong>Share</strong> button in Safari's bottom toolbar (the square with an upward arrow).</p>
  </div>
  <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
- <span class="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-300 font-mono font-bold flex items-center justify-center shrink-0">2</span>
+ <span class="w-6 h-6 rounded-lg usp-theme-pill font-mono font-bold flex items-center justify-center shrink-0">2</span>
  <p>Scroll down and tap <strong>Add to Home Screen</strong>.</p>
  </div>
  <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
  <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold flex items-center justify-center shrink-0">3</span>
  <p>Tap <strong>Add</strong> in the top-right corner to launch UniSpend Pro fullscreen like a native app.</p>
  </div>
- <button type="button" onclick="closePwaIosModal()" class="w-full usp-btn usp-btn-md usp-solid-btn bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white">
+ <button type="button" onclick="closePwaIosModal()" class="w-full usp-btn usp-btn-md usp-cta-primary usp-solid-btn">
  <span>Got It</span>
  </button>
  </div>
@@ -4634,19 +4992,19 @@ ${item.savings > 0 ? `<span class="font-mono font-semibold text-emerald-400">Sav
   function handleDragOver(event) {
     var _a;
     event.preventDefault();
-    (_a = $("csvDropZone")) == null ? void 0 : _a.classList.add("border-sky-400", "bg-sky-500/10");
+    (_a = $("csvDropZone")) == null ? void 0 : _a.classList.add("is-dragover");
   }
   __name(handleDragOver, "handleDragOver");
   function handleDragLeave(event) {
     var _a;
     event.preventDefault();
-    (_a = $("csvDropZone")) == null ? void 0 : _a.classList.remove("border-sky-400", "bg-sky-500/10");
+    (_a = $("csvDropZone")) == null ? void 0 : _a.classList.remove("is-dragover");
   }
   __name(handleDragLeave, "handleDragLeave");
   function handleDrop(event) {
     var _a;
     event.preventDefault();
-    (_a = $("csvDropZone")) == null ? void 0 : _a.classList.remove("border-sky-400", "bg-sky-500/10");
+    (_a = $("csvDropZone")) == null ? void 0 : _a.classList.remove("is-dragover");
     const file = event.dataTransfer.files && event.dataTransfer.files[0];
     if (!file) return;
     const lower = file.name.toLowerCase();
@@ -5189,12 +5547,12 @@ class="w-11 bg-slate-900 border border-slate-700 rounded-lg py-0.5 text-center t
       const amt = fromUSD(p.baseUSD);
       const chipAcc = getWalletAccountForPayment(p.payment);
       const accIcon = chipAcc === "bank" ? "\u{1F3E6}" : "\u{1F4B5}";
-      const deleteBadge = presetDeleteMode ? `<span data-action="deletePreset" data-id="${escapeHTML(p.id)}" class="ml-1 px-1.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-bold hover:bg-rose-400" title="Remove Chip">\xD7</span>` : `<span onclick="event.stopPropagation(); triggerQuickPreset(${idx}, true)" class="ml-1 px-1.5 py-0.5 rounded-lg bg-sky-500/20 hover:bg-sky-500 hover:text-white text-sky-300 text-[10px] font-bold transition" title="Instant 1-Tap Log (${accIcon} ${chipAcc === "bank" ? "Bank" : "Cash"})">\u26A1</span>`;
+      const deleteBadge = presetDeleteMode ? `<span data-action="deletePreset" data-id="${escapeHTML(p.id)}" class="ml-1 px-1.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-bold hover:bg-rose-400" title="Remove Chip">\xD7</span>` : `<span onclick="event.stopPropagation(); triggerQuickPreset(${idx}, true)" class="ml-1 px-1.5 py-0.5 rounded-lg usp-theme-pill text-[10px] font-bold transition" title="Instant 1-Tap Log (${accIcon} ${chipAcc === "bank" ? "Bank" : "Cash"})">\u26A1</span>`;
       return `
-<div onclick="triggerQuickPreset(${idx}, false)" class="shrink-0 pl-2.5 pr-1.5 py-1 rounded-xl bg-slate-900/95 hover:bg-slate-800 active:scale-95 border border-slate-700/80 hover:border-sky-500/40 text-xs flex items-center gap-1.5 cursor-pointer transition select-none">
+<div onclick="triggerQuickPreset(${idx}, false)" class="usp-subpanel usp-subpanel-interactive shrink-0 pl-2.5 pr-1.5 py-1 rounded-xl active:scale-95 text-xs flex items-center gap-1.5 cursor-pointer transition select-none">
 <span>${escapeHTML(p.emoji)}</span>
 <span class="font-medium text-slate-200">${escapeHTML(p.label)}</span>
-<span class="font-mono text-[11px] text-sky-400 font-semibold">${formatMoney(amt)}</span>
+<span class="font-mono text-[11px] usp-accent-text font-semibold">${formatMoney(amt)}</span>
 <span class="text-[10px] opacity-80" title="Account: ${chipAcc === "bank" ? "Bank / QR" : "Wallet Cash"}">${accIcon}</span>
 ${deleteBadge}
 </div>
@@ -7691,8 +8049,11 @@ ${accBadge}
   function highlightOption(items, idx) {
     items.forEach((el, i) => el.classList.toggle("is-focused", i === idx));
     const target = items[idx];
-    if (target) {
-      target.scrollIntoView({ block: "nearest" });
+    if (target && listEl) {
+      const top = target.offsetTop;
+      const bottom = top + target.offsetHeight;
+      if (top < listEl.scrollTop) listEl.scrollTop = top;
+      else if (bottom > listEl.scrollTop + listEl.clientHeight) listEl.scrollTop = bottom - listEl.clientHeight;
     }
   }
   __name(highlightOption, "highlightOption");
@@ -7754,7 +8115,7 @@ ${accBadge}
     }
     activeSelect = select;
     activeTrigger = trigger;
-    isMobileMode = window.innerWidth < 768;
+    isMobileMode = window.innerWidth < 900;
     const accent = detectSelectAccent(select);
     sheetEl.setAttribute("data-accent", accent);
     portalEl.classList.toggle("is-mobile", isMobileMode);
@@ -7767,7 +8128,9 @@ ${accBadge}
     trigger.setAttribute("aria-expanded", "true");
     trigger.classList.add("is-open");
     sheetEl.style.top = "";
+    sheetEl.style.bottom = "";
     sheetEl.style.left = "";
+    sheetEl.style.right = "";
     sheetEl.style.width = "";
     sheetEl.style.maxHeight = "";
     portalEl.classList.remove("hidden");
@@ -7780,8 +8143,8 @@ ${accBadge}
     requestAnimationFrame(() => {
       portalEl.classList.add("is-visible");
       const selectedEl = listEl.querySelector(".usp-select-option.is-selected");
-      if (selectedEl) {
-        selectedEl.scrollIntoView({ block: "center" });
+      if (selectedEl && listEl) {
+        listEl.scrollTop = Math.max(0, selectedEl.offsetTop - listEl.clientHeight / 2 + selectedEl.offsetHeight / 2);
       }
       if (showSearch && !isMobileMode) {
         searchInputEl.focus({ preventScroll: true });
@@ -8243,17 +8606,27 @@ ${exp.notes ? `<p class="text-[10px] text-slate-400">${escapeHTML(exp.notes)}</p
   function closeToolsPopover() {
     const tray = $("uspControlsTray");
     const btn = $("toolsMenuBtn");
+    const backdrop = $("uspToolsBackdrop");
+    const header = document.querySelector("header.usp-header-shell");
     if (tray) tray.classList.remove("is-open");
+    if (backdrop) backdrop.classList.remove("is-open");
+    if (header) header.classList.remove("is-tools-open");
     if (btn) btn.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("usp-tools-sheet-open");
   }
   __name(closeToolsPopover, "closeToolsPopover");
   function toggleToolsPopover() {
     const tray = $("uspControlsTray");
     const btn = $("toolsMenuBtn");
+    const backdrop = $("uspToolsBackdrop");
+    const header = document.querySelector("header.usp-header-shell");
     if (!tray || !btn) return;
     const willOpen = !tray.classList.contains("is-open");
     tray.classList.toggle("is-open", willOpen);
+    if (backdrop) backdrop.classList.toggle("is-open", willOpen);
+    if (header) header.classList.toggle("is-tools-open", willOpen);
     btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    document.body.classList.toggle("usp-tools-sheet-open", willOpen && window.innerWidth < 900);
   }
   __name(toggleToolsPopover, "toggleToolsPopover");
   function closeDesktopToolsPopover() {
@@ -8531,16 +8904,16 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     const container = $("toastContainer");
     const toast = document.createElement("div");
     const colorMap = {
-      success: "border-emerald-500/50 bg-slate-900/95 text-emerald-300",
-      warning: "border-amber-500/50 bg-slate-900/95 text-amber-300",
-      info: "border-sky-500/50 bg-slate-900/95 text-sky-300"
+      success: "border-emerald-500/50 text-emerald-300",
+      warning: "border-amber-500/50 text-amber-300",
+      info: "usp-toast-info"
     };
     const iconMap = {
       success: "ph-check-circle",
       warning: "ph-warning-circle",
       info: "ph-info"
     };
-    toast.className = `pointer-events-auto flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border shadow-2xl backdrop-blur-md text-xs font-medium transition-all duration-300 ${colorMap[type] || colorMap.info}`;
+    toast.className = `pointer-events-auto flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border shadow-2xl text-xs font-medium transition-all duration-300 ${colorMap[type] || colorMap.info}`;
     const leftDiv = document.createElement("div");
     leftDiv.className = "flex items-center gap-2";
     leftDiv.innerHTML = `<i class="ph-bold ${iconMap[type] || iconMap.info} text-base shrink-0"></i><span>${escapeHTML(message)}</span>`;
@@ -8548,7 +8921,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     if (actionLabel && typeof actionCallback === "function") {
       const toastEpoch = store.stateResetEpoch;
       const actionBtn = document.createElement("button");
-      actionBtn.className = "px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-[11px] shrink-0 transition";
+      actionBtn.className = "px-2.5 py-1 rounded-lg usp-theme-pill font-bold text-[11px] shrink-0 transition";
       actionBtn.textContent = actionLabel;
       actionBtn.onclick = () => {
         if (toastEpoch !== store.stateResetEpoch) {
@@ -8954,7 +9327,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
         const hidden = isCategoryHidden(c.id);
         return `
         <button type="button" onclick="toggleCategoryVisibility('${escapeHTML(c.id).replace(/'/g, "\\'")}')"
-          class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border text-left transition ${hidden ? "bg-slate-950/60 border-slate-800 text-slate-500 opacity-65" : "bg-slate-900/90 border-slate-700/90 text-slate-200 hover:border-sky-500/40"}">
+          class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border text-left transition ${hidden ? "bg-slate-950/60 border-slate-800 text-slate-500 opacity-65" : "usp-subpanel usp-subpanel-interactive text-slate-200"}">
           <span class="flex items-center gap-2 min-w-0">
             <i class="ph-bold ${c.icon} text-sm shrink-0" style="color:${hidden ? "#64748b" : c.color}"></i>
             <span class="text-xs font-medium truncate">${escapeHTML(c.id)}</span>
@@ -10820,7 +11193,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       dots.innerHTML = TOUR_SLIDES.map(
         (_, i) => `
       <button type="button" onclick="onboardingSelectTourSlide(${i})" aria-label="Tour slide ${i + 1}"
-        class="h-2 rounded-full transition-all ${i === currentTourSlide ? "w-6 bg-sky-400" : "w-2 bg-slate-700 hover:bg-slate-500"}"></button>
+        class="h-2 rounded-full transition-all ${i === currentTourSlide ? "w-6 usp-cal-today-dot" : "w-2 bg-slate-700 hover:bg-slate-500"}"></button>
     `
       ).join("");
     }

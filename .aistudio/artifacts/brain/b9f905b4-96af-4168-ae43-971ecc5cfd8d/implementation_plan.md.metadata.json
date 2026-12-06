@@ -1,6 +1,6 @@
 {
-  "summary": "Plan to replace the center bottom-dock + button with a sleek scroll-hiding bottom-right circular FAB on a clean 5-tab mobile dock, and unify full-app theme integration across Overview, Analytics/Calendar/Charts, Insights, Student Hub, Ledger, and all modals.",
-  "updatedAt": "2026-12-06T09:49:29.697735446Z",
+  "summary": "Mobile bottom-sheet unification plan fixing the top-anchoring and downward animation bugs on select pickers, converting the mobile Tools menu into a bottom-attached sheet, and unifying all mobile modals under a single <900px bottom-to-top sheet architecture.",
+  "updatedAt": "2026-12-06T11:21:22.017890738Z",
   "requestFeedback": true,
   "userFacing": true
 }

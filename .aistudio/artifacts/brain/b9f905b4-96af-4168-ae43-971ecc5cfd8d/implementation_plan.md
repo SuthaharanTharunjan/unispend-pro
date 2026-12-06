@@ -1,71 +1,53 @@
-# UniSpend Pro — Scroll-Hiding Mobile FAB & True Full-App Theme Integration
+# Unified Mobile Bottom-Sheet Architecture for Menus, Pickers & Modals
 
-This upgrade restores a clean 5-tab mobile bottom dock paired with a sleek bottom-right circular `+` button that smoothly hides while scrolling down, and extends all 6 Dark/Light themes across every tab, chart, calendar, table, and modal so switching themes transforms the entire application end-to-end.
+Fix the positioning and animation bugs causing mobile dropdown pickers to stick to the top of the screen, and unify all mobile menus—dropdown select pickers, the Tools menu, and every modal—so they reliably slide up from the bottom edge and remain anchored cleanly to the bottom across all mobile viewports.
 
 ## User Review & Critical Decisions
 
 > [!IMPORTANT]
-> All core product preferences were confirmed prior to planning and are locked into this design:
+> Confirmed preference from clarification: on mobile (`< 900px`), **every** menu surface—dropdown pickers, the Tools menu, and all modals—will open as a bottom-attached sheet rising from the bottom edge. Desktop (`>= 900px`) popover and centered-modal behavior remains unchanged.
 
-- **Mobile Quick-Add Button**: Remove the center `+` slot from the mobile bottom bar, restore the balanced 5-tab dock (`Home · Calendar · Insights · Hub · Ledger`), and place a compact circular `+` button at the bottom-right that smoothly hides when scrolling down and reappears on scroll up or near the top.
-- **Full-App Theme Re-Skin**: Switching among the 6 themes (*Obsidian Gold*, *Nordic Mint*, *Midnight Cobalt*, *Stark Arc HUD*, *Iron Man Mark*, and *Cyberpunk Neon* in both Dark and Light modes) will transform every card, inner subpanel, table header, calendar cell, Chart.js series, primary button, active pill, and modal across all 5 tabs.
-- **Deeper Overview Integration**: Elevate the Overview tab alongside Analytics, Insights, Hub, Ledger, and Modals so every page shares one cohesive theme identity instead of falling back to generic slate-and-sky styling.
+- **Unified Mobile Breakpoint (`< 900px`)**: Align dropdown pickers, the Tools menu, and all modals to the exact same `< 900px` mobile threshold used by the mobile bottom navigation dock, eliminating awkward in-between tablet/large-phone viewports (`640px–899px`) where menus floated at the top.
+- **Zero-Drift Bottom Pinning & True Bottom-Up Motion**: Fix inline style leakage (`bottom: auto` persisting from desktop positioning) and replace the downward popover animation on mobile with a dedicated bottom-to-top slide animation (`translate3d(0, 100%, 0)` to `translate3d(0, 0, 0)`).
+- **Mobile Tools Bottom Sheet**: Transform the Tools popover on mobile into a full-width, bottom-anchored sheet with a drag handle, sheet header + close button, and tap-to-dismiss backdrop—layered above the bottom navigation dock while allowing nested Currency/Time pickers to open cleanly on top of it.
 
 ---
 
 ## 1. Overview & Core Concept
 
-- **What It Does**: Eliminates the visual disconnect where Overview looked partially themed while Analytics, Insights, Hub, Ledger, and Modals remained stuck in generic blue-slate, and fixes mobile quick-add ergonomics by moving `+` to an unobtrusive, scroll-aware bottom-right floating circle.
-- **Target Audience / Persona**: University students managing daily cash/bank spending, calendars, group bill splits, and budgets across both desktop browsers and installed mobile PWAs.
-- **Key Value**: Every screen feels intentionally crafted in the user's chosen theme (Quiet Luxury or Stark/Iron Man/Cyberpunk), while mobile reading stays completely unobstructed during scroll.
+- **What It Does**: Guarantees that every menu, selector, and modal opened on mobile rises smoothly from the bottom of the screen and sits flush against the bottom edge (with safe-area inset padding for iPhone/Android gesture bars).
+- **Target Audience / Persona**: Mobile UniSpend Pro users tapping selectors, opening Tools, or adjusting wallets/budgets/themes one-handed with their thumb.
+- **Key Value**: Eliminates top-screen menu glitches, keeps interactive choices comfortably within thumb reach, and delivers native mobile app polish across every tab.
 
 ---
 
 ## 2. User Experience & Visual Design
 
-### Key User Flows
-1. **Mobile Reading & Quick Add**:
-   - The mobile bottom bar shows 5 spacious, evenly spaced tabs (`Home`, `Calendar`, `Insights`, `Hub`, `Ledger`) with crisp single-weight SVG icons and a subtle tonal sliding highlight.
-   - Above the bottom-right corner floats a compact `48×48px` circular `+` button styled with the active theme's primary gradient.
-   - Scrolling down smoothly slides and fades the `+` button away (compositor-only `transform` + `opacity`) so it never covers numbers or text. Scrolling up slightly, returning near the top, or switching tabs glides it smoothly back into thumb reach.
-2. **Instant Full-App Theme Transformation**:
-   - Opening **Tools → Themes & Glass** and picking any of the 6 themes immediately re-skins:
-     - **Overview**: Wallet cards, Safe Pocket strip, 4 KPI cards & icon chips, Magic Bar & 1-tap chips, Quick Log form, Top Insight banner, and Recent Activity header/actions.
-     - **Analytics & Calendar**: Calendar frame, active/today date cells, heat-intensity accent ramps, Day Inspector panel, Weekly/Monthly segmented control, 14-day pulse bar accents, Category Audit table header, and all 3 Chart.js graphs (Essential vs. Optional trend bars, Budget comparison bars, tooltips, and gridlines).
-     - **Insights**: Header toolbar, Adjust Caps action, recommendation cards, and inner action callouts.
-     - **Student Hub**: Bill Splitter, Direct IOU panel, Recurring Bills, Affordability Simulator, Monthly Incomes, Savings Goals, and all primary submit buttons.
-     - **Ledger**: CSV import dropzone, Encrypted Backup / Snapshot panels, search/filter bar, table header, and row hover surfaces.
-     - **All Modals**: Sync, Budget Caps, Wallet Manager, Customization Studio, Onboarding Tour, PIN Lock, and confirmation dialogs (headers, footers, inner panels, active modal tabs, and submit buttons).
-
-### Visual Identity & Theme System
-- **Aesthetic Direction**: Quiet Luxury Fintech structure (single-elevation cards, whisper-thin `1px` hairlines, generous spacing, tabular numerals, zero thick `border-l-4` stripes, one high-contrast primary CTA per action group) powered by semantic theme tokens.
-- **Expanded Theme Token Architecture** (applied identically in Dark and Light modes):
-  - *Canvas & Layered Surfaces*: `--usp-bg`, `--usp-surface` (primary cards & modals), `--usp-surface-2` (subpanels, modal headers, table headers, segmented tracks), `--usp-surface-hover`, and `--usp-input-bg`.
-  - *Hairlines & Separators*: `--usp-border` and `--usp-border-subtle` (replacing hardcoded `border-slate-800` / `border-sky-500/25` everywhere).
-  - *Theme Accents & Gradients*: `--usp-accent`, `--usp-accent-strong`, `--usp-accent-2` (secondary theme accent for dual-tone themes like Stark Arc Gold, Iron Man Crimson/Gold, Cyberpunk Teal/Magenta), `--usp-accent-fg`, `--usp-accent-soft`, `--usp-accent-border`, and `--usp-accent-grad`.
-  - *Chart & Calendar Data Tokens*: `--usp-chart-primary`, `--usp-chart-secondary`, `--usp-chart-muted`, `--usp-chart-grid`, `--usp-chart-tooltip` read live by Chart.js whenever the theme or Dark/Light mode changes.
-- **Typography & Hierarchy**: Existing display/body sans pairing with strict `tabular-nums` monospace figures on every balance, KPI, calendar amount, and ledger cell; clean single-line controls (`whitespace-nowrap shrink-0`).
-- **Interactive Feedback & Motion**:
-  - Scroll-aware FAB hide/reveal settles in `180ms` using GPU-composited `transform` and `opacity` only (`prefers-reduced-motion` respected).
-  - Passive scroll listener with `requestAnimationFrame` throttling guarantees zero scroll jank on older mobile phones.
+- **Key User Flows**:
+  1. **Dropdown Selectors (Currency, Time Range, Category, Payment, Need Type, Split/IOU/Recurring)**: Tapping any dropdown on mobile smoothly slides a rounded bottom sheet up from `bottom: 0`, anchored to the bottom edge with a handle bar, title, close button, optional search bar, and scrollable options list.
+  2. **Tools Menu on Mobile**: Tapping **Tools** in the top header opens a dimmed backdrop and slides the Tools sheet up from the bottom edge above the navigation dock. Tapping Currency or Time Range inside it opens the corresponding selector sheet cleanly on top; tapping the backdrop, close button, or any action button dismisses it smoothly.
+  3. **All Modals on Mobile (Wallet, Budget, Cloud Sync, Themes Studio, Onboarding, Partial IOU, Confirmation, iOS Install)**: Every modal anchors flush to `bottom: 0` with rounded top corners and slides cleanly upward on open across all `< 900px` viewports.
+- **Visual Identity & Theme**:
+  - *Theme Continuity*: Every bottom sheet, handle bar, header border, and close button uses the active `--usp-*` theme tokens across all 6 Dark and Light themes.
+  - *Touch & Safe-Area Ergonomics*: Full-width bottom attachment (`left: 0; right: 0; bottom: 0`), `max-height: 78dvh–90dvh` with smooth touch scrolling, and `env(safe-area-inset-bottom)` clearance.
+  - *60fps Mobile Motion*: Strictly compositor-only `transform` + `opacity` animations (`200–220ms` ease-out curve) with zero mobile `backdrop-filter` lag and full `prefers-reduced-motion` support.
 
 ---
 
 ## 3. Key Product Decisions & Trade-Offs
 
-- **Decision 1: Scroll-Hiding Bottom-Right Circle FAB vs. Dock-Integrated `+`**
-  - *Chosen Approach*: Restore the 5-tab mobile bottom dock and use a compact `48×48px` circular bottom-right FAB that hides automatically on downward scroll and reappears on upward scroll, top-of-page, or tab switch.
-  - *Why*: Eliminates the cramped 6-slot bottom bar while solving the original text-overlap annoyance during scrolling. Keeps total mobile sticky chrome well within ergonomic limits.
-  - *Alternatives Considered*: Keeping `+` in the bottom bar (rejected by user as visually awkward); placing `+` in the top header (harder one-handed thumb reach on tall phones).
+- **Decision 1: Reset All Inline Position Coordinates Before Opening Any Picker**
+  - *Chosen Approach*: Explicitly clear `top`, `bottom`, `left`, `right`, `width`, and `maxHeight` on the picker panel before applying mobile or desktop positioning, and reinforce bottom pinning in CSS (`top: auto !important; bottom: 0 !important;`).
+  - *Why*: Previously, `bottom: auto` set by desktop positioning was never cleared, overriding the mobile CSS rule and forcing the fixed panel to snap to the top of the viewport.
+  - *Alternatives Considered*: Creating separate DOM portals for mobile vs. desktop — rejected to avoid duplicating keyboard/search/focus accessibility logic.
 
-- **Decision 2: Semantic CSS Surface Binding + Targeted Component Tokenization vs. Hardcoded Utility Swaps Alone**
-  - *Chosen Approach*: Combine a clean theme-token CSS layer (mapping standard dark/light nested panels, modal headers/footers, table headers, dividers, and focus rings to `--usp-*` tokens) with direct class upgrades on all primary/secondary buttons, calendar states, segmented toggles, KPI icon chips, and live Chart.js theme palettes.
-  - *Why*: Prevents any dynamically rendered card (IOUs, recurring bills, goals, calendar days, ledger rows) or modal from leaking generic blue-slate colors when switching themes, while keeping semantic finance colors (emerald income/healthy, amber warning, rose overspend) legible and unambiguous.
-  - *Alternatives Considered*: Only restyling static HTML cards (leaves dynamically rendered JS rows, charts, and modals mismatched); tinting semantic positive/negative status colors to match theme hues (hurts financial readability).
+- **Decision 2: Scope Downward Popover Animation Strictly to Desktop & Give Mobile a True Bottom-Up Sheet Animation**
+  - *Chosen Approach*: Restrict `uspPopoverIn` (`-6px` downward drop) to `.is-desktop` pickers and desktop Tools popovers (`>= 900px`), while applying `uspSheetUp` (`100%` upward rise from bottom) to all mobile pickers, the mobile Tools sheet, and all mobile modals (`< 900px`).
+  - *Why*: Previously, a blanket `.usp-select-panel { animation: uspPopoverIn }` rule overrode mobile's upward transform, causing sheets to drop down from above.
 
-- **Decision 3: Live Chart.js & Calendar Theme Re-Rendering**
-  - *Chosen Approach*: Expand the chart theme token helper to read computed `--usp-*` CSS variables from the active theme, and trigger clean chart + calendar refreshes whenever the theme or Dark/Light mode changes.
-  - *Why*: Makes Analytics feel natively designed for each theme rather than a fixed sky-blue chart embedded inside an Obsidian Gold or Iron Man screen.
+- **Decision 3: Deterministic Z-Index Stack for Nested Mobile Sheets**
+  - *Chosen Approach*: Elevate the header stacking context only while the mobile Tools sheet is open (`z-index: 70`), place a dimmed click-to-close backdrop behind it (`z-index: 68`), and place the Select Picker portal at `z-index: 120` (above Tools `z-70`, Modals `z-50`, and Secondary Dialogs `z-110`).
+  - *Why*: Prevents the mobile bottom nav bar (`z-40`) or quick-add FAB (`z-41`) from overlapping the Tools sheet, while ensuring dropdown pickers opened from inside Tools or any modal always appear on top.
 
 ---
 
@@ -73,33 +55,24 @@ This upgrade restores a clean 5-tab mobile bottom dock paired with a sleek botto
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                    Active Theme & Mode State (DOM Root)                 │
-│     html[data-theme="obsidian|mint|cobalt|stark|ironman|cyberpunk"]     │
-│     html.dark | html.light      +      html[data-glass="on|off"]        │
-└───────────────────────────────┬─────────────────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
-┌───────────────────┐ ┌──────────────────────┐ ┌─────────────────────────┐
-│ CSS Token Layer   │ │ Live Canvas & JS UI  │ │ Scroll-Aware Mobile FAB │
-│ • --usp-surface*  │ │ • Chart.js theme     │ │ • Passive scroll + rAF  │
-│ • --usp-border*   │ │   palette reader     │ │ • Down > 8px -> hide    │
-│ • --usp-accent*   │ │ • Calendar selected/ │ │ • Up > 6px / top -> show│
-│ • Modals, Tables, │ │   today accents      │ │ • Tab switch -> show    │
-│   Subpanels, CTAs │ │ • Dynamic Hub/Ledger │ │ • 5-tab clean mob dock  │
-└───────────────────┘ └──────────────────────┘ └─────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│        Unified 5-Tab Workspace & 9 Modals (100% Theme-Cohesive)         │
-│  [Overview] · [Analytics & Charts] · [Insights] · [Hub] · [Ledger]      │
-│  + Sync · Budget · Wallet · Customize · Onboarding · PIN · Dialogs      │
-│  + Offline-Safe Single HTML + PWA Cache Sync (GitHub Pages & file://)   │
+│ Mobile Viewport (< 900px) — Unified Bottom-to-Top Sheet Layer Stack     │
+├─────────────────────────────────────────────────────────────────────────┤
+│ z-130  Toast Notifications                                              │
+│ z-125  Long-Press Help Card (bottom-anchored)                           │
+│ z-120  Select Picker Portal (#uspSelectPortal.is-mobile)                │
+│        └─ Fixed bottom:0, top:auto, full-width, slides up (uspSheetUp)  │
+│ z-110  Confirmation & iOS Install Modals (bottom-aligned flex-end)      │
+│ z-70   Tools Bottom Sheet (#uspControlsTray) + Backdrop (z-68)          │
+│        └─ Fixed bottom:0, top:auto, handle + close btn, slides up       │
+│ z-50   Primary Modals (Wallet, Budget, Sync, Themes, Onboarding, IOU)   │
+│        └─ Bottom-aligned flex-end, full-width, slides up (uspSheetUp)   │
+│ z-40/41 Mobile Bottom Nav Dock & Quick-Add FAB                          │
+│ z-30   Sticky Top Header (normal state)                                 │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **State & Persistence**: No breaking schema changes; existing saved theme preferences, legacy theme migrations, wallet balances, and GitHub Gist sync vaults remain 100% compatible.
 - **Interactive Component & State Mapping**:
-  - **FAB Scroll Controller**: Tracks `lastScrollY` inside a passive scroll handler scheduled via `requestAnimationFrame`; toggles `.is-fab-hidden` on `#mobileQuickAddFab` with hysteresis thresholds (`> 8px` down past `40px` to hide, `< -6px` up or `<= 36px` from top to show) and resets visible on `switchTab()`.
-  - **Theme Switch Pipeline (`applyPreferencesToDOM`)**: Updates `data-theme`, `dark`/`light`, and `<meta name="theme-color">`, updates active segmented toggles (`Weekly`/`Monthly`, `Dark`/`Light`, `Density`), and marks/re-renders Chart.js canvases and calendar highlights using live computed `--usp-*` tokens.
-  - **PWA Cache Update**: Increments the Service Worker cache name so installed mobile PWAs immediately pick up the new FAB and full-app themes on next launch.
+  - **Select Picker Lifecycle**: `openPicker()` resets all inline layout coordinates, evaluates `window.innerWidth < 900`, locks body scroll on mobile, applies `is-mobile` bottom-sheet anchoring, and scrolls the currently selected option into view smoothly.
+  - **Tools Sheet Lifecycle**: `toggleToolsPopover()` / `closeToolsPopover()` synchronizes `is-open` on `#uspControlsTray`, toggles backdrop visibility and header z-index elevation on mobile, locks background scrolling while open on mobile, and unlocks cleanly on close, tab switch, Escape key, or backdrop tap.
+  - **Viewport Resize Safety**: Crossing the `900px` threshold closes open pickers/sheets cleanly so stale desktop coordinates can never leak into mobile mode.
+  - **PWA Cache Refresh**: Bump the Service Worker cache version once edits are applied so installed mobile apps immediately load the fixed bottom-sheet behavior.
