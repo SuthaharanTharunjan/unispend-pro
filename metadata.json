@@ -1,6 +1,8 @@
 {
-  "name": "UniSpend Pro",
-  "description": "Daily University Expense, Wallet, Budget & Cloud Sync Suite",
+  "name": "UniSpend Pro Terminal",
+  "description": "Daily University Expense, Wallet, Budget \u0026 Cloud Sync Suite",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

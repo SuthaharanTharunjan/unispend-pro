@@ -13,14 +13,14 @@
     • APP CODE    : id="unispend-app"      (Readable, unminified JS organized into SECTIONS 01–19)
 ================================================================================
 -->
-<html lang="en" class="dark" data-theme="obsidian" data-density="comfortable" data-glass="on">
+<html lang="en" class="dark" data-theme="noir" data-density="comfortable" data-glass="on">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="theme-color" content="#0A0C0F" />
+    <meta name="theme-color" content="#09090B" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -53,8 +53,80 @@
        COHESIVE ZERO-LAG LIQUID GLASS & 60FPS MOBILE ENGINE
        ===================================================================== */
 
-    /* --- 1. SEMANTIC THEME TOKENS (6 Full-App Dark + Light Themes) --- */
+    /* --- 1. SEMANTIC THEME TOKENS (7 Full-App Dark + Light Themes; Noir Violet Luxury Default) --- */
     :root,
+    html[data-theme="noir"] {
+      --usp-bg: #09090B;
+      --usp-grad-1: rgba(139, 92, 246, 0.11);
+      --usp-grad-2: rgba(233, 245, 142, 0.055);
+      --usp-nav-bg: rgba(9, 9, 11, 0.90);
+      --usp-surface: #131317;
+      --usp-surface-2: #1A1A20;
+      --usp-surface-hover: #23232C;
+      --usp-input-bg: #0D0D11;
+      --usp-border: rgba(255, 255, 255, 0.08);
+      --usp-border-subtle: rgba(255, 255, 255, 0.055);
+      --usp-accent: #A78BFA;
+      --usp-accent-strong: #8B5CF6;
+      --usp-accent-2: #E9F58E;
+      --usp-gold: #E5D06B;
+      --usp-accent-fg: #09090B;
+      --usp-accent-soft: rgba(139, 92, 246, 0.16);
+      --usp-accent-border: rgba(167, 139, 250, 0.34);
+      --usp-accent-grad: linear-gradient(135deg, #FFFFFF 0%, #EDE9FE 100%);
+      --usp-brand-grad: linear-gradient(135deg, #FFFFFF 0%, #C4B5FD 48%, #8B5CF6 100%);
+      --usp-brand-fg: #09090B;
+      --usp-chart-text: #F4F4F6;
+      --usp-chart-muted: #8E8E9B;
+      --usp-chart-grid: rgba(255, 255, 255, 0.065);
+      --usp-chart-border: #131317;
+      --usp-chart-tooltip-bg: rgba(14, 14, 18, 0.96);
+      --usp-chart-primary: rgba(139, 92, 246, 0.92);
+      --usp-chart-secondary: rgba(233, 245, 142, 0.90);
+      --usp-hm-0: #1B1B22;
+      --usp-hm-1: #2E2354;
+      --usp-hm-2: #563BC2;
+      --usp-hm-3: #8B5CF6;
+      --usp-hm-4: #C4B5FD;
+    }
+    html.light[data-theme="noir"] {
+      --usp-bg: #F6F5FA;
+      --usp-light-bg: #F6F5FA;
+      --usp-grad-1: rgba(124, 58, 237, 0.08);
+      --usp-grad-2: rgba(180, 134, 24, 0.06);
+      --usp-light-grad-1: rgba(124, 58, 237, 0.08);
+      --usp-light-grad-2: rgba(180, 134, 24, 0.06);
+      --usp-nav-bg: rgba(255, 255, 255, 0.94);
+      --usp-surface: #FFFFFF;
+      --usp-surface-2: #F1EFF8;
+      --usp-surface-hover: #E7E3F5;
+      --usp-input-bg: #FFFFFF;
+      --usp-border: rgba(24, 24, 34, 0.095);
+      --usp-border-subtle: rgba(24, 24, 34, 0.065);
+      --usp-accent: #6D28D9;
+      --usp-accent-strong: #5B21B6;
+      --usp-accent-2: #B48618;
+      --usp-gold: #A16207;
+      --usp-accent-fg: #FFFFFF;
+      --usp-accent-soft: rgba(109, 40, 217, 0.11);
+      --usp-accent-border: rgba(109, 40, 217, 0.30);
+      --usp-accent-grad: linear-gradient(135deg, #111116 0%, #26223A 100%);
+      --usp-brand-grad: linear-gradient(135deg, #181822 0%, #6D28D9 100%);
+      --usp-brand-fg: #FFFFFF;
+      --usp-chart-text: #18181B;
+      --usp-chart-muted: #64748B;
+      --usp-chart-grid: rgba(24, 24, 34, 0.08);
+      --usp-chart-border: #FFFFFF;
+      --usp-chart-tooltip-bg: rgba(17, 17, 22, 0.96);
+      --usp-chart-primary: rgba(109, 40, 217, 0.88);
+      --usp-chart-secondary: rgba(180, 134, 24, 0.90);
+      --usp-hm-0: #EEECF6;
+      --usp-hm-1: #DDD6FE;
+      --usp-hm-2: #A78BFA;
+      --usp-hm-3: #7C3AED;
+      --usp-hm-4: #4C1D95;
+    }
+
     html[data-theme="obsidian"] {
       --usp-bg: #0A0C0F;
       --usp-grad-1: rgba(229, 193, 88, 0.095);
@@ -959,37 +1031,37 @@
     }
     .usp-icon-chip svg { width: 15px; height: 15px; flex-shrink: 0 }
 
-    /* PC Navigation Dock */
+    /* PC Navigation Dock — Floating Matte Luxury Pill Bar (Loud / Fitonist Style) */
     .usp-pc-nav-dock {
       position: relative;
       display: none;
       align-items: center;
-      gap: .14rem;
-      padding: .22rem;
-      border-radius: .875rem;
-      background: var(--usp-surface-2);
+      gap: .16rem;
+      padding: .28rem;
+      border-radius: 9999px;
+      background: var(--usp-surface);
       border: 1px solid var(--usp-border);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 8px 24px -10px rgba(0,0,0,.5);
       flex-shrink: 0;
     }
     html.light .usp-pc-nav-dock {
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px -6px rgba(15,23,42,.08);
     }
     @media (min-width: 900px) { .usp-pc-nav-dock { display: inline-flex !important; justify-self: center } }
-    @media (min-width: 1180px) { .usp-pc-nav-dock { gap: .2rem; padding: .24rem } }
+    @media (min-width: 1180px) { .usp-pc-nav-dock { gap: .24rem; padding: .3rem } }
     .usp-pc-tab-slider {
       position: absolute;
-      top: .22rem;
-      bottom: .22rem;
+      top: .28rem;
+      bottom: .28rem;
       left: 0;
-      border-radius: .65rem;
+      border-radius: 9999px;
       background: var(--usp-accent-grad);
-      box-shadow: 0 4px 14px var(--usp-accent-soft), inset 0 1px 0 rgba(255,255,255,.24);
+      box-shadow: 0 6px 18px -4px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35);
       pointer-events: none;
       z-index: 0;
       opacity: 0;
       transform: translate3d(0,0,0);
-      transition: transform .2s cubic-bezier(.22,1,.36,1), width .2s cubic-bezier(.22,1,.36,1), opacity .14s ease;
+      transition: transform .22s cubic-bezier(.22,1,.36,1), width .22s cubic-bezier(.22,1,.36,1), opacity .14s ease;
     }
     .usp-pc-tab-slider.is-ready { opacity: 1 }
     .usp-pc-tab-slider.is-instant { transition: none !important }
@@ -998,22 +1070,22 @@
       z-index: 1;
       display: inline-flex;
       align-items: center;
-      gap: .3rem;
-      padding: .38rem .52rem;
-      border-radius: .65rem;
-      font-size: .72rem;
+      gap: .36rem;
+      padding: .44rem .72rem;
+      border-radius: 9999px;
+      font-size: .74rem;
       font-weight: 600;
-      color: #94A3B8;
+      color: #8E8E9B;
       background: transparent !important;
       white-space: nowrap;
       flex-shrink: 0;
       transition: color .15s ease;
     }
-    @media (min-width: 1140px) { .usp-pc-tab-btn { gap: .4rem; padding: .42rem .78rem; font-size: .75rem } }
-    .usp-pc-tab-btn:hover { color: #F8FAFC }
+    @media (min-width: 1140px) { .usp-pc-tab-btn { gap: .42rem; padding: .48rem .95rem; font-size: .78rem } }
+    .usp-pc-tab-btn:hover { color: #FFFFFF }
     .usp-pc-tab-btn.is-active { color: var(--usp-accent-fg) !important; font-weight: 700 }
-    html.light .usp-pc-tab-btn { color: #475569 }
-    html.light .usp-pc-tab-btn:hover { color: #0F172A }
+    html.light .usp-pc-tab-btn { color: #52525B }
+    html.light .usp-pc-tab-btn:hover { color: #09090B }
     html.light .usp-pc-tab-btn.is-active { color: var(--usp-accent-fg) !important }
     .usp-pc-tab-btn .usp-icon-svg { width: 15px; height: 15px }
 
@@ -1024,24 +1096,24 @@
       grid-template-columns: repeat(5, minmax(0, 1fr));
       align-items: center;
       gap: 4px;
-      padding-left: .45rem;
-      padding-right: .45rem;
-      padding-top: .32rem;
+      padding-left: .5rem;
+      padding-right: .5rem;
+      padding-top: .36rem;
       contain: layout style;
     }
     .usp-mob-tab-slider {
       position: absolute;
-      top: .32rem;
-      bottom: calc(.32rem + env(safe-area-inset-bottom, 0px));
+      top: .36rem;
+      bottom: calc(.36rem + env(safe-area-inset-bottom, 0px));
       left: 0;
-      border-radius: .8rem;
-      background: var(--usp-accent-soft);
-      border: 1px solid transparent;
+      border-radius: 1rem;
+      background: var(--usp-surface-2);
+      border: 1px solid var(--usp-accent-border);
       pointer-events: none;
       z-index: 0;
       opacity: 0;
       transform: translate3d(0,0,0);
-      transition: transform .15s cubic-bezier(.22,1,.36,1), opacity .12s ease;
+      transition: transform .16s cubic-bezier(.22,1,.36,1), opacity .12s ease;
     }
     .usp-mob-tab-slider.is-ready { opacity: 1 }
     .usp-mob-tab-slider.is-instant { transition: none !important }
@@ -1056,15 +1128,18 @@
       justify-content: center;
       gap: 2px;
       padding: .25rem .2rem;
-      border-radius: .8rem;
-      color: #8B97AB;
+      border-radius: 1rem;
+      color: #8E8E9B;
       background: transparent !important;
       transition: color .15s ease, transform .12s ease;
     }
     #mobNavDock .usp-mob-tab-btn:active { transform: scale(.94) }
     #mobNavDock .usp-mob-tab-btn.is-mob-active {
-      color: var(--usp-accent) !important;
+      color: #FFFFFF !important;
       font-weight: 700;
+    }
+    html:not([data-theme="noir"]) #mobNavDock .usp-mob-tab-btn.is-mob-active {
+      color: var(--usp-accent) !important;
     }
     html.light #mobNavDock .usp-mob-tab-btn { color: #64748B }
     html.light #mobNavDock .usp-mob-tab-btn.is-mob-active { color: var(--usp-accent) !important }
@@ -1471,6 +1546,367 @@
     @media (min-width: 1200px) { html { font-size: 16.75px } }
     @media (min-width: 1440px) { html { font-size: 17.25px } }
 
+    /* --- 10. OBSIDIAN ATELIER LUXURY ARCHITECTURE (LOUD / FITONIST / MY DASHBOARD INSPIRED) --- */
+    .glass-card {
+      border-radius: 1.375rem !important;
+    }
+    .usp-subpanel {
+      border-radius: 1rem !important;
+    }
+    .usp-lux-card {
+      background-color: var(--usp-surface);
+      border: 1px solid var(--usp-border);
+      border-radius: 1.5rem;
+      position: relative;
+      contain: layout style;
+    }
+    .usp-hero-band {
+      background-color: var(--usp-surface);
+      border: 1px solid var(--usp-border);
+      border-radius: 1.5rem;
+      padding: 1.15rem;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .usp-hero-band { padding: 1.5rem 1.65rem; }
+    }
+    @media (min-width: 1024px) {
+      .usp-hero-band { padding: 1.75rem 2rem; }
+    }
+    html:not(.light) .usp-hero-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(460px 220px at 8% 0%, var(--usp-grad-1), transparent 72%),
+        radial-gradient(420px 220px at 94% 12%, var(--usp-grad-2), transparent 70%);
+    }
+    .usp-hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: end;
+    }
+    @media (min-width: 1024px) {
+      .usp-hero-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+        gap: 2rem;
+      }
+    }
+    .usp-hero-title {
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      line-height: 1.18;
+    }
+    .usp-hero-title .usp-hero-muted {
+      color: #8E8E9B;
+      font-weight: 400;
+    }
+    html.light .usp-hero-title { color: #09090B; }
+    html.light .usp-hero-title .usp-hero-muted { color: #71717A; }
+    @media (min-width: 640px) {
+      .usp-hero-title { font-size: 1.65rem; }
+    }
+    .usp-hero-balance {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(2rem, 6.2vw, 3.05rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+    html.light .usp-hero-balance { color: #09090B; }
+    .usp-hero-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .usp-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .55rem;
+      margin-top: 1rem;
+    }
+    .usp-lux-pill-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      min-height: 42px;
+      padding: .5rem 1.15rem;
+      border-radius: 9999px;
+      background: var(--usp-accent-grad);
+      color: var(--usp-accent-fg);
+      font-size: .8125rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 8px 20px -6px rgba(0,0,0,.5);
+      white-space: nowrap;
+      transition: transform .12s ease, filter .15s ease;
+    }
+    .usp-lux-pill-white:hover { filter: brightness(1.05); }
+    .usp-lux-pill-white:active { transform: scale(.97); }
+    .usp-lux-pill-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      min-height: 42px;
+      padding: .5rem 1.05rem;
+      border-radius: 9999px;
+      background: var(--usp-surface-2);
+      color: #F4F4F6;
+      font-size: .8125rem;
+      font-weight: 600;
+      border: 1px solid var(--usp-border);
+      white-space: nowrap;
+      transition: background-color .15s ease, border-color .15s ease, transform .12s ease;
+    }
+    .usp-lux-pill-dark:hover {
+      background: var(--usp-surface-hover);
+      border-color: var(--usp-accent-border);
+    }
+    .usp-lux-pill-dark:active { transform: scale(.97); }
+    html.light .usp-lux-pill-dark { color: #18181B; }
+    .usp-lux-pill-icon {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      padding: 0;
+      border-radius: 9999px;
+    }
+    @media (max-width: 639px) {
+      .usp-lux-pill-white, .usp-lux-pill-dark { min-height: 44px; padding: .5rem 1rem; }
+      .usp-lux-pill-icon { width: 44px; height: 44px; min-width: 44px; }
+    }
+
+    /* Period Segmented Pill Switcher (Loud / Fitonist Style) */
+    .usp-period-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: .15rem;
+      padding: .22rem;
+      border-radius: 9999px;
+      background: var(--usp-surface-2);
+      border: 1px solid var(--usp-border);
+    }
+    .usp-period-btn {
+      padding: .34rem .78rem;
+      border-radius: 9999px;
+      font-size: .74rem;
+      font-weight: 600;
+      color: #8E8E9B;
+      background: transparent;
+      white-space: nowrap;
+      min-height: 32px;
+      transition: background-color .16s ease, color .16s ease;
+    }
+    .usp-period-btn:hover { color: #FFFFFF; }
+    .usp-period-btn.is-active {
+      background: var(--usp-accent-grad);
+      color: var(--usp-accent-fg);
+      font-weight: 700;
+      box-shadow: 0 3px 10px -2px rgba(0,0,0,.35);
+    }
+    html.light .usp-period-btn { color: #52525B; }
+    html.light .usp-period-btn:hover { color: #09090B; }
+    html.light .usp-period-btn.is-active { color: var(--usp-accent-fg); }
+
+    /* Loud-Style Segmented Spend Allocation Bar */
+    .usp-seg-alloc {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+    }
+    .usp-seg-cap-line {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px dashed rgba(255,255,255,.14);
+    }
+    html.light .usp-seg-cap-line { border-bottom-color: rgba(24,24,34,.15); }
+    .usp-seg-avg-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .18rem .65rem;
+      border-radius: 9999px;
+      background: var(--usp-surface-2);
+      border: 1px solid var(--usp-border);
+      font-size: .7rem;
+      font-weight: 600;
+      color: #D4D4D8;
+      font-family: var(--font-mono);
+    }
+    html.light .usp-seg-avg-tag { color: #27272A; }
+    .usp-seg-labels-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .5rem;
+    }
+    .usp-seg-bars-row {
+      display: flex;
+      align-items: stretch;
+      gap: .5rem;
+      height: 36px;
+      width: 100%;
+    }
+    .usp-seg-block {
+      border-radius: .65rem;
+      min-width: 14px;
+      cursor: pointer;
+      position: relative;
+      transition: transform .14s ease, filter .15s ease;
+    }
+    .usp-seg-block:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .usp-seg-block-solid {
+      background: linear-gradient(90deg, var(--usp-accent-strong) 0%, var(--usp-accent) 100%);
+      box-shadow: 0 6px 18px -6px var(--usp-accent-border);
+    }
+    .usp-seg-block-striped {
+      background: repeating-linear-gradient(
+        90deg,
+        var(--usp-accent) 0px,
+        var(--usp-accent) 4px,
+        transparent 4px,
+        transparent 9px
+      );
+      opacity: 0.86;
+      border-radius: .45rem;
+    }
+    .usp-seg-block-muted {
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.24) 0px,
+        rgba(255, 255, 255, 0.24) 4px,
+        transparent 4px,
+        transparent 9px
+      );
+      border-radius: .45rem;
+    }
+    html.light .usp-seg-block-muted {
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(24, 24, 34, 0.20) 0px,
+        rgba(24, 24, 34, 0.20) 4px,
+        transparent 4px,
+        transparent 9px
+      );
+    }
+
+    /* Interactive Editable Username in Hero Greeting */
+    .usp-hero-user-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      border-bottom: 1.5px dashed transparent;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    .usp-hero-user-btn:hover,
+    .usp-hero-user-btn:focus-visible {
+      color: var(--usp-accent);
+      border-bottom-color: var(--usp-accent-border);
+      outline: none;
+    }
+    .usp-hero-user-btn .usp-edit-hint {
+      font-size: .78rem;
+      opacity: 0;
+      transform: translateX(-2px);
+      transition: opacity .15s ease, transform .15s ease;
+    }
+    .usp-hero-user-btn:hover .usp-edit-hint,
+    .usp-hero-user-btn:focus-visible .usp-edit-hint {
+      opacity: .85;
+      transform: translateX(0);
+    }
+    @media (hover: none) {
+      .usp-hero-user-btn .usp-edit-hint { opacity: .55; transform: none; }
+    }
+
+    /* Inline Dual Wallet Strip inside Hero Band */
+    .usp-hero-wallets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .65rem;
+      margin-top: 1.15rem;
+      padding-top: 1.05rem;
+      border-top: 1px solid var(--usp-border-subtle);
+    }
+    @media (min-width: 640px) {
+      .usp-hero-wallets {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .85rem;
+      }
+    }
+
+    /* Fitonist-Style Striped Track on 14-Day Pulse Bars */
+    .usp-pulse-striped-track {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255,255,255,0.03) 0px,
+        rgba(255,255,255,0.03) 3px,
+        transparent 3px,
+        transparent 7px
+      );
+    }
+    html.light .usp-pulse-striped-track {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(24,24,34,0.04) 0px,
+        rgba(24,24,34,0.04) 3px,
+        transparent 3px,
+        transparent 7px
+      );
+    }
+
+    /* Loud-Style Category Dot Pill in Recent & Ledger Rows */
+    .usp-cat-dot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .2rem .58rem;
+      border-radius: 9999px;
+      background: var(--usp-surface-2);
+      border: 1px solid var(--usp-border-subtle);
+      font-size: 11px;
+      font-weight: 500;
+      color: #D4D4D8;
+      white-space: nowrap;
+      max-width: 165px;
+    }
+    html.light .usp-cat-dot-pill { color: #3F3F46; }
+    .usp-cat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+
     @layer utilities {
       @media (min-width: 40rem) { .sm\:shrink-0 { flex-shrink: 0 } .sm\:gap-2\.5 { gap: calc(var(--spacing) * 2.5) } .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
       @media (min-width: 64rem) { .lg\:inline { display: inline } .lg\:inline-flex { display: inline-flex } .lg\:hidden { display: none } .lg\:flex { display: flex } .lg\:grid { display: grid } .lg\:grid-cols-\[auto_1fr_auto\] { grid-template-columns: auto 1fr auto } .lg\:justify-self-center { justify-self: center } .lg\:items-center { align-items: center } .lg\:gap-3 { gap: calc(var(--spacing) * 3) } .lg\:gap-4 { gap: calc(var(--spacing) * 4) } }
@@ -1487,8 +1923,8 @@
 
  <!-- ZONE 1 (Left): App Brand + Inline Sync Status Pill -->
  <div class="usp-header-brand">
- <div class="usp-brand-mark relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center cursor-pointer shrink-0" onclick="openSyncModal()" title="UniSpend Pro • Tap for Cloud Sync">
- <svg class="usp-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/><path d="M22 10v5"/></svg>
+ <div class="usp-brand-mark relative w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0" onclick="openSyncModal()" title="UniSpend Pro • Tap for Cloud Sync">
+ <svg class="usp-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/><path d="M22 10v5"/></svg>
  <span id="headerSyncDot" class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950" title="Click to configure GitHub Cloud Sync"></span>
  </div>
  <div class="min-w-0">
@@ -1582,9 +2018,11 @@
 
  <select id="timeFilter" onchange="applyFilters()" aria-label="Time Period Filter" class="bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs rounded-xl px-2 py-1.5 focus:outline-none transition">
  <option value="all">All Time</option>
+ <option value="last_7">This Week</option>
  <option value="current_month">This Month</option>
  <option value="last_30">Last 30d</option>
  <option value="last_90">Semester</option>
+ <option value="last_365">This Year</option>
  </select>
  </div>
 
@@ -1643,21 +2081,104 @@
  =================================================================== -->
  <section id="tab-overview" class="tab-panel space-y-3.5 sm:space-y-4 lg:space-y-5">
 
- <!-- LIVE MY WALLET & CASH-IN-HAND TRACKER BAR (Quiet Luxury — Zero Text/Badge Overlap) -->
- <div id="sectionWalletBar" class="glass-card usp-card-quiet rounded-2xl p-3.5 sm:p-4 lg:p-5">
- <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
- <!-- 3 Live Wallet Balances (2+1 Grid on Mobile, 3 Columns on Tablet/PC) -->
- <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 flex-1 min-w-0">
+ <!-- HERO BALANCE HEADER, SEGMENTED SPEND BAR & DUAL WALLET STRIP (Loud / Fitonist Luxury Architecture) -->
+ <div id="sectionWalletBar" class="usp-hero-band glass-card">
+ <div class="usp-hero-grid">
+ <!-- LEFT COLUMN: Editorial Liquid Wealth + Crisp High-Contrast Action Pills -->
+ <div class="min-w-0">
+ <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+ <h2 class="usp-hero-title">Welcome back, <button type="button" onclick="promptEditDisplayName()" class="usp-hero-muted usp-hero-user-btn" title="Click to edit your display name" data-help="Tap to change the username shown in your Welcome greeting"><span id="heroUsernameDisplay">Student</span><i class="ph-bold ph-pencil-simple usp-edit-hint" aria-hidden="true"></i></button></h2>
+ </div>
+
+ <p class="text-xs font-medium text-slate-400 tracking-wide">Total liquid balance</p>
+ <div class="flex flex-wrap items-baseline gap-2.5 mt-1">
+ <h3 id="walletTotalDisplay" class="usp-hero-balance cursor-pointer" onclick="openWalletModal('overview')" title="Open full Wallet Manager">$0.00</h3>
+ <span id="heroBudgetDeltaBadge" class="usp-hero-delta text-emerald-400">100% Cap Left</span>
+ </div>
+ <p class="text-xs text-slate-400 mt-1.5 font-mono" id="walletAidFlowSub">Cash + Bank Available</p>
+
+ <!-- Loud-Style Primary White Pill + Frosted Secondary Pills -->
+ <div class="usp-hero-actions">
+ <button type="button" onclick="openWalletModal('topup')" class="usp-lux-pill-white" data-help="Add new allowance, stipend, or deposit directly into your Wallet Cash or Bank">
+ <span>Add Money</span>
+ <i class="ph-bold ph-arrow-up-right text-sm"></i>
+ </button>
+ <button type="button" onclick="openWalletModal('atm')" class="usp-lux-pill-dark" data-help="Move money between Bank and Wallet Cash (like an ATM withdrawal) without counting it as an expense">
+ <span>Transfer</span>
+ <i class="ph-bold ph-arrows-left-right text-sm usp-brand-accent"></i>
+ </button>
+ <button type="button" onclick="openWalletModal('calibrate')" class="usp-lux-pill-dark usp-lux-pill-icon" aria-label="Calibrate Balances" title="Calibrate Balances" data-help="Overwrite exact Cash or Bank balances to snap them back to reality">
+ <i class="ph-bold ph-scales text-base usp-brand-accent"></i>
+ </button>
+ <button type="button" onclick="openWalletModal('counter')" class="usp-lux-pill-dark usp-lux-pill-icon" aria-label="Note Counter" title="Banknote Counter" data-help="Tally your physical banknotes &amp; coins to set your exact cash balance">
+ <i class="ph-bold ph-coins text-base text-amber-300"></i>
+ </button>
+ </div>
+ </div>
+
+ <!-- RIGHT COLUMN: Period Pill Switcher + Loud-Style Segmented Spend Allocation Bar -->
+ <div class="usp-seg-alloc min-w-0">
+ <div class="flex flex-wrap items-center justify-between gap-2">
+ <span class="text-xs font-mono text-slate-400" id="heroPeriodSpentSummary">Period Spend: <strong class="text-white" id="heroPeriodSpendVal">$0.00</strong></span>
+ <div class="usp-period-seg" role="group" aria-label="Dashboard Time Window">
+ <button type="button" onclick="setHeroTimeRange('last_7')" data-hero-period="last_7" class="usp-period-btn">Week</button>
+ <button type="button" onclick="setHeroTimeRange('current_month')" data-hero-period="current_month" class="usp-period-btn">Month</button>
+ <button type="button" onclick="setHeroTimeRange('last_365')" data-hero-period="last_365" class="usp-period-btn">Year</button>
+ <button type="button" onclick="setHeroTimeRange('all')" data-hero-period="all" class="usp-period-btn is-active">All</button>
+ </div>
+ </div>
+
+ <!-- Dashed Monthly Cap / Average Guide Line -->
+ <div class="usp-seg-cap-line">
+ <div class="flex items-center gap-3 min-w-0">
+ <span class="font-mono text-sm sm:text-base font-bold text-white" id="heroSegPrimaryAmt">$0.00</span>
+ <span class="font-mono text-xs text-slate-400 hidden sm:inline" id="heroSegSecondaryAmt">$0.00</span>
+ </div>
+ <span class="usp-seg-avg-tag" id="heroSegAvgPill">Cap $450</span>
+ </div>
+
+ <!-- 3-Bucket Labels -->
+ <div class="usp-seg-labels-row text-[11px] font-mono">
+ <div class="min-w-0 truncate">
+ <span class="font-bold text-white" id="heroSegPct1">0%</span>
+ <span class="text-slate-400 ml-1" id="heroSegName1">Top Spend</span>
+ </div>
+ <div class="min-w-0 truncate">
+ <span class="font-bold text-white" id="heroSegPct2">0%</span>
+ <span class="text-slate-400 ml-1" id="heroSegName2">Secondary</span>
+ </div>
+ <div class="min-w-0 truncate text-right">
+ <span class="font-bold text-slate-300" id="heroSegPct3">0%</span>
+ <span class="text-slate-400 ml-1" id="heroSegName3">Other</span>
+ </div>
+ </div>
+
+ <!-- Signature Loud Solid Violet + Striped Micro-Ticks Bar -->
+ <div id="heroSegBarsRow" class="usp-seg-bars-row" aria-label="Spend Category Allocation Bar">
+ <div id="heroSegBlock1" class="usp-seg-block usp-seg-block-solid" style="flex: 50 1 0%" title="Top Category"></div>
+ <div id="heroSegBlock2" class="usp-seg-block usp-seg-block-striped" style="flex: 32 1 0%" title="Second Category"></div>
+ <div id="heroSegBlock3" class="usp-seg-block usp-seg-block-muted" style="flex: 18 1 0%" title="Other Categories"></div>
+ </div>
+
+ <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+ <span id="heroSegDateStart">Period Start</span>
+ <span id="heroSegDateEnd">Today</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- Inline Dual-Account Live Wallet Strip (Cash + Bank + Quick Manager) -->
+ <div class="usp-hero-wallets relative z-10">
  <!-- 1. Physical Cash in Wallet -->
- <div onclick="openWalletModal('calibrate')" class="usp-subpanel usp-subpanel-interactive group p-3 rounded-xl cursor-pointer flex flex-col justify-between gap-1.5 min-w-0" data-help="Tap to calibrate your exact physical cash balance in your wallet">
+ <div onclick="openWalletModal('calibrate')" class="usp-subpanel usp-subpanel-interactive group p-3 cursor-pointer flex flex-col justify-between gap-1 min-w-0" data-help="Tap to calibrate your exact physical cash balance in your wallet">
  <div class="usp-wallet-card-head">
  <div class="flex items-center gap-1.5 min-w-0">
  <span class="usp-icon-chip text-emerald-400">
  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><circle cx="12" cy="12" r="2.75"/><path d="M6 9.5h.01M18 14.5h.01"/></svg>
  </span>
- <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 whitespace-nowrap">Cash</span>
+ <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 whitespace-nowrap">Wallet Cash</span>
  </div>
- <span id="walletCashStatusBadge" class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-emerald-500/12 text-emerald-300 border border-emerald-500/25 shrink-0 whitespace-nowrap">
+ <span id="walletCashStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/12 text-emerald-300 border border-emerald-500/25 shrink-0 whitespace-nowrap">
  Healthy
  </span>
  </div>
@@ -1666,7 +2187,7 @@
  </div>
 
  <!-- 2. Bank / Debit / QR Balance -->
- <div onclick="openWalletModal('calibrate')" class="usp-subpanel usp-subpanel-interactive group p-3 rounded-xl cursor-pointer flex flex-col justify-between gap-1.5 min-w-0" data-help="Tap to calibrate your exact Bank, Debit Card, or QR Pay balance">
+ <div onclick="openWalletModal('calibrate')" class="usp-subpanel usp-subpanel-interactive group p-3 cursor-pointer flex flex-col justify-between gap-1 min-w-0" data-help="Tap to calibrate your exact Bank, Debit Card, or QR Pay balance">
  <div class="usp-wallet-card-head">
  <div class="flex items-center gap-1.5 min-w-0">
  <span class="usp-icon-chip text-sky-400">
@@ -1674,46 +2195,25 @@
  </span>
  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">Bank / QR</span>
  </div>
- <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-sky-500/12 text-sky-300 border border-sky-500/25 shrink-0 whitespace-nowrap">Bank/QR</span>
+ <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-sky-500/12 text-sky-300 border border-sky-500/25 shrink-0 whitespace-nowrap">Digital</span>
  </div>
  <h3 id="walletBankDisplay" class="usp-money-val text-lg sm:text-xl font-extrabold font-mono text-sky-300 mt-0.5">$0.00</h3>
  <p id="walletBankFlowSub" class="text-[10px] sm:text-[11px] font-mono text-slate-400 break-words leading-tight">Ledger Spent: $0.00</p>
  </div>
 
- <!-- 3. Total Liquid Money -->
- <div onclick="openWalletModal('overview')" class="usp-subpanel usp-subpanel-interactive group col-span-2 sm:col-span-1 p-3 rounded-xl cursor-pointer flex flex-col justify-between gap-1.5 min-w-0" data-help="Combined Cash + Bank money available right now. Tap to open full Wallet Manager">
+ <!-- 3. Quick Budget & Vault Access -->
+ <div onclick="openBudgetModal()" class="usp-subpanel usp-subpanel-interactive group col-span-2 sm:col-span-1 p-3 cursor-pointer flex flex-col justify-between gap-1 min-w-0" data-help="Tap to configure your Monthly Living Budget and Category Caps">
  <div class="flex items-center justify-between gap-1.5 min-w-0">
  <div class="flex items-center gap-1.5 min-w-0">
  <span class="usp-icon-chip usp-brand-accent">
- <i class="ph-duotone ph-vault text-sm"></i>
+ <i class="ph-duotone ph-sliders-horizontal text-sm"></i>
  </span>
- <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">Total Liquid</span>
+ <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">Monthly Cap</span>
  </div>
- <span class="text-[10px] font-mono usp-brand-accent font-semibold shrink-0 whitespace-nowrap">Manage →</span>
+ <span class="text-[10px] font-mono usp-brand-accent font-semibold shrink-0 whitespace-nowrap">Adjust →</span>
  </div>
- <h3 id="walletTotalDisplay" class="usp-money-val text-lg sm:text-xl font-extrabold font-mono text-white mt-0.5">$0.00</h3>
- <p id="walletAidFlowSub" class="text-[10px] sm:text-[11px] font-mono text-slate-400 break-words leading-tight">Cash + Bank Available</p>
- </div>
- </div>
-
- <!-- 4 Quick Wallet Action Buttons: 1 Solid Primary CTA + 3 Calm Neutral Secondary Actions -->
- <div class="usp-wallet-actions shrink-0">
- <button type="button" onclick="openWalletModal('topup')" class="usp-btn usp-btn-md usp-cta-primary usp-solid-btn w-full" data-help="Add new allowance, stipend, or deposit directly into your Wallet Cash or Bank">
- <i class="ph-bold ph-plus-circle text-base"></i>
- <span>Add Money</span>
- </button>
- <button type="button" onclick="openWalletModal('atm')" class="usp-btn usp-btn-md usp-btn-secondary w-full" data-help="Move money between Bank and Wallet Cash (like an ATM withdrawal) without counting it as an expense">
- <i class="ph-bold ph-arrows-left-right text-base text-sky-400"></i>
- <span>ATM Transfer</span>
- </button>
- <button type="button" onclick="openWalletModal('calibrate')" class="usp-btn usp-btn-md usp-btn-secondary w-full" data-help="Overwrite exact Cash or Bank balances to snap them back to reality">
- <i class="ph-bold ph-scales text-base usp-brand-accent"></i>
- <span>Calibrate</span>
- </button>
- <button type="button" onclick="openWalletModal('counter')" class="usp-btn usp-btn-md usp-btn-secondary w-full" data-help="Tally your physical banknotes &amp; coins to set your exact cash balance">
- <i class="ph-bold ph-coins text-base text-amber-400"></i>
- <span>Note Counter</span>
- </button>
+ <h3 id="heroMonthlyCapVal" class="usp-money-val text-lg sm:text-xl font-extrabold font-mono text-white mt-0.5">$450.00</h3>
+ <p id="heroMonthlyCapSub" class="text-[10px] sm:text-[11px] font-mono text-slate-400 break-words leading-tight">Living budget guardrail</p>
  </div>
  </div>
  </div>
@@ -3250,7 +3750,7 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  <div id="onbStep2" class="hidden space-y-4">
  <div>
  <h4 class="text-sm font-extrabold text-white">Choose Your Look</h4>
- <p class="text-xs text-slate-400 mt-0.5"><strong class="usp-brand-accent">Obsidian Gold</strong> is selected by default — pick any of our 6 full-app themes &amp; Dark/Light mode below.</p>
+ <p class="text-xs text-slate-400 mt-0.5"><strong class="usp-brand-accent">Noir Violet &amp; Gold</strong> is selected by default — pick any of our 7 full-app themes &amp; Dark/Light mode below.</p>
  </div>
  <div class="usp-subpanel flex items-center gap-2 p-1.5 rounded-xl">
  <button type="button" id="onbModeDarkBtn" onclick="onboardingSetColorMode('dark')" class="usp-btn usp-btn-sm flex-1 usp-cta-primary usp-solid-btn">
@@ -3382,7 +3882,7 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  <div class="flex flex-wrap items-center justify-between gap-2">
  <div>
  <h4 class="text-xs font-bold text-white">Theme &amp; Appearance Mode</h4>
- <p class="text-[11px] text-slate-400">6 curated full-app themes (Dark &amp; Light) that transform every surface, border, and primary action</p>
+ <p class="text-[11px] text-slate-400">7 curated full-app themes (Dark &amp; Light) anchored by Matte Obsidian Noir Violet</p>
  </div>
  <div class="flex items-center gap-1.5">
  <button type="button" id="custModeDarkBtn" onclick="setColorMode('dark', true)" class="usp-btn usp-btn-sm usp-cta-primary usp-solid-btn">
@@ -3436,7 +3936,7 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800 space-y-2">
  <h4 class="text-xs font-bold text-white">Overview Sections</h4>
  <label class="flex items-center justify-between text-xs text-slate-300 cursor-pointer py-1">
- <span>Live Wallet &amp; Cash-in-Hand Bar</span>
+ <span>Hero Balance &amp; Wallet Bar</span>
  <input type="checkbox" id="custSecWallet" onchange="toggleDashboardSection('walletBar')" checked class="rounded bg-slate-950 border-slate-700 text-sky-500 focus:ring-0">
  </label>
  <label class="flex items-center justify-between text-xs text-slate-300 cursor-pointer py-1">
@@ -3455,6 +3955,12 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
 
  <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800 space-y-3">
  <div>
+ <label for="custDisplayNameInput" class="block text-xs font-bold text-white mb-1.5">Welcome Greeting Name</label>
+ <div class="flex items-center gap-1.5">
+ <input type="text" id="custDisplayNameInput" maxlength="32" placeholder="Student" oninput="setDisplayName(this.value, false)" class="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none">
+ </div>
+ </div>
+ <div class="pt-2 border-t border-slate-800">
  <h4 class="text-xs font-bold text-white mb-1.5">Display Density</h4>
  <div class="flex items-center gap-1.5">
  <button type="button" id="custDensityComfortable" onclick="setDisplayDensity('comfortable')" class="usp-btn usp-btn-sm flex-1 usp-cta-primary usp-solid-btn">Comfortable</button>
@@ -3503,7 +4009,7 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  </div>
 
  <div class="p-3.5 border-t border-slate-800 bg-slate-900/90 flex flex-wrap items-center justify-between gap-2 shrink-0">
- <button type="button" onclick="resetCustomizationsToDefaults()" class="usp-btn usp-btn-sm bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35" data-help="Restore default Obsidian Gold Dark theme, show all categories, and reset layout — never touches your expenses or balances">
+ <button type="button" onclick="resetCustomizationsToDefaults()" class="usp-btn usp-btn-sm bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35" data-help="Restore default Noir Violet &amp; Gold Dark theme, show all categories, and reset layout — never touches your expenses or balances">
  <i class="ph-bold ph-arrow-counter-clockwise"></i><span>Reset Customizations</span>
  </button>
  <button type="button" onclick="closeCustomizeModal()" class="usp-btn usp-btn-sm bg-slate-800 hover:bg-slate-700 text-white">
@@ -4618,9 +5124,11 @@ ${item.savings > 0 ? `<span class="font-mono font-semibold text-emerald-400">Sav
     title = "Security Verification",
     subtitle = "",
     mode = "passphrase",
-    // 'passphrase' | 'pin_setup' | 'confirm'
+    // 'passphrase' | 'pin_setup' | 'confirm' | 'text'
     confirmLabel = "Continue",
     placeholder = "Enter passphrase (min 4 chars)",
+    initialValue = "",
+    maxLength = 32,
     secondaryActionLabel = null
   }) {
     return new Promise((resolve) => {
@@ -4671,6 +5179,16 @@ ${item.savings > 0 ? `<span class="font-mono font-semibold text-emerald-400">Sav
           input2.value = "";
           input2.placeholder = "Confirm 4-6 digit PIN";
         }
+      } else if (mode === "text") {
+        inputWrap == null ? void 0 : inputWrap.classList.remove("hidden");
+        input2Wrap == null ? void 0 : input2Wrap.classList.add("hidden");
+        if (input1) {
+          input1.type = "text";
+          input1.inputMode = "text";
+          input1.maxLength = maxLength || 32;
+          input1.value = String(initialValue || "");
+          input1.placeholder = placeholder;
+        }
       } else {
         inputWrap == null ? void 0 : inputWrap.classList.remove("hidden");
         input2Wrap == null ? void 0 : input2Wrap.classList.add("hidden");
@@ -4685,7 +5203,10 @@ ${item.savings > 0 ? `<span class="font-mono font-semibold text-emerald-400">Sav
       modal.dataset.mode = mode;
       modal.classList.remove("hidden");
       if (mode !== "confirm" && input1) {
-        setTimeout(() => input1.focus(), 50);
+        setTimeout(() => {
+          input1.focus();
+          if (mode === "text" && input1.select) input1.select();
+        }, 50);
       }
     });
   }
@@ -4713,6 +5234,10 @@ ${item.savings > 0 ? `<span class="font-mono font-semibold text-emerald-400">Sav
       return;
     }
     const v1 = input1 ? input1.value.trim() : "";
+    if (mode === "text") {
+      closeSecureDialog({ confirmed: true, value: v1 });
+      return;
+    }
     if (mode === "pin_setup") {
       const v2 = input2 ? input2.value.trim() : "";
       if (!/^\d{4,6}$/.test(v1)) {
@@ -6974,8 +7499,10 @@ ${deleteBadge}
     const itemDate = /* @__PURE__ */ new Date(dateStr + "T00:00:00");
     if (isNaN(itemDate.getTime())) return true;
     const diffDays = Math.round((todayLocal - itemDate) / (1e3 * 60 * 60 * 24));
+    if (timeVal === "last_7") return diffDays >= 0 && diffDays <= 7;
     if (timeVal === "last_30") return diffDays >= 0 && diffDays <= 30;
     if (timeVal === "last_90") return diffDays >= 0 && diffDays <= 90;
+    if (timeVal === "last_365") return diffDays >= 0 && diffDays <= 365;
     return true;
   }
   __name(isDateInActiveTimeFilter, "isDateInActiveTimeFilter");
@@ -7165,6 +7692,7 @@ ${deleteBadge}
     requestAnimationFrame(() => positionTabSliders(true));
     renderDueRecurringBanner();
     renderWalletBar();
+    renderHeroSummaryWidgets(periodExpenses, livingSpend, monthlyBudgetActive, timeVal);
     analyzeAndRenderInsights(store.latestCategoryTotals, livingSpend);
     renderRecentList();
     if (store.activeTab === "hub") {
@@ -7181,6 +7709,109 @@ ${deleteBadge}
     }
   }
   __name(updateDashboard, "updateDashboard");
+  function setHeroTimeRange(val) {
+    const tf = $("timeFilter");
+    if (tf) {
+      tf.value = val;
+      syncCustomSelects();
+    }
+    applyFilters();
+  }
+  __name(setHeroTimeRange, "setHeroTimeRange");
+  function syncHeroPeriodButtons(activeVal) {
+    const mapVal = activeVal === "last_30" ? "current_month" : activeVal === "last_90" ? "last_365" : activeVal;
+    document.querySelectorAll("[data-hero-period]").forEach((btn) => {
+      const p = btn.getAttribute("data-hero-period");
+      btn.classList.toggle("is-active", p === mapVal);
+    });
+  }
+  __name(syncHeroPeriodButtons, "syncHeroPeriodButtons");
+  function renderHeroSummaryWidgets(periodExpenses, livingSpend, monthlyBudgetActive, timeVal) {
+    syncHeroPeriodButtons(timeVal || "all");
+    const totalPeriodSpent = periodExpenses.reduce((s, e) => s + fromUSD(e.baseUSD), 0);
+    if ($("heroPeriodSpendVal")) $("heroPeriodSpendVal").textContent = formatMoney(totalPeriodSpent);
+    if ($("heroMonthlyCapVal")) $("heroMonthlyCapVal").textContent = formatMoney(monthlyBudgetActive);
+    const budgetLeftPct = Math.round(Math.max(0, monthlyBudgetActive - livingSpend) / Math.max(1, monthlyBudgetActive) * 100);
+    const deltaBadge = $("heroBudgetDeltaBadge");
+    if (deltaBadge) {
+      if (livingSpend > monthlyBudgetActive) {
+        const overPct = Math.round((livingSpend - monthlyBudgetActive) / Math.max(1, monthlyBudgetActive) * 100);
+        deltaBadge.textContent = `-${overPct}% Over Cap`;
+        deltaBadge.className = "usp-hero-delta text-rose-400";
+      } else {
+        deltaBadge.textContent = `+${budgetLeftPct}% Cap Left`;
+        deltaBadge.className = `usp-hero-delta ${budgetLeftPct < 20 ? "text-amber-300" : "text-emerald-400"}`;
+      }
+    }
+    if ($("heroMonthlyCapSub")) {
+      $("heroMonthlyCapSub").textContent = `${formatMoney(livingSpend)} used of ${formatMoney(monthlyBudgetActive)}`;
+    }
+    if ($("heroSegAvgPill")) {
+      $("heroSegAvgPill").textContent = `Cap ${formatMoney(monthlyBudgetActive)}`;
+    }
+    renderHeroSegmentedSpendBar(periodExpenses, totalPeriodSpent, timeVal);
+  }
+  __name(renderHeroSummaryWidgets, "renderHeroSummaryWidgets");
+  function renderHeroSegmentedSpendBar(periodExpenses, totalPeriodSpent, timeVal) {
+    const catEntries = UNIVERSITY_CATEGORIES.map((c) => ({
+      id: c.id,
+      shortName: c.id.split(",")[0].split("&")[0].trim(),
+      amt: store.periodCategoryTotals[c.id] || 0
+    })).filter((x) => x.amt > 0).sort((a, b) => b.amt - a.amt);
+    const top1 = catEntries[0] || { id: "", shortName: "Top Spend", amt: 0 };
+    const top2 = catEntries[1] || { id: "", shortName: "Secondary", amt: 0 };
+    const otherAmt = catEntries.slice(2).reduce((s, x) => s + x.amt, 0);
+    const denom = Math.max(0.01, totalPeriodSpent);
+    const pct1 = totalPeriodSpent > 0 ? Math.round(top1.amt / denom * 100) : 50;
+    const pct2 = totalPeriodSpent > 0 ? Math.round(top2.amt / denom * 100) : 32;
+    const pct3 = totalPeriodSpent > 0 ? Math.max(0, 100 - pct1 - pct2) : 18;
+    if ($("heroSegPrimaryAmt")) $("heroSegPrimaryAmt").textContent = formatMoney(top1.amt);
+    if ($("heroSegSecondaryAmt")) $("heroSegSecondaryAmt").textContent = top2.amt > 0 ? `+ ${formatMoney(top2.amt)}` : formatMoney(totalPeriodSpent);
+    if ($("heroSegPct1")) $("heroSegPct1").textContent = totalPeriodSpent > 0 ? `${pct1}%` : "0%";
+    if ($("heroSegName1")) $("heroSegName1").textContent = top1.shortName;
+    if ($("heroSegPct2")) $("heroSegPct2").textContent = totalPeriodSpent > 0 ? `${pct2}%` : "0%";
+    if ($("heroSegName2")) $("heroSegName2").textContent = top2.shortName;
+    if ($("heroSegPct3")) $("heroSegPct3").textContent = totalPeriodSpent > 0 ? `${pct3}%` : "0%";
+    if ($("heroSegName3")) $("heroSegName3").textContent = catEntries.length > 2 ? `${catEntries.length - 2} Other` : "Other";
+    const b1 = $("heroSegBlock1");
+    const b2 = $("heroSegBlock2");
+    const b3 = $("heroSegBlock3");
+    if (b1 && b2 && b3) {
+      const f1 = totalPeriodSpent > 0 ? Math.max(12, pct1) : 52;
+      const f2 = totalPeriodSpent > 0 ? top2.amt > 0 ? Math.max(10, pct2) : 0 : 30;
+      const f3 = totalPeriodSpent > 0 ? otherAmt > 0 ? Math.max(8, pct3) : 0 : 18;
+      b1.style.flex = `${f1} 1 0%`;
+      b1.title = top1.id ? `${top1.id}: ${formatMoney(top1.amt)} (${pct1}%) — Click to filter` : "Log expenses to populate";
+      b1.onclick = top1.id ? () => filterLedgerByCategory(top1.id) : null;
+      b2.style.display = f2 > 0 ? "" : "none";
+      b2.style.flex = `${f2} 1 0%`;
+      b2.title = top2.id ? `${top2.id}: ${formatMoney(top2.amt)} (${pct2}%) — Click to filter` : "Secondary spend";
+      b2.onclick = top2.id ? () => filterLedgerByCategory(top2.id) : null;
+      b3.style.display = f3 > 0 ? "" : "none";
+      b3.style.flex = `${f3} 1 0%`;
+      b3.title = otherAmt > 0 ? `Other categories: ${formatMoney(otherAmt)} (${pct3}%)` : "Other categories";
+      b3.onclick = otherAmt > 0 ? () => switchTab("analytics") : null;
+    }
+    const fmtShort = /* @__PURE__ */ __name((iso) => {
+      if (!iso) return "";
+      const d = new Date(iso + "T00:00:00");
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString(void 0, { month: "short", day: "numeric" });
+    }, "fmtShort");
+    const todayIso = getLocalISODate();
+    let startLabel = fmtShort(daysAgoDate(29));
+    if (timeVal === "last_7") startLabel = fmtShort(daysAgoDate(6));
+    else if (timeVal === "current_month") startLabel = fmtShort(todayIso.slice(0, 7) + "-01");
+    else if (timeVal === "last_90") startLabel = fmtShort(daysAgoDate(89));
+    else if (timeVal === "last_365") startLabel = fmtShort(daysAgoDate(364));
+    else if (periodExpenses.length > 0) {
+      const oldest = periodExpenses.reduce((m, e) => e.date && (!m || e.date < m) ? e.date : m, "");
+      if (oldest) startLabel = fmtShort(oldest);
+    }
+    if ($("heroSegDateStart")) $("heroSegDateStart").textContent = startLabel;
+    if ($("heroSegDateEnd")) $("heroSegDateEnd").textContent = fmtShort(todayIso);
+  }
+  __name(renderHeroSegmentedSpendBar, "renderHeroSegmentedSpendBar");
   function renderDueRecurringBanner() {
     var _a;
     const banner = $("dueRecurringBanner");
@@ -7662,8 +8293,8 @@ ${accBadge}
       const barColor = amt === 0 ? "bg-emerald-500/35 border border-emerald-500/50" : amt > maxDaySpend * 0.75 ? "bg-gradient-to-t from-rose-500 to-amber-400" : "usp-pulse-bar-accent";
       return `
         <div onclick="openCalendarOnDate('${dStr}')" class="flex flex-col items-center gap-1 group cursor-pointer" data-help="${escapeHTML(dStr)}: ${amt === 0 ? "Zero Spend!" : formatMoney(amt)} \u2014 tap to inspect">
-          <div class="usp-subpanel h-14 w-full rounded-lg p-1 flex items-end justify-center transition">
-            <div class="w-full rounded ${barColor} usp-pulse-fill" style="height:${heightPct}%"></div>
+          <div class="usp-subpanel usp-pulse-striped-track h-14 w-full rounded-xl p-1 flex items-end justify-center transition">
+            <div class="w-full rounded-md ${barColor} usp-pulse-fill" style="height:${heightPct}%"></div>
           </div>
           <span class="text-[9px] font-mono ${amt === 0 ? "text-emerald-400 font-bold" : "text-slate-400"}">${escapeHTML(dayLabel)}</span>
         </div>
@@ -7714,7 +8345,7 @@ ${accBadge}
         plugins: {
           legend: {
             position: window.innerWidth < 640 ? "bottom" : "right",
-            labels: { color: tk.text, font: { family: "Inter", size: 10 }, boxWidth: 10, padding: 8 }
+            labels: { color: tk.text, font: { family: "Plus Jakarta Sans", size: 10 }, boxWidth: 10, padding: 8 }
           },
           tooltip: {
             backgroundColor: tk.tooltipBg,
@@ -7821,7 +8452,7 @@ ${accBadge}
           }
         },
         plugins: {
-          legend: { labels: { color: tk.text, font: { family: "Inter", size: 11 } } },
+          legend: { labels: { color: tk.text, font: { family: "Plus Jakarta Sans", size: 11 } } },
           tooltip: {
             backgroundColor: tk.tooltipBg,
             callbacks: { label: /* @__PURE__ */ __name((c) => ` ${c.dataset.label}: ${formatMoney(c.parsed.y)}`, "label") }
@@ -7883,7 +8514,7 @@ ${accBadge}
         scales: {
           x: {
             grid: { display: false },
-            ticks: { color: tk.text, font: { family: "Inter", size: 10 }, maxRotation: 40, minRotation: 25 }
+            ticks: { color: tk.text, font: { family: "Plus Jakarta Sans", size: 10 }, maxRotation: 40, minRotation: 25 }
           },
           y: {
             grid: { color: tk.grid },
@@ -7895,7 +8526,7 @@ ${accBadge}
           }
         },
         plugins: {
-          legend: { labels: { color: tk.text, font: { family: "Inter", size: 11 } } },
+          legend: { labels: { color: tk.text, font: { family: "Plus Jakarta Sans", size: 11 } } },
           tooltip: {
             backgroundColor: tk.tooltipBg,
             callbacks: { label: /* @__PURE__ */ __name((c) => ` ${c.dataset.label}: ${formatMoney(c.parsed.y)}`, "label") }
@@ -8357,8 +8988,10 @@ ${accBadge}
         } else {
           const itemDate = /* @__PURE__ */ new Date(item.date + "T00:00:00");
           const diffDays = Math.round((todayLocal - itemDate) / (1e3 * 60 * 60 * 24));
+          if (timeVal === "last_7" && (diffDays < 0 || diffDays > 7)) return false;
           if (timeVal === "last_30" && (diffDays < 0 || diffDays > 30)) return false;
           if (timeVal === "last_90" && (diffDays < 0 || diffDays > 90)) return false;
+          if (timeVal === "last_365" && (diffDays < 0 || diffDays > 365)) return false;
         }
       }
       if (catVal !== "all" && item.category !== catVal) return false;
@@ -8402,10 +9035,11 @@ ${accBadge}
       const amt = fromUSD(exp.baseUSD);
       const acc = getWalletAccountForPayment(exp.payment);
       const accBadge = renderAccountBadgeHTML(acc, exp.id, "switchExpAccount");
+      const shortCat = exp.category.split(",")[0].split("&")[0].trim();
       return `
 <div class="py-3 flex items-center justify-between gap-2.5 group">
 <div class="flex items-center gap-3 min-w-0">
-<div class="usp-icon-badge w-10 h-10 sm:w-9 sm:h-9 bg-slate-800/90 shrink-0" style="color: ${catObj.color}">
+<div class="usp-icon-badge w-10 h-10 sm:w-9 sm:h-9 rounded-full shrink-0" style="color: ${catObj.color}">
 <i class="ph-duotone ${catObj.icon} text-lg"></i>
 </div>
 <div class="min-w-0">
@@ -8413,11 +9047,14 @@ ${accBadge}
 <p class="text-sm font-semibold text-white truncate">${escapeHTML(exp.description)}</p>
 ${accBadge}
 </div>
-<p class="text-xs text-slate-400 truncate mt-0.5">${escapeHTML(exp.date)} \u2022 ${escapeHTML(exp.category)}</p>
+<div class="flex items-center gap-2 mt-1 flex-wrap">
+<span class="usp-cat-dot-pill"><span class="usp-cat-dot" style="background:${catObj.color}"></span><span class="truncate">${escapeHTML(shortCat)}</span></span>
+<span class="text-[11px] font-mono text-slate-400">${escapeHTML(exp.date)}</span>
+</div>
 </div>
 </div>
 <div class="flex items-center gap-1 shrink-0">
-<span class="font-mono text-sm font-bold text-white mr-1">${formatMoney(amt)}</span>
+<span class="font-mono text-sm font-bold text-white mr-1">-${formatMoney(amt)}</span>
 <button data-action="repeatExpense" data-id="${escapeHTML(exp.id)}" class="p-2 sm:p-1.5 rounded-lg text-emerald-400 hover:bg-emerald-500/15 transition" data-help="Log this exact expense again for today and deduct from the same account">
 <i class="ph-bold ph-arrows-clockwise text-sm sm:text-xs"></i>
 </button>
@@ -9050,9 +9687,22 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
   // ==========================================================================
   var THEME_PRESETS = [
     {
+      id: "noir",
+      name: "Noir Violet & Gold",
+      tag: "Matte Obsidian Luxury Default",
+      darkBg: "#09090B",
+      darkSurface: "#131317",
+      darkAccent: "#A78BFA",
+      darkAccent2: "#E9F58E",
+      lightBg: "#F6F5FA",
+      lightSurface: "#FFFFFF",
+      lightAccent: "#6D28D9",
+      lightAccent2: "#B48618"
+    },
+    {
       id: "obsidian",
       name: "Obsidian Gold",
-      tag: "Private Banking Default",
+      tag: "Private Banking Gold",
       darkBg: "#0A0C0F",
       darkSurface: "#13161C",
       darkAccent: "#E5C158",
@@ -9123,6 +9773,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     }
   ];
   var THEME_META_COLORS = {
+    noir: { dark: "#09090B", light: "#F6F5FA" },
     obsidian: { dark: "#0A0C0F", light: "#F6F5F1" },
     mint: { dark: "#070D0C", light: "#F3F8F6" },
     cobalt: { dark: "#080C14", light: "#F3F6FB" },
@@ -9130,6 +9781,11 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     ironman: { dark: "#100608", light: "#FBF6F3" },
     cyberpunk: { dark: "#080510", light: "#F6F2FC" }
   };
+  function sanitizeDisplayName(rawName) {
+    const clean = String(rawName == null ? "" : rawName).replace(/[\r\n\t]+/g, " ").trim().slice(0, 32);
+    return clean || "Student";
+  }
+  __name(sanitizeDisplayName, "sanitizeDisplayName");
   function applyPreferencesToDOM() {
     var _a, _b, _c, _d;
     const prefs = store.state.preferences || buildDefaultPreferences(1e3);
@@ -9137,12 +9793,15 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     const colorMode = prefs.colorMode === "light" ? "light" : "dark";
     const density = prefs.density === "compact" ? "compact" : "comfortable";
     const glassOn = prefs.liquidGlass !== false;
+    const displayName = sanitizeDisplayName(prefs.displayName);
     const html = document.documentElement;
     html.setAttribute("data-theme", theme);
     html.setAttribute("data-density", density);
     html.setAttribute("data-glass", glassOn ? "on" : "off");
     html.classList.toggle("dark", colorMode === "dark");
     html.classList.toggle("light", colorMode === "light");
+    const heroNameEl = $("heroUsernameDisplay");
+    if (heroNameEl) heroNameEl.textContent = displayName;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme && THEME_META_COLORS[theme]) {
       metaTheme.setAttribute("content", THEME_META_COLORS[theme][colorMode]);
@@ -9175,6 +9834,36 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     }
   }
   __name(applyPreferencesToDOM, "applyPreferencesToDOM");
+  function setDisplayName(rawName, notify = false) {
+    if (!store.state.preferences) store.state.preferences = buildDefaultPreferences(nextOpTs());
+    const clean = sanitizeDisplayName(rawName);
+    store.state.preferences.displayName = clean;
+    store.state.preferences.updatedAt = nextOpTs();
+    const heroNameEl = $("heroUsernameDisplay");
+    if (heroNameEl) heroNameEl.textContent = clean;
+    saveState(true);
+    if (notify) {
+      showToast(`Greeting updated to "Welcome back, ${clean}"`, "success");
+    }
+  }
+  __name(setDisplayName, "setDisplayName");
+  async function promptEditDisplayName() {
+    const prefs = store.state.preferences || buildDefaultPreferences(1e3);
+    const current = sanitizeDisplayName(prefs.displayName);
+    const res = await openSecureDialog({
+      title: "Personalize Greeting Name",
+      subtitle: "Enter the name shown in your Overview greeting (leave blank to reset to Student).",
+      mode: "text",
+      placeholder: "e.g. Alex, Maya, Student",
+      initialValue: current === "Student" ? "" : current,
+      maxLength: 32,
+      confirmLabel: "Save Name"
+    });
+    if (!res || !res.confirmed) return;
+    setDisplayName(res.value, true);
+    renderCustomizeModal();
+  }
+  __name(promptEditDisplayName, "promptEditDisplayName");
   function setThemePreset(themeId, notify = false) {
     if (!VALID_THEME_IDS.includes(themeId)) return;
     if (!store.state.preferences) store.state.preferences = buildDefaultPreferences(nextOpTs());
@@ -9296,7 +9985,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
   async function resetCustomizationsToDefaults() {
     const res = await openSecureDialog({
       title: "Reset All Customizations?",
-      subtitle: "Restores Obsidian Gold Dark theme, unhides all categories/fees, shows all dashboard panels, and re-enables Help Hints. Your expenses, wallet balances, IOUs, bills, and goals stay 100% untouched.",
+      subtitle: "Restores Noir Violet & Gold Matte Obsidian theme, unhides all categories/fees, shows all dashboard panels, and re-enables Help Hints. Your expenses, wallet balances, IOUs, bills, and goals stay 100% untouched.",
       mode: "confirm",
       confirmLabel: "Reset Customizations"
     });
@@ -9307,7 +9996,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     saveState(true);
     applyFilters();
     renderCustomizeModal();
-    showToast("Restored Obsidian Gold Dark theme & layout. Financial data untouched!", "success");
+    showToast("Restored Noir Violet & Gold luxury theme & layout. Financial data untouched!", "success");
   }
   __name(resetCustomizationsToDefaults, "resetCustomizationsToDefaults");
   async function handleSetupOrChangePin() {
@@ -9431,6 +10120,10 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       const el = $(id);
       if (el) el.checked = visible;
     });
+    const nameInput = $("custDisplayNameInput");
+    if (nameInput && document.activeElement !== nameInput) {
+      nameInput.value = sanitizeDisplayName(prefs.displayName);
+    }
     const dComf = $("custDensityComfortable");
     const dComp = $("custDensityCompact");
     if (dComf && dComp) {
@@ -10528,18 +11221,20 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
   // SECTION 04: UNIFIED STATE STORE, PREFERENCES & PERSISTENCE
 
   // ==========================================================================
-  var VALID_THEME_IDS = ["obsidian", "mint", "cobalt", "stark", "ironman", "cyberpunk"];
-  var LEGACY_THEME_MAP = { classic: "cobalt", emerald: "mint", violet: "obsidian", amber: "obsidian", slate: "obsidian" };
+  var VALID_THEME_IDS = ["noir", "obsidian", "mint", "cobalt", "stark", "ironman", "cyberpunk"];
+  var LEGACY_THEME_MAP = { classic: "cobalt", emerald: "mint", violet: "noir", amber: "obsidian", slate: "noir" };
   function resolveThemeId(rawTheme) {
     const mapped = LEGACY_THEME_MAP[rawTheme] || rawTheme;
-    return VALID_THEME_IDS.includes(mapped) ? mapped : "obsidian";
+    return VALID_THEME_IDS.includes(mapped) ? mapped : "noir";
   }
   __name(resolveThemeId, "resolveThemeId");
   function buildDefaultPreferences(ts = 1e3) {
     return {
-      theme: "obsidian",
+      theme: "noir",
+      luxThemeV10: true,
       colorMode: "dark",
       liquidGlass: true,
+      displayName: "Student",
       hiddenCategories: [],
       hiddenSections: {
         walletBar: false,
@@ -10662,6 +11357,8 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       theme,
       colorMode,
       liquidGlass: rawPrefs.liquidGlass !== false,
+      luxThemeV10: Boolean(rawPrefs.luxThemeV10),
+      displayName: sanitizeDisplayName(rawPrefs.displayName),
       hiddenCategories,
       hiddenSections: {
         walletBar: Boolean(hs.walletBar),
@@ -10832,6 +11529,12 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
           store.state = { ...store.state, ...parsed };
           if (parsed.onboardingCompleted === void 0) {
             store.state.onboardingCompleted = true;
+          }
+          if (store.state.preferences && !store.state.preferences.luxThemeV10) {
+            if (!store.state.preferences.theme || store.state.preferences.theme === "obsidian") {
+              store.state.preferences.theme = "noir";
+            }
+            store.state.preferences.luxThemeV10 = true;
           }
           sanitizeLoadedState();
           saveState(false);
@@ -11840,7 +12543,10 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     onboardingStepTourSlide,
     openOnboardingWizard,
     updateOnboardingCurrencySymbols,
-    // Dashboard
+    // Dashboard & Hero Controls
+    promptEditDisplayName,
+    setDisplayName,
+    setHeroTimeRange,
     updateDashboard,
     // Wallet & banknote counter
     adjustNoteCount,
