@@ -1,6 +1,6 @@
 {
-  "summary": "Revised implementation plan incorporating Apple HIG, Material Design 3, WCAG 2.2 AA, and 8pt Grid button/text dimension standards, fixing the click-to-shrink bug on Cash/Bank Quick Log & Magic Bar buttons on both PC and mobile, removing JS-injected truncation on currency balances, locking the deterministic 900px PC header & grid breakpoint, plus Light Liquid Glass with toggle, Stark/Iron Man/Cyberpunk themes, full pop-up transitions, and GitHub Pages PWA installability.",
-  "updatedAt": "2026-12-06T08:22:25.869195680Z",
+  "summary": "Plan to replace the center bottom-dock + button with a sleek scroll-hiding bottom-right circular FAB on a clean 5-tab mobile dock, and unify full-app theme integration across Overview, Analytics/Calendar/Charts, Insights, Student Hub, Ledger, and all modals.",
+  "updatedAt": "2026-12-06T09:49:29.697735446Z",
   "requestFeedback": true,
   "userFacing": true
 }

@@ -1,5 +1,5 @@
 /* UniSpend Pro — Lightweight Network-First Service Worker (GitHub Pages Safe) */
-const CACHE_NAME = 'unispend-pro-v10';
+const CACHE_NAME = 'unispend-pro-v12';
 const PRECACHE_URLS = [
   './',
   './index.html',
