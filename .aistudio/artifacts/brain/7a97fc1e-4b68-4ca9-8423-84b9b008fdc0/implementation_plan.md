@@ -1,55 +1,68 @@
-# Overview Hero Personalization, Bento Cleanup & Theme-Reactive Spend Bar
+# UniSpend Pro — PC Modal Scroll Fix, Deep Royal Purple & Matte Mobile Optimization, Full Bug Audit & Repo Cleanup
 
-This refinement streamlines the Overview workspace by removing the three visual bento showcase cards (Cashflow Wave, Activity by Day, and Category Mix & Balance), upgrading the hero heading to a personalized **"Welcome back, [Username]"** greeting editable in settings, and making the selected segmented spend allocation bar dynamically react to the active theme's accent colors across all 7 themes in Dark and Light modes.
+This upgrade fixes the GitHub Connection modal top/bottom cutoff on PC, deepens the default theme into a richer royal purple on true obsidian black, removes the washed-out grey glass/gradient haze on mobile in favor of crisp matte obsidian cards optimized for low-end phones, aligns all 7 theme names with their actual visual looks, resolves missing utility-style bugs across the app, and cleans up repository clutter while preserving 100% single-file offline HTML and PWA compatibility.
 
 ## User Review & Critical Decisions
 
 > [!IMPORTANT]
-> All scope choices below reflect your confirmed preferences. Review and approve to apply these targeted changes cleanly while keeping all existing financial data, cloud sync, themes, and single-file offline behavior intact.
+> All confirmed choices below guide this optimization pass. Click **Proceed** to execute cleanly with zero impact on your saved financial records, Cloud Sync configuration, or offline single-file portability.
 
-- **Confirmed Decision 1 — Editable Username Greeting**: Replace `"Campus Wealth, Overview"` with `"Welcome back, <username>"` defaulting to `"Student"`, editable directly from Customization Studio (and via a subtle quick-edit tap on the username itself) and persisted in saved preferences (including Cloud Sync & encrypted vault backups).
-- **Confirmed Decision 2 — Complete Removal of the 3 Showcase Cards**: Permanently remove the **Cashflow Wave**, **Activity by Day**, and **Category Mix & Balance** cards from the Overview tab, along with their dead markup, Chart.js spline logic, unused helper functions, and Customization Studio visibility toggle so the Overview page stays fast, minimal, and focused.
-- **Confirmed Decision 3 — Theme-Reactive Segmented Spend Bar**: Replace the hardcoded violet gradients and stripes inside the selected segmented spend bar (`#heroSegBarsRow`) with semantic theme tokens (`--usp-accent`, `--usp-accent-strong`, `--usp-accent-2`, and `--usp-accent-border`) so switching between Noir Violet, Obsidian Gold, Mint, Cobalt, Stark, Ironman, or Cyberpunk immediately re-colors the bar in both Dark and Light modes.
+- **Confirmed Decision 1 — GitHub Connection Page PC Scroll Fix**: Root-cause analysis revealed the GitHub Gist Cloud Sync modal lacked an active desktop `max-height` rule (its height class was absent from the compiled stylesheet), causing the centered dialog to overflow both the top and bottom of desktop viewports without scrolling. We will enforce viewport-safe height caps and smooth internal scrolling on the GitHub Connection modal and all companion PC modals.
+- **Confirmed Decision 2 — Crisp Matte Obsidian on Mobile, Sleek Glass on PC**: Remove the mobile top-surface gradient and milky white glass-sheen overlays that made dark backgrounds look washed-out grey on phones. Mobile (`< 900px`) will render deep true-black backgrounds with crisp matte obsidian cards and zero GPU blur overhead; PC (`>= 900px`) retains sleek translucent glass when enabled.
+- **Confirmed Decision 3 — Keep Single Offline HTML & Clean Repo Clutter**: Preserve the self-contained single-file offline HTML + PWA build pipeline, remove unused leftover media clutter from the repository, prune dead tokens/comments, and organize CSS & JS sections cleanly without breaking any feature.
 
 ---
 
 ## 1. Overview & Core Concept
 
-- **What It Does**: Declutters the Overview landing experience so your liquid balance, segmented spend bar, wallet accounts, Today's Safe Pocket, Magic Bar, and recent activity sit immediately above the fold without visual bloat, while adding a warm personal greeting and full theme harmony.
-- **Target Audience / Persona**: University students using UniSpend Pro daily on desktop and mobile who want an ultra-clean, distraction-free luxury financial cockpit that adapts cleanly to whichever of the 7 themes they choose.
-- **Key Value**: Faster first paint, cleaner vertical hierarchy on mobile and desktop, personalized greeting that syncs across devices, and true theme cohesion on the hero spend bar.
+- **What It Does**: Delivers a comprehensive stability, visual fidelity, and low-end mobile performance pass across the entire UniSpend Pro application.
+- **Target Audience / Persona**: University students running UniSpend Pro on both desktop browsers and budget/low-end mobile phones (online via GitHub Pages PWA or offline via local file).
+- **Key Value**:
+  - Zero cut-off modals on laptop or desktop screens (especially the GitHub Connection dialog).
+  - True deep obsidian black and vibrant royal purple on both mobile and desktop screens (no grey washout).
+  - Snappier, jitter-free 60fps scrolling and animations on low-end mobile hardware.
+  - Intuitive, authentic theme names and a spotless, bug-free codebase.
 
 ---
 
 ## 2. User Experience & Visual Design
 
 - **Key User Flows**:
-  1. **Personalized Greeting**: On load, the hero `<h2>` reads `Welcome back, Student` (with `"Student"` styled in the muted editorial contrast tone). Clicking/tapping the username opens a clean in-app prompt or focuses the **Display Name** input in Customization Studio so the user can change it anytime (trimmed to 32 characters, defaulting gracefully back to `"Student"` if cleared).
-  2. **Theme-Reactive Spend Allocation Bar**: When switching themes or toggling Dark/Light mode, the primary solid spend block shifts to a rich gradient driven by `--usp-accent-strong` -> `--usp-accent` with matching glow, the secondary striped micro-tick block renders in the theme's accent color (`--usp-accent` / `--usp-accent-2`), and the remaining "Other" striped block stays balanced in high-contrast muted ticks.
-  3. **Streamlined Overview Flow**: Immediately below the Hero Balance & Wallet Band, the user flows straight into Today's Safe Pocket, the Magic Bar + 1-Tap Chips, Quick Expense Entry, and Recent Activity — with zero unused chart canvases or orphan settings toggles left behind.
+  1. **GitHub Connection Modal (PC & Mobile)**: Opening Cloud Sync on any laptop/desktop screen height (even compact 720p/768p windows) keeps the header and sticky action footer (`Connect & Load Vault`, `Pull`, `Push`, `Done`) permanently visible while the configuration cards scroll smoothly inside with a clean custom scrollbar.
+  2. **True Black Mobile & Richer Royal Purple Default**: Opening the app on mobile presents a pure deep obsidian canvas (`#050508`) with crisp matte cards (`#0E0E14`), crisp subtle borders, and rich royal amethyst accents (`#9333EA` / `#A855F7` / `#7C3AED`) — eliminating the grey gradient band at the top of mobile viewports.
+  3. **Theme Selection in Customization Studio**: Every one of the 7 themes displays a clear, honest name and tagline matching its exact color palette (while preserving existing internal theme IDs so saved preferences migrate seamlessly).
 - **Visual Identity & Theme**:
-  - *Aesthetic Direction*: High-contrast luxury editorial minimalism matching the Loud / Fitonist aesthetic.
-  - *Color Palette & Mood*: Driven exclusively by semantic CSS tokens (`--usp-accent`, `--usp-accent-strong`, `--usp-accent-2`, `--usp-accent-border`, `--usp-text-primary`, `--usp-text-muted`) across all 7 themes in both Dark and Light modes — zero hardcoded violet hex codes in the spend bar.
-  - *Typography & Hierarchy*: Display greeting in `Plus Jakarta Sans` (`700`, tight `-0.03em` tracking) with the muted contrast span for the user's name, paired with `JetBrains Mono` tabular figures for balances and percentages.
-- **Interactive Feedback & Motion**:
-  - Hovering the editable username shows a subtle pencil hint and accent underline; saving displays a confirmation toast and updates the heading instantaneously.
-  - Hovering or tapping segments in the spend bar retains brightness lift and instant ledger category filtering.
+  - *Aesthetic Direction*: Deep Obsidian Matte Atelier on mobile; Refined Smoked Obsidian Glass on desktop.
+  - *Updated Default Palette (`Obsidian Amethyst`)*:
+    - Dark Canvas (`--usp-bg`): `#050508` (deeper true obsidian)
+    - Dark Card Surface (`--usp-surface`): `#0E0E14` (rich dark graphite, zero milky overlay on mobile)
+    - Rich Royal Purple (`--usp-accent` / `--usp-accent-strong`): `#A855F7` / `#7E22CE` with vibrant violet glow (`rgba(147, 51, 234, 0.22)`) and deeper chart/border accents.
+  - *Refined Theme Naming (All 7 Dark & Light Themes)*:
+    - **Obsidian Amethyst** *(Rich Royal Purple on Deep Black — Default)*
+    - **Obsidian Gold** *(Warm Champagne Gold & Charcoal)*
+    - **Emerald Pine** *(Deep Forest & Crisp Mint)*
+    - **Midnight Sapphire** *(Deep Navy & Electric Sky)*
+    - **Glacier Cyan** *(Deep Ice & Cyan-Gold Precision)*
+    - **Crimson & Gold** *(Velvet Burgundy & Warm Amber)*
+    - **Neon Orchid** *(Aqua Glow & Electric Magenta)*
+- **Interactive Feedback & Motion (Low-End Mobile Optimized)**:
+  - Restrict mobile animations strictly to GPU-composited `transform` and `opacity` properties (120–140ms curves), stripping expensive `box-shadow`, `filter`, and multi-layer radial gradient repaints on screens `< 900px`.
+  - Release `will-change` hints when overlays are idle to conserve mobile GPU memory.
 
 ---
 
 ## 3. Key Product Decisions & Trade-Offs
 
-- **Decision 1 — Storing `displayName` inside Preferences**:
-  - *Chosen Approach*: Add `displayName` (default `"Student"`, sanitized to max 32 plain-text characters) directly to the persisted `preferences` object.
-  - *Why*: Automatically inherits local persistence, Reset Customizations support, JSON Vault export/import, and GitHub Gist Cloud Sync with zero extra storage keys or schema migrations.
-  - *Alternatives Considered*: Separate `localStorage` key — rejected because it would not sync across devices or back up cleanly.
-- **Decision 2 — Full Code & CSS Pruning of Removed Showcase Cards**:
-  - *Chosen Approach*: Remove the entire `#sectionLuxuryVisuals` markup, its dedicated CSS rules (heatmap, treemap, rings), its JS render/resize hooks (`renderOverviewSplineChart`, `renderOverviewHeatmap`, `renderOverviewTreemapAndRings`, `setMixCardMode`, `previewHeatmapCell`), and its Customization Studio toggle.
-  - *Why*: Eliminates wasted DOM rendering, memory overhead, and dead Chart.js instances while keeping the single self-contained HTML bundle lean and snappy on mobile.
-  - *Alternatives Considered*: Hiding via CSS `display: none` — rejected because it leaves unnecessary work running on every expense update and clutters Customization Studio.
-- **Decision 3 — Pure CSS Semantic Token Binding for the Spend Bar**:
-  - *Chosen Approach*: Bind `.usp-seg-block-solid` and `.usp-seg-block-striped` directly to `--usp-accent-strong`, `--usp-accent`, and `--usp-accent-border` in CSS rather than computing colors in JS.
-  - *Why*: Zero-latency repaint on theme/mode switches with zero flash of unstyled colors, working reliably offline across all browsers.
+- **Decision 1 — Pure Matte Mobile vs. Translucent Mobile Glass**:
+  - *Chosen Approach*: Completely strip translucent white sheen gradients, radial card glow pseudo-elements, and backdrop blur below `900px`; reserve glassmorphism for desktop (`>= 900px`).
+  - *Why*: Eliminates both the washed-out grey appearance on mobile OLED/LCD screens and frame drops on low-end mobile GPUs.
+  - *Alternatives Considered*: Keeping faint white gradient sheen on mobile — rejected because it washes out true black into murky grey without real blur behind it.
+- **Decision 2 — Explicit Semantic CSS Rules for All Modal Heights & Missing Utilities**:
+  - *Chosen Approach*: Define rock-solid viewport-safe CSS rules for all modal containers and restore every missing utility class uncovered during our full app audit (such as `max-h-[90vh]`, `sm:flex-1`, `bg-emerald-500/12`, `bg-sky-500/12`, `items-baseline`, `leading-none`, `leading-snug`, `opacity-70`, and responsive padding helpers).
+  - *Why*: Guarantees every modal, badge, and responsive layout renders reliably offline without relying on uncompiled utility classes.
+- **Decision 3 — Non-Breaking Theme Renaming**:
+  - *Chosen Approach*: Update human-facing names and descriptions in the theme catalog while keeping internal theme keys (`noir`, `obsidian`, `mint`, `cobalt`, `stark`, `ironman`, `cyberpunk`) unchanged.
+  - *Why*: Zero disruption to users' saved local preferences, encrypted vault backups, or synced GitHub Gist profiles.
 
 ---
 
@@ -57,39 +70,33 @@ This refinement streamlines the Overview workspace by removing the three visual 
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                    Persisted Preferences State                          │
-│  theme (7 presets) │ colorMode (dark/light) │ displayName ("Student")   │
-└──────────────┬────────────────────────────────────────┬─────────────────┘
-               │ applies CSS tokens & DOM text          │ updated via
-               ▼                                        │
-┌──────────────────────────────────────┐   ┌────────────┴─────────────────┐
-│  Overview Hero Band (#sectionWallet) │   │  Customization Studio &      │
-│  ┌────────────────────────────────┐  │   │  Inline Quick-Edit Prompt    │
-│  │ <h2>Welcome back, [Name] ✎</h2>│  │   │  • Display Name text input   │
-│  ├────────────────────────────────┤  │   │  • 7 Theme Accent Selectors  │
-│  │ Total Balance + Action Pills   │  │   │  • Overview Section Toggles  │
-│  ├────────────────────────────────┤  │   │    (Luxury Bento removed)    │
-│  │ Segmented Spend Bar            │  │   └──────────────────────────────┘
-│  │  • Block 1: Solid Accent Grad  │  │
-│  │  • Block 2: Striped Accent     │  │
-│  │  • Block 3: Muted Neutral Tick │  │
-│  ├────────────────────────────────┤  │
-│  │ Dual Wallet Strip + Cap Card   │  │
-│  └────────────────────────────────┘  │
-└──────────────────────────────────────┘
-               │ (Removed: #sectionLuxuryVisuals bento row)
-               ▼
-┌──────────────────────────────────────┐
-│  Today's Safe Pocket → Magic Bar →   │
-│  Expense Form & Recent Activity      │
-└──────────────────────────────────────┘
+│             Self-Contained Single-File App + PWA Shell                  │
+│   index.html (inline CSS + Chart.js + JS)  +  manifest & sw.js (v18)    │
+└──────────────┬──────────────────────────────┬───────────────────────────┘
+               │                              │
+               ▼                              ▼
+┌────────────────────────────────┐  ┌─────────────────────────────────────┐
+│  Desktop (>= 900px) Layer      │  │  Mobile (< 900px) Matte Fast Layer  │
+│  • Sleek translucent glass     │  │  • Pure deep --usp-bg (#050508)     │
+│  • Subtle ambient radial glow  │  │  • Crisp matte cards (0 sheen/blur) │
+│  • Viewport-capped modals      │  │  • GPU transform/opacity only       │
+│    (max-height: 88dvh, scroll) │  │  • Zero idle will-change / pulses   │
+└──────────────┬─────────────────┘  └──────────────────┬──────────────────┘
+               └──────────────────┬────────────────────┘
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│               Full App Audit & Hygiene Pass                             │
+│  • Fix #syncModal + all PC modals scrolling & sticky footer layout      │
+│  • Restore 14 missing utility classes across HTML & JS renderers        │
+│  • Prune dead heatmap tokens, stale comments & unused repo media files  │
+│  • Verify single-file vm.Script syntax, TypeScript lint & PWA dist      │
+└─────────────────────────────────────────────────────────────────────────┘
 ```
 
 - **Data Model & State**:
-  - `preferences.displayName`: String, sanitized and trimmed (fallback `"Student"` when blank, capped at 32 chars). Preserved in `buildDefaultPreferences`, `sanitizePreferences`, `resetCustomizationsToDefaults`, and Cloud Sync merges.
-  - Remove `preferences.hiddenSections.luxuryVisuals` from defaults, sanitizer, DOM application, and Customization Studio modal.
+  - Internal theme identifiers and preference schemas remain 100% backward-compatible with existing local storage and GitHub Gist cloud vaults.
+  - Service Worker cache bumps from `v17` to `v18` so installed PWAs cleanly invalidate stale cached assets.
 - **Interactive Component & State Mapping**:
-  - **Hero `<h2>` Username**: Clicking the username invokes `promptEditDisplayName()` (using the existing in-app secure dialog modal — never `window.prompt`), updating `preferences.displayName`, re-rendering the greeting, and persisting state.
-  - **Customization Studio Display Name Input**: Bound input in Customization Studio updates `preferences.displayName` live via `setDisplayName(val)` with immediate header preview and persistence.
-  - **Hero Segmented Spend Bar (`#heroSegBarsRow`)**: CSS classes `.usp-seg-block-solid`, `.usp-seg-block-striped`, and `.usp-seg-block-muted` read `--usp-accent-strong`, `--usp-accent`, and `--usp-accent-border` directly from the active `html[data-theme]` + `html.light` token layer; period filter buttons and category-click filtering continue working unchanged.
-  - **Dashboard Render Pipeline**: `updateDashboard()` calls a lean `renderHeroSummaryWidgets(...)` that updates only the hero delta badge, period summary, and segmented spend allocation bar, with all Spline Wave / Heatmap / Treemap / Rings code and window exports cleanly removed.
+  - **GitHub Connection Modal (`#syncModal`) & All PC Modals**: Flex-column shell constrained to `max-height: min(88vh, 88dvh)` on PC with `min-height: 0; flex: 1 1 auto; overflow-y: auto` on the content pane and `flex-shrink: 0` on header/footer so top and bottom edges never clip on any desktop resolution.
+  - **Theme & Appearance Engine**: Deepened `noir` (`Obsidian Amethyst`) tokens drive body background, matte mobile surfaces, segmented spend bar, headers, and charts; Customization Studio and Onboarding pickers reflect the updated 7 theme names and swatches.
+  - **Repo & Code Hygiene**: Unused uploaded attachment assets are removed from the workspace; dead CSS variables, stale comments, and redundant mobile overrides are consolidated cleanly while preserving every interactive workflow.

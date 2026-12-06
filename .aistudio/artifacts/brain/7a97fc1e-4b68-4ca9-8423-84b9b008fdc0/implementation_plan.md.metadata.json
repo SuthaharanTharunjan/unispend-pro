@@ -1,6 +1,6 @@
 {
-  "summary": "Focused refinement plan to personalize the Overview hero heading to an editable \"Welcome back, <username>\" greeting saved in settings, completely remove the Cashflow Wave, Activity by Day, and Category Mix & Balance showcase cards, and wire the segmented spend allocation bar to dynamically react to every theme's accent color in both Dark and Light modes.",
-  "updatedAt": "2026-12-06T12:56:06.275625245Z",
+  "summary": "Comprehensive plan for fixing GitHub Connection modal PC clipping/scrolling, deepening the default theme's black background and richer royal purple, switching mobile to crisp matte obsidian cards for true black contrast and smooth low-end mobile animations, renaming all 7 themes to accurately match their palettes, fixing missing utility styles across PC/mobile, and cleaning up unused repo clutter while preserving the single self-contained offline HTML architecture.",
+  "updatedAt": "2026-12-06T13:35:15.195511777Z",
   "requestFeedback": true,
   "userFacing": true
 }
