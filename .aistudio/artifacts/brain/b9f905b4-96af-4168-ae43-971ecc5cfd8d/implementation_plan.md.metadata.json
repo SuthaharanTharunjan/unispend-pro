@@ -1,6 +1,6 @@
 {
-  "summary": "Mobile bottom-sheet unification plan fixing the top-anchoring and downward animation bugs on select pickers, converting the mobile Tools menu into a bottom-attached sheet, and unifying all mobile modals under a single <900px bottom-to-top sheet architecture.",
-  "updatedAt": "2026-12-06T11:21:22.017890738Z",
+  "summary": "Mobile performance optimization, snappy 150ms GPU animation upgrade, 50-item chunked mobile ledger rendering, and bug-fix plan covering virtual keyboard picker closing, competing sheet animations, redundant Analytics chart rebuilds, scroll listener overhead, touch tooltip leaks, and GPU blur/shadow bottlenecks.",
+  "updatedAt": "2026-12-06T11:45:16.980168771Z",
   "requestFeedback": true,
   "userFacing": true
 }

@@ -724,7 +724,10 @@
       padding-bottom: calc(.5rem + env(safe-area-inset-bottom, 0px)) !important;
       opacity: 0;
       transform: translate3d(0, 100%, 0);
-      transition: transform .18s cubic-bezier(.16,1,.3,1), opacity .15s ease;
+      transition: transform .16s cubic-bezier(.22, 1, .36, 1), opacity .13s ease;
+    }
+    .usp-select-portal.is-mobile:not(.hidden) .usp-select-panel {
+      will-change: transform, opacity;
     }
     .usp-select-portal.is-mobile.is-visible .usp-select-panel {
       opacity: 1;
@@ -1038,7 +1041,7 @@
       z-index: 0;
       opacity: 0;
       transform: translate3d(0,0,0);
-      transition: transform .2s cubic-bezier(.22,1,.36,1), width .2s cubic-bezier(.22,1,.36,1), opacity .14s ease;
+      transition: transform .15s cubic-bezier(.22,1,.36,1), opacity .12s ease;
     }
     .usp-mob-tab-slider.is-ready { opacity: 1 }
     .usp-mob-tab-slider.is-instant { transition: none !important }
@@ -1086,7 +1089,7 @@
       justify-content: center;
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
-      transition: transform .18s cubic-bezier(.22, 1, .36, 1), opacity .16s ease;
+      transition: transform .15s cubic-bezier(.22, 1, .36, 1), opacity .14s ease;
       touch-action: manipulation;
     }
     .usp-mob-fab .usp-icon-svg { width: 22px; height: 22px }
@@ -1200,7 +1203,7 @@
         transform-origin: bottom center !important;
       }
       .usp-controls-tray.is-open {
-        animation: uspSheetUp .22s cubic-bezier(.16, 1, .3, 1) both !important;
+        animation: uspSheetUp .16s cubic-bezier(.22, 1, .36, 1) both !important;
       }
     }
     @media (min-width: 900px) {
@@ -1291,8 +1294,8 @@
     }
 
     /* --- 7. GPU-COMPOSITED POP-UP, MODAL, SHEET, TOAST & TAB TRANSITIONS --- */
-    @keyframes uspTabEnterRight { 0% { opacity: 0; transform: translate3d(16px,0,0) } 100% { opacity: 1; transform: translate3d(0,0,0) } }
-    @keyframes uspTabEnterLeft { 0% { opacity: 0; transform: translate3d(-16px,0,0) } 100% { opacity: 1; transform: translate3d(0,0,0) } }
+    @keyframes uspTabEnterRight { 0% { opacity: 0; transform: translate3d(10px,0,0) } 100% { opacity: 1; transform: translate3d(0,0,0) } }
+    @keyframes uspTabEnterLeft { 0% { opacity: 0; transform: translate3d(-10px,0,0) } 100% { opacity: 1; transform: translate3d(0,0,0) } }
     @keyframes uspFadeIn { 0% { opacity: 0 } 100% { opacity: 1 } }
     @keyframes uspModalIn { 0% { opacity: 0; transform: translate3d(0,10px,0) scale(.97) } 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) } }
     @keyframes uspSheetUp { 0% { opacity: 0; transform: translate3d(0,100%,0) } 100% { opacity: 1; transform: translate3d(0,0,0) } }
@@ -1300,10 +1303,10 @@
     @keyframes uspToastIn { 0% { opacity: 0; transform: translate3d(0,10px,0) scale(.97) } 100% { opacity: 1; transform: translate3d(0,0,0) scale(1) } }
     @keyframes uspRevealIn { 0% { opacity: 0; transform: translate3d(0,-5px,0) } 100% { opacity: 1; transform: translate3d(0,0,0) } }
     .tab-panel { contain: layout style }
-    .tab-panel.usp-tab-enter-right { animation: uspTabEnterRight .18s cubic-bezier(.16,1,.3,1) both }
-    .tab-panel.usp-tab-enter-left { animation: uspTabEnterLeft .18s cubic-bezier(.16,1,.3,1) both }
-    #syncModal:not(.hidden), #budgetModal:not(.hidden), #walletModal:not(.hidden), #customizeModal:not(.hidden), #onboardingModal:not(.hidden), #securePromptModal:not(.hidden), #partialIouModal:not(.hidden), #pinLockOverlay:not(.hidden), #pwaIosModal:not(.hidden) { animation: uspFadeIn .14s ease-out both }
-    #syncModal:not(.hidden) > .glass-card, #budgetModal:not(.hidden) > .glass-card, #walletModal:not(.hidden) > .glass-card, #customizeModal:not(.hidden) > .glass-card, #onboardingModal:not(.hidden) > .glass-card, #securePromptModal:not(.hidden) > .glass-card, #partialIouModal:not(.hidden) > .glass-card, #pinLockOverlay:not(.hidden) > .glass-card, #pwaIosModal:not(.hidden) > .glass-card { animation: uspModalIn .17s cubic-bezier(.16,1,.3,1) both }
+    .tab-panel.usp-tab-enter-right { animation: uspTabEnterRight .14s cubic-bezier(.22,1,.36,1) both }
+    .tab-panel.usp-tab-enter-left { animation: uspTabEnterLeft .14s cubic-bezier(.22,1,.36,1) both }
+    #syncModal:not(.hidden), #budgetModal:not(.hidden), #walletModal:not(.hidden), #customizeModal:not(.hidden), #onboardingModal:not(.hidden), #securePromptModal:not(.hidden), #partialIouModal:not(.hidden), #pinLockOverlay:not(.hidden), #pwaIosModal:not(.hidden) { animation: uspFadeIn .12s ease-out both }
+    #syncModal:not(.hidden) > .glass-card, #budgetModal:not(.hidden) > .glass-card, #walletModal:not(.hidden) > .glass-card, #customizeModal:not(.hidden) > .glass-card, #onboardingModal:not(.hidden) > .glass-card, #securePromptModal:not(.hidden) > .glass-card, #partialIouModal:not(.hidden) > .glass-card, #pinLockOverlay:not(.hidden) > .glass-card, #pwaIosModal:not(.hidden) > .glass-card { animation: uspModalIn .15s cubic-bezier(.22,1,.36,1) both }
     @media (max-width: 899px) {
       #syncModal, #budgetModal, #walletModal, #customizeModal, #onboardingModal, #securePromptModal, #partialIouModal, #pwaIosModal {
         align-items: flex-end !important;
@@ -1322,14 +1325,17 @@
         padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
       }
       #syncModal:not(.hidden) > .glass-card, #budgetModal:not(.hidden) > .glass-card, #walletModal:not(.hidden) > .glass-card, #customizeModal:not(.hidden) > .glass-card, #onboardingModal:not(.hidden) > .glass-card, #securePromptModal:not(.hidden) > .glass-card, #partialIouModal:not(.hidden) > .glass-card, #pwaIosModal:not(.hidden) > .glass-card {
-        animation: uspSheetUp .22s cubic-bezier(.16,1,.3,1) both !important;
+        animation: uspSheetUp .16s cubic-bezier(.22,1,.36,1) both !important;
       }
     }
     .usp-select-backdrop { animation: uspFadeIn .12s ease-out both }
-    .usp-select-portal.is-desktop.is-visible .usp-select-panel { animation: uspPopoverIn .14s cubic-bezier(.16,1,.3,1) both }
-    .usp-select-portal.is-mobile.is-visible .usp-select-panel { animation: uspSheetUp .22s cubic-bezier(.16,1,.3,1) both }
-    #toastContainer > div { animation: uspToastIn .17s cubic-bezier(.16,1,.3,1) both }
-    #customPresetDrawer:not(.hidden), #dueRecurringBanner:not(.hidden), #syncAccountSwitchHint:not(.hidden), #affordabilityResultBox:not(.hidden), #pwaOfflineBanner:not(.hidden) { animation: uspRevealIn .15s cubic-bezier(.16,1,.3,1) both }
+    .usp-select-portal.is-desktop.is-visible .usp-select-panel { animation: uspPopoverIn .14s cubic-bezier(.22,1,.36,1) both }
+    #toastContainer > div { animation: uspToastIn .15s cubic-bezier(.22,1,.36,1) both }
+    .usp-toast-item { transition: opacity .15s ease, transform .15s cubic-bezier(.22,1,.36,1) }
+    .usp-bar-fill { transition: width .2s cubic-bezier(.22,1,.36,1), background-color .2s ease }
+    .usp-pulse-fill { transition: height .2s cubic-bezier(.22,1,.36,1) }
+    .usp-tour-dot { transition: width .15s cubic-bezier(.22,1,.36,1), background-color .15s ease }
+    #customPresetDrawer:not(.hidden), #dueRecurringBanner:not(.hidden), #syncAccountSwitchHint:not(.hidden), #affordabilityResultBox:not(.hidden), #pwaOfflineBanner:not(.hidden) { animation: uspRevealIn .14s cubic-bezier(.22,1,.36,1) both }
     @media (prefers-reduced-motion: reduce) {
       .tab-panel.usp-tab-enter-right, .tab-panel.usp-tab-enter-left, .usp-controls-tray.is-open, .usp-tools-backdrop.is-open, #syncModal, #budgetModal, #walletModal, #customizeModal, #onboardingModal, #securePromptModal, #partialIouModal, #pinLockOverlay, #pwaIosModal, #syncModal > .glass-card, #budgetModal > .glass-card, #walletModal > .glass-card, #customizeModal > .glass-card, #onboardingModal > .glass-card, #securePromptModal > .glass-card, #partialIouModal > .glass-card, #pinLockOverlay > .glass-card, #pwaIosModal > .glass-card, .usp-select-backdrop, .usp-select-panel, #toastContainer > div, #customPresetDrawer, #dueRecurringBanner, #syncAccountSwitchHint, #affordabilityResultBox, #pwaOfflineBanner { animation: none !important }
       .usp-pc-tab-slider, .usp-mob-tab-slider { transition: none !important }
@@ -1360,11 +1366,30 @@
     html[data-glass="on"].light .usp-select-panel {
       background-image: linear-gradient(155deg, rgba(255,255,255,.58) 0%, rgba(255,255,255,0) 65%);
     }
-    /* Mobile (< 900px): ZERO live backdrop-filter blur anywhere (including sticky top/bottom bars) & zero idle pulse repaints */
+    /* Mobile (< 900px): ZERO live backdrop-filter blur anywhere (including modals & PIN lock), lighter shadows, & zero idle pulse repaints */
     @media (max-width: 899px) {
-      .glass-card, .glass-nav, .usp-controls-tray, .usp-select-panel {
+      .glass-card, .glass-nav, .usp-controls-tray, .usp-select-panel,
+      .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
+      }
+      html:not(.light) .glass-card {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24) !important;
+      }
+      html.light .glass-card {
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+      }
+      .usp-select-portal.is-mobile .usp-select-panel,
+      .usp-controls-tray {
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.36) !important;
+      }
+      html.light .usp-select-portal.is-mobile .usp-select-panel,
+      html.light .usp-controls-tray {
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12) !important;
+      }
+      .usp-ledger-card {
+        content-visibility: auto;
+        contain-intrinsic-size: 0 92px;
       }
       .animate-pulse, .animate-ping {
         animation: none !important;
@@ -3726,6 +3751,11 @@ chart.js/dist/chart.js:
     { id: "Personal Care & Grooming", icon: "ph-sparkle", color: "#fdba74", baseLimitUSD: 15, isFixed: false, tip: "Track personal care essentials monthly and avoid impulse purchases." },
     { id: "Emergency & Miscellaneous", icon: "ph-warning-octagon", color: "#f87171", baseLimitUSD: 25, isFixed: false, tip: "Categorize every expense accurately so impulse spending does not hide in Miscellaneous." }
   ];
+  var CATEGORY_MAP = Object.create(null);
+  UNIVERSITY_CATEGORIES.forEach((c) => {
+    CATEGORY_MAP[c.id] = c;
+  });
+  var FALLBACK_CATEGORY = UNIVERSITY_CATEGORIES[UNIVERSITY_CATEGORIES.length - 1];
   var LEGACY_CATEGORY_MAP = {
     "Dorm / Boarding & Rent": "Dorm / Housing & Rent",
     "Dining Out, Canteen & Coffee": "Dining Out, Cafeteria & Coffee",
@@ -6914,7 +6944,7 @@ ${deleteBadge}
               <button type="button" data-action="deleteGoal" data-id="${escapeHTML(g.id)}" class="p-1 text-slate-500 hover:text-rose-400" data-help="Remove this savings goal"><i class="ph-bold ph-x text-xs"></i></button>
             </div>
             <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-              <div class="usp-pulse-bar-accent h-full rounded-full transition-all duration-300" style="width:${pct}%"></div>
+              <div class="usp-pulse-bar-accent h-full rounded-full usp-bar-fill" style="width:${pct}%"></div>
             </div>
             <div class="flex items-center justify-between text-[10px]">
               <span class="font-mono text-slate-300">${formatMoney(savedAmt)} / ${formatMoney(targetAmt)} (${pct}%)</span>
@@ -7006,7 +7036,7 @@ ${deleteBadge}
     const usedPct = Math.min(100, Math.round(livingSpend / Math.max(1, monthlyBudgetActive) * 100));
     const barEl = $("kpiBudgetBar");
     barEl.style.width = usedPct + "%";
-    barEl.className = `h-full rounded-full transition-all duration-500 ${usedPct > 90 ? "bg-rose-500" : usedPct > 75 ? "bg-amber-400" : "bg-emerald-500"}`;
+    barEl.className = `h-full rounded-full usp-bar-fill ${usedPct > 90 ? "bg-rose-500" : usedPct > 75 ? "bg-amber-400" : "bg-emerald-500"}`;
     $("kpiBudgetCapLabel").textContent = `Cap: ${formatMoney(monthlyBudgetActive)}`;
     $("kpiBudgetUsedPct").textContent = `${usedPct}%`;
     let topCat = "None";
@@ -7038,7 +7068,7 @@ ${deleteBadge}
     }
     store.state.expenses.forEach((e) => {
       if (e.category === "Tuition & Academic Fees") return;
-      const catObj = UNIVERSITY_CATEGORIES.find((c) => c.id === e.category);
+      const catObj = CATEGORY_MAP[e.category];
       const isFixedHousing = Boolean(catObj && catObj.isFixed);
       const amt = fromUSD(e.baseUSD);
       if (String(e.date || "").startsWith(currentYM)) {
@@ -7226,11 +7256,11 @@ All Bills
   }
   __name(loadChartJS, "loadChartJS");
   function getMobileFastChartPerf() {
-    const isCompact = window.innerWidth <= 768;
+    const isCompact = window.innerWidth < 900;
     const reducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     return {
-      animation: isCompact || reducedMotion ? false : { duration: 240 },
-      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+      animation: isCompact || reducedMotion ? false : { duration: 180 },
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, isCompact ? 1.5 : 2)
     };
   }
   __name(getMobileFastChartPerf, "getMobileFastChartPerf");
@@ -7238,7 +7268,9 @@ All Bills
   var doughnutChartInstance = null;
   var trendChartInstance = null;
   var budgetChartInstance = null;
+  var analyticsRenderedOnce = false;
   function renderAnalyticsTab() {
+    analyticsRenderedOnce = true;
     const excludeFixed = $("excludeFixedToggle").checked;
     renderInteractiveCalendar(excludeFixed);
     renderSpendPulseStrip(excludeFixed);
@@ -7264,6 +7296,7 @@ All Bills
       const parts = isoDateStr.split("-");
       store.calendarViewYear = parseInt(parts[0], 10);
       store.calendarViewMonth = parseInt(parts[1], 10) - 1;
+      store.dirtyTabs.analytics = true;
     }
     switchTab("analytics");
   }
@@ -7323,7 +7356,7 @@ All Bills
     store.state.expenses.forEach((e) => {
       if (!e.date || !e.date.startsWith(ymPrefix)) return;
       if (dayItemsMap[e.date]) dayItemsMap[e.date].push(e);
-      const catObj = UNIVERSITY_CATEGORIES.find((c) => c.id === e.category);
+      const catObj = CATEGORY_MAP[e.category];
       if (excludeFixed && catObj && catObj.isFixed) return;
       if (daySpendMap[e.date] !== void 0) {
         daySpendMap[e.date] += fromUSD(e.baseUSD);
@@ -7404,7 +7437,7 @@ ${escapeHTML(String(compactAmt))}
     const dayItems = store.state.expenses.filter((e) => e.date === dateStr);
     const dayTotal = dayItems.reduce((sum, e) => sum + fromUSD(e.baseUSD), 0);
     const dayLiving = dayItems.reduce((sum, e) => {
-      const catObj = UNIVERSITY_CATEGORIES.find((c) => c.id === e.category);
+      const catObj = CATEGORY_MAP[e.category];
       return catObj && catObj.isFixed ? sum : sum + fromUSD(e.baseUSD);
     }, 0);
     if ($("calSelectedDayTotal")) $("calSelectedDayTotal").textContent = formatMoney(dayTotal);
@@ -7453,7 +7486,7 @@ ${isPaid ? `<span class="text-[10px] font-mono text-emerald-400 shrink-0">\u2713
       return;
     }
     listEl2.innerHTML = dayItems.map((exp) => {
-      const catObj = UNIVERSITY_CATEGORIES.find((c) => c.id === exp.category) || UNIVERSITY_CATEGORIES[17];
+      const catObj = CATEGORY_MAP[exp.category] || FALLBACK_CATEGORY;
       const amt = fromUSD(exp.baseUSD);
       const acc = getWalletAccountForPayment(exp.payment);
       const accBadge = renderAccountBadgeHTML(acc, exp.id, "switchExpAccount");
@@ -7615,7 +7648,7 @@ ${accBadge}
     }
     store.state.expenses.forEach((e) => {
       if (dailyTotals[e.date] === void 0) return;
-      const catObj = UNIVERSITY_CATEGORIES.find((c) => c.id === e.category);
+      const catObj = CATEGORY_MAP[e.category];
       if (excludeFixed && catObj && catObj.isFixed) return;
       dailyTotals[e.date] += fromUSD(e.baseUSD);
     });
@@ -7630,7 +7663,7 @@ ${accBadge}
       return `
         <div onclick="openCalendarOnDate('${dStr}')" class="flex flex-col items-center gap-1 group cursor-pointer" data-help="${escapeHTML(dStr)}: ${amt === 0 ? "Zero Spend!" : formatMoney(amt)} \u2014 tap to inspect">
           <div class="usp-subpanel h-14 w-full rounded-lg p-1 flex items-end justify-center transition">
-            <div class="w-full rounded ${barColor} transition-all duration-300" style="height:${heightPct}%"></div>
+            <div class="w-full rounded ${barColor} usp-pulse-fill" style="height:${heightPct}%"></div>
           </div>
           <span class="text-[9px] font-mono ${amt === 0 ? "text-emerald-400 font-bold" : "text-slate-400"}">${escapeHTML(dayLabel)}</span>
         </div>
@@ -7722,7 +7755,7 @@ ${accBadge}
     const yearsSet = new Set(chrono.map((e) => String(e.date || "").slice(0, 4)).filter(Boolean));
     const multiYear = yearsSet.size > 1;
     chrono.forEach((e) => {
-      const catObj = UNIVERSITY_CATEGORIES.find((c) => c.id === e.category);
+      const catObj = CATEGORY_MAP[e.category];
       if (excludeFixed && catObj && catObj.isFixed) return;
       const amt = fromUSD(e.baseUSD);
       let key = "";
@@ -7892,6 +7925,7 @@ ${accBadge}
   var activeTrigger = null;
   var focusedOptionIdx = -1;
   var isMobileMode = false;
+  var lastPickerWidth = typeof window !== "undefined" ? window.innerWidth : 0;
   function getSelectTitle(select) {
     var _a;
     if (select.getAttribute("aria-label")) return select.getAttribute("aria-label");
@@ -8008,7 +8042,11 @@ ${accBadge}
     window.addEventListener(
       "resize",
       () => {
-        if (activeSelect) closePicker(false);
+        if (!activeSelect) return;
+        const w = window.innerWidth;
+        if (isMobileMode && Math.abs(w - lastPickerWidth) <= 20) return;
+        lastPickerWidth = w;
+        closePicker(false);
       },
       { passive: true }
     );
@@ -8115,7 +8153,8 @@ ${accBadge}
     }
     activeSelect = select;
     activeTrigger = trigger;
-    isMobileMode = window.innerWidth < 900;
+    lastPickerWidth = window.innerWidth;
+    isMobileMode = lastPickerWidth < 900;
     const accent = detectSelectAccent(select);
     sheetEl.setAttribute("data-accent", accent);
     portalEl.classList.toggle("is-mobile", isMobileMode);
@@ -8199,7 +8238,7 @@ ${accBadge}
         portalEl.classList.add("hidden");
         portalEl.setAttribute("aria-hidden", "true");
       }
-    }, 140);
+    }, 170);
     if (restoreFocus && prevTrigger) {
       prevTrigger.focus({ preventScroll: true });
     }
@@ -8294,6 +8333,8 @@ ${accBadge}
 
   // ==========================================================================
   var filteredExpenses = [];
+  var MOBILE_LEDGER_PAGE_SIZE = 50;
+  var mobileLedgerVisibleCount = MOBILE_LEDGER_PAGE_SIZE;
   var searchDebounceTimer = null;
   function handleSearchInputDebounced() {
     if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
@@ -8301,6 +8342,7 @@ ${accBadge}
   }
   __name(handleSearchInputDebounced, "handleSearchInputDebounced");
   function applyFilters() {
+    mobileLedgerVisibleCount = MOBILE_LEDGER_PAGE_SIZE;
     const timeVal = $("timeFilter").value;
     const catVal = $("categoryFilter").value;
     const payVal = $("paymentFilter") ? $("paymentFilter").value : "all";
@@ -8356,7 +8398,7 @@ ${accBadge}
       return;
     }
     listEl2.innerHTML = recent.map((exp) => {
-      const catObj = UNIVERSITY_CATEGORIES.find((c) => c.id === exp.category) || UNIVERSITY_CATEGORIES[17];
+      const catObj = CATEGORY_MAP[exp.category] || FALLBACK_CATEGORY;
       const amt = fromUSD(exp.baseUSD);
       const acc = getWalletAccountForPayment(exp.payment);
       const accBadge = renderAccountBadgeHTML(acc, exp.id, "switchExpAccount");
@@ -8391,6 +8433,72 @@ ${accBadge}
     }).join("");
   }
   __name(renderRecentList, "renderRecentList");
+  function buildMobileLedgerCardHTML(exp) {
+    const amt = fromUSD(exp.baseUSD);
+    const catObj = CATEGORY_MAP[exp.category] || FALLBACK_CATEGORY;
+    const acc = getWalletAccountForPayment(exp.payment);
+    const accBadge = renderAccountBadgeHTML(acc, exp.id, "switchExpAccount");
+    const typeBadge = exp.type === "Essential" ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30">Need</span>` : exp.type === "Recurring" ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-300 border border-purple-500/30">Sub</span>` : `<span class="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">Want</span>`;
+    return `
+<div class="usp-ledger-card py-3.5 flex items-start justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<div class="usp-icon-badge w-10 h-10 bg-slate-800/95 shrink-0 mt-0.5" style="color: ${catObj.color}">
+<i class="ph-duotone ${catObj.icon} text-xl"></i>
+</div>
+<div class="min-w-0">
+<p class="text-sm font-bold text-white truncate">${escapeHTML(exp.description)}</p>
+<div class="flex items-center gap-1.5 flex-wrap mt-1">
+${accBadge}
+${typeBadge}
+</div>
+<p class="text-xs text-slate-400 truncate mt-1">${escapeHTML(exp.category)}</p>
+<p class="text-xs font-mono text-slate-500 mt-0.5">${escapeHTML(exp.date)}${exp.notes ? " \u2022 " + escapeHTML(exp.notes) : ""}</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<span class="font-mono text-sm font-extrabold text-white">${formatMoney(amt)}</span>
+<div class="flex items-center gap-1.5">
+<button type="button" data-action="repeatExpense" data-id="${escapeHTML(exp.id)}" class="usp-btn-secondary min-h-[36px] min-w-[36px] px-2 py-1 rounded-lg text-emerald-400 text-xs font-bold" title="Repeat Today">\u21BB</button>
+<button type="button" data-action="editExpense" data-id="${escapeHTML(exp.id)}" class="usp-btn-secondary min-h-[36px] px-2.5 py-1 rounded-lg usp-accent-text text-xs font-semibold">Edit</button>
+<button type="button" data-action="deleteExpense" data-id="${escapeHTML(exp.id)}" class="usp-btn-secondary min-h-[36px] px-2.5 py-1 rounded-lg text-rose-400 text-xs font-semibold">Del</button>
+</div>
+</div>
+</div>
+`;
+  }
+  __name(buildMobileLedgerCardHTML, "buildMobileLedgerCardHTML");
+  function buildMobileLedgerLoadMoreHTML(shownCount, totalCount) {
+    const remaining = totalCount - shownCount;
+    if (remaining <= 0) return "";
+    const nextBatch = Math.min(MOBILE_LEDGER_PAGE_SIZE, remaining);
+    return `
+<div id="mobileLedgerLoadMoreWrap" class="pt-3.5 pb-1 flex flex-col items-center gap-1.5">
+<button type="button" data-action="loadMoreLedger" class="usp-btn usp-btn-md usp-btn-secondary w-full justify-center gap-2 text-xs font-bold">
+<i class="ph-bold ph-plus-circle usp-accent-text text-sm"></i>
+<span>Load ${nextBatch} More (${remaining} remaining)</span>
+</button>
+<span class="text-[10px] font-mono text-slate-400">Showing ${shownCount} of ${totalCount} transactions</span>
+</div>
+`;
+  }
+  __name(buildMobileLedgerLoadMoreHTML, "buildMobileLedgerLoadMoreHTML");
+  function loadMoreMobileLedger() {
+    const mobileContainer = $("mobileLedgerCards");
+    if (!mobileContainer || window.innerWidth >= 640) return;
+    const prevCount = Math.min(filteredExpenses.length, mobileLedgerVisibleCount);
+    if (prevCount >= filteredExpenses.length) return;
+    mobileLedgerVisibleCount = Math.min(filteredExpenses.length, prevCount + MOBILE_LEDGER_PAGE_SIZE);
+    const oldFooter = $("mobileLedgerLoadMoreWrap");
+    if (oldFooter) oldFooter.remove();
+    const chunkHtml = [];
+    for (let i = prevCount; i < mobileLedgerVisibleCount; i++) {
+      chunkHtml.push(buildMobileLedgerCardHTML(filteredExpenses[i]));
+    }
+    const nextFooter = buildMobileLedgerLoadMoreHTML(mobileLedgerVisibleCount, filteredExpenses.length);
+    if (nextFooter) chunkHtml.push(nextFooter);
+    mobileContainer.insertAdjacentHTML("beforeend", chunkHtml.join(""));
+  }
+  __name(loadMoreMobileLedger, "loadMoreMobileLedger");
   function renderExpenseLedger() {
     const tbody = $("expenseTableBody");
     const mobileContainer = $("mobileLedgerCards");
@@ -8420,41 +8528,13 @@ ${accBadge}
     emptyState.classList.add("hidden");
     const isMobileViewport = window.innerWidth < 640;
     if (isMobileViewport) {
+      const limit = Math.min(filteredExpenses.length, mobileLedgerVisibleCount);
       const mobileHtmlArr = [];
-      for (let i = 0; i < filteredExpenses.length; i++) {
-        const exp = filteredExpenses[i];
-        const amt = fromUSD(exp.baseUSD);
-        const catObj = UNIVERSITY_CATEGORIES.find((c) => c.id === exp.category) || UNIVERSITY_CATEGORIES[17];
-        const acc = getWalletAccountForPayment(exp.payment);
-        const accBadge = renderAccountBadgeHTML(acc, exp.id, "switchExpAccount");
-        const typeBadge = exp.type === "Essential" ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30">Need</span>` : exp.type === "Recurring" ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-300 border border-purple-500/30">Sub</span>` : `<span class="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">Want</span>`;
-        mobileHtmlArr.push(`
-<div class="py-3.5 flex items-start justify-between gap-3">
-<div class="flex items-start gap-3 min-w-0">
-<div class="usp-icon-badge w-10 h-10 bg-slate-800/95 shrink-0 mt-0.5" style="color: ${catObj.color}">
-<i class="ph-duotone ${catObj.icon} text-xl"></i>
-</div>
-<div class="min-w-0">
-<p class="text-sm font-bold text-white truncate">${escapeHTML(exp.description)}</p>
-<div class="flex items-center gap-1.5 flex-wrap mt-1">
-${accBadge}
-${typeBadge}
-</div>
-<p class="text-xs text-slate-400 truncate mt-1">${escapeHTML(exp.category)}</p>
-<p class="text-xs font-mono text-slate-500 mt-0.5">${escapeHTML(exp.date)}${exp.notes ? " \u2022 " + escapeHTML(exp.notes) : ""}</p>
-</div>
-</div>
-<div class="flex flex-col items-end gap-2 shrink-0">
-<span class="font-mono text-sm font-extrabold text-white">${formatMoney(amt)}</span>
-<div class="flex items-center gap-1.5">
-<button data-action="repeatExpense" data-id="${escapeHTML(exp.id)}" class="min-h-[34px] min-w-[34px] px-2 py-1 rounded-lg bg-slate-800 text-emerald-400 text-xs font-bold" title="Repeat Today">\u21BB</button>
-<button data-action="editExpense" data-id="${escapeHTML(exp.id)}" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-slate-800 text-sky-400 text-xs font-semibold">Edit</button>
-<button data-action="deleteExpense" data-id="${escapeHTML(exp.id)}" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-slate-800 text-rose-400 text-xs font-semibold">Del</button>
-</div>
-</div>
-</div>
-`);
+      for (let i = 0; i < limit; i++) {
+        mobileHtmlArr.push(buildMobileLedgerCardHTML(filteredExpenses[i]));
       }
+      const loadMoreHtml = buildMobileLedgerLoadMoreHTML(limit, filteredExpenses.length);
+      if (loadMoreHtml) mobileHtmlArr.push(loadMoreHtml);
       mobileContainer.innerHTML = mobileHtmlArr.join("");
       return;
     }
@@ -8462,7 +8542,7 @@ ${typeBadge}
     for (let i = 0; i < filteredExpenses.length; i++) {
       const exp = filteredExpenses[i];
       const amt = fromUSD(exp.baseUSD);
-      const catObj = UNIVERSITY_CATEGORIES.find((c) => c.id === exp.category) || UNIVERSITY_CATEGORIES[17];
+      const catObj = CATEGORY_MAP[exp.category] || FALLBACK_CATEGORY;
       const acc = getWalletAccountForPayment(exp.payment);
       const accBadge = renderAccountBadgeHTML(acc, exp.id, "switchExpAccount");
       const typeBadge = exp.type === "Essential" ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">Need</span>` : exp.type === "Recurring" ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">Sub</span>` : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Want</span>`;
@@ -8581,26 +8661,27 @@ ${exp.notes ? `<p class="text-[10px] text-slate-400">${escapeHTML(exp.notes)}</p
   var lastActiveTabIndex = 0;
   function positionTabSliders(instant = false) {
     const active = store.activeTab || "overview";
-    const pairs = [
-      { dock: $("pcNavDock"), slider: $("pcTabSlider"), btn: $(`pc-tab-${active}`) },
-      { dock: $("mobNavDock"), slider: $("mobTabSlider"), btn: $(`mob-tab-${active}`) }
-    ];
-    pairs.forEach(({ dock, slider, btn }) => {
-      if (!dock || !slider || !btn) return;
-      const w = btn.offsetWidth;
-      if (w <= 0) return;
-      const x = btn.offsetLeft;
-      if (instant) {
-        slider.classList.add("is-instant");
-      }
-      slider.style.width = `${w}px`;
-      slider.style.transform = `translate3d(${x}px, 0, 0)`;
-      slider.classList.add("is-ready");
-      if (instant) {
-        void slider.offsetWidth;
-        requestAnimationFrame(() => slider.classList.remove("is-instant"));
-      }
-    });
+    const isDesktopViewport = window.innerWidth >= 900;
+    const dock = isDesktopViewport ? $("pcNavDock") : $("mobNavDock");
+    const slider = isDesktopViewport ? $("pcTabSlider") : $("mobTabSlider");
+    const btn = $(`${isDesktopViewport ? "pc" : "mob"}-tab-${active}`);
+    if (!dock || !slider || !btn) return;
+    const w = btn.offsetWidth;
+    if (w <= 0) return;
+    const x = btn.offsetLeft;
+    if (instant) {
+      slider.classList.add("is-instant");
+    }
+    const wStr = `${w}px`;
+    if (slider.style.width !== wStr) {
+      slider.style.width = wStr;
+    }
+    slider.style.transform = `translate3d(${x}px, 0, 0)`;
+    slider.classList.add("is-ready");
+    if (instant) {
+      void slider.offsetWidth;
+      requestAnimationFrame(() => slider.classList.remove("is-instant"));
+    }
   }
   __name(positionTabSliders, "positionTabSliders");
   function closeToolsPopover() {
@@ -8654,7 +8735,6 @@ ${exp.notes ? `<p class="text-[10px] text-slate-400">${escapeHTML(exp.notes)}</p
         if (panel) {
           panel.classList.remove("hidden", "usp-tab-enter-left", "usp-tab-enter-right");
           if (isChanged) {
-            void panel.offsetWidth;
             panel.classList.add(animClass);
           }
         }
@@ -8669,10 +8749,13 @@ ${exp.notes ? `<p class="text-[10px] text-slate-400">${escapeHTML(exp.notes)}</p
     resetMobileFabVisibility();
     requestAnimationFrame(() => positionTabSliders(false));
     if (tabName === "analytics") {
-      requestAnimationFrame(() => {
-        renderAnalyticsTab();
-        store.dirtyTabs.analytics = false;
-      });
+      if (store.dirtyTabs.analytics || !analyticsRenderedOnce) {
+        requestAnimationFrame(() => {
+          if (store.activeTab !== "analytics") return;
+          renderAnalyticsTab();
+          store.dirtyTabs.analytics = false;
+        });
+      }
     } else if (tabName === "insights" && store.dirtyTabs.insights) {
       analyzeAndRenderInsights(store.latestCategoryTotals, store.latestLivingSpend || 0);
     } else if (tabName === "hub" && store.dirtyTabs.hub) {
@@ -8913,7 +8996,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       warning: "ph-warning-circle",
       info: "ph-info"
     };
-    toast.className = `pointer-events-auto flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border shadow-2xl text-xs font-medium transition-all duration-300 ${colorMap[type] || colorMap.info}`;
+    toast.className = `pointer-events-auto flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border shadow-2xl text-xs font-medium usp-toast-item ${colorMap[type] || colorMap.info}`;
     const leftDiv = document.createElement("div");
     leftDiv.className = "flex items-center gap-2";
     leftDiv.innerHTML = `<i class="ph-bold ${iconMap[type] || iconMap.info} text-base shrink-0"></i><span>${escapeHTML(message)}</span>`;
@@ -8936,8 +9019,8 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     container.appendChild(toast);
     setTimeout(() => {
       toast.style.opacity = "0";
-      toast.style.transform = "translateY(10px)";
-      setTimeout(() => toast.remove(), 300);
+      toast.style.transform = "translate3d(0, 8px, 0)";
+      setTimeout(() => toast.remove(), 170);
     }, 3500);
   }
   __name(showToast, "showToast");
@@ -10864,11 +10947,18 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     }
     sanitizeLoadedState();
     if (hasLegacyData) {
-      saveState(false);
+      saveState(false, true);
     }
   }
   __name(loadUnifiedState, "loadUnifiedState");
-  function saveState(triggerCloud = true) {
+  var _saveStateTimer = null;
+  var _hasPendingLocalSave = false;
+  function persistStateNow() {
+    _hasPendingLocalSave = false;
+    if (_saveStateTimer) {
+      clearTimeout(_saveStateTimer);
+      _saveStateTimer = null;
+    }
     try {
       localStorage.setItem(STORAGE_KEY_UNIFIED, JSON.stringify(store.state));
     } catch (e) {
@@ -10880,6 +10970,20 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       } catch (e2) {
         console.warn("localStorage quota exceeded:", e2);
       }
+    }
+  }
+  __name(persistStateNow, "persistStateNow");
+  function flushPendingSaveState() {
+    if (_hasPendingLocalSave) persistStateNow();
+  }
+  __name(flushPendingSaveState, "flushPendingSaveState");
+  function saveState(triggerCloud = true, immediate = false) {
+    if (immediate) {
+      persistStateNow();
+    } else {
+      _hasPendingLocalSave = true;
+      if (_saveStateTimer) clearTimeout(_saveStateTimer);
+      _saveStateTimer = setTimeout(persistStateNow, 120);
     }
     if (triggerCloud && store.syncConfig.mode === "gist" && store.syncConfig.gistToken && store.syncConfig.gistId) {
       store.hasPendingCloudPush = true;
@@ -11193,7 +11297,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       dots.innerHTML = TOUR_SLIDES.map(
         (_, i) => `
       <button type="button" onclick="onboardingSelectTourSlide(${i})" aria-label="Tour slide ${i + 1}"
-        class="h-2 rounded-full transition-all ${i === currentTourSlide ? "w-6 usp-cal-today-dot" : "w-2 bg-slate-700 hover:bg-slate-500"}"></button>
+        class="h-2 rounded-full usp-tour-dot ${i === currentTourSlide ? "w-6 usp-cal-today-dot" : "w-2 bg-slate-700 hover:bg-slate-500"}"></button>
     `
       ).join("");
     }
@@ -11416,6 +11520,9 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
   }
   __name(getTargetLabel, "getTargetLabel");
   function hideHelpHint() {
+    if (!hoverTimer && !longPressTimer && !currentTarget && (!popoverEl || !popoverEl.classList.contains("is-visible"))) {
+      return;
+    }
     if (hoverTimer) {
       clearTimeout(hoverTimer);
       hoverTimer = null;
@@ -11439,7 +11546,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     pop.classList.remove("is-mobile-card");
     pop.innerHTML = `
     <div class="usp-help-title">
-      <i class="ph-bold ph-info text-sky-400"></i>
+      <i class="ph-bold ph-info usp-brand-accent"></i>
       <span>${escapeHTML(label)}</span>
     </div>
     <div>${escapeHTML(text)}</div>
@@ -11474,7 +11581,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     pop.classList.add("is-mobile-card", "is-visible");
     pop.innerHTML = `
     <div class="usp-help-title">
-      <i class="ph-bold ph-hand-pointing text-sky-400"></i>
+      <i class="ph-bold ph-hand-pointing usp-brand-accent"></i>
       <span>${escapeHTML(label)}</span>
     </div>
     <div>${escapeHTML(text)}</div>
@@ -11492,8 +11599,12 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     if (initialized) return;
     initialized = true;
     ensurePopover();
+    const supportsHoverPointer = /* @__PURE__ */ __name(
+      () => typeof window.matchMedia === "function" && window.matchMedia("(hover: hover) and (pointer: fine)").matches,
+      "supportsHoverPointer"
+    );
     document.addEventListener("mouseover", (e) => {
-      if (!hintsEnabled()) return;
+      if (!hintsEnabled() || !supportsHoverPointer()) return;
       const target = getHelpTarget(e.target);
       if (!target) return;
       if (target === currentTarget) return;
@@ -11512,7 +11623,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       hideHelpHint();
     });
     document.addEventListener("focusin", (e) => {
-      if (!hintsEnabled()) return;
+      if (!hintsEnabled() || !supportsHoverPointer()) return;
       const target = getHelpTarget(e.target);
       if (!target) return;
       hideHelpHint();
@@ -11887,14 +11998,15 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     window.addEventListener(
       "resize",
       () => {
-        positionTabSliders(true);
         const isDesktopNow = window.innerWidth >= 900;
         if (isDesktopNow !== wasDesktopMode) {
           wasDesktopMode = isDesktopNow;
           closeToolsPopover();
+          positionTabSliders(true);
         }
         if (Math.abs(window.innerWidth - lastWindowWidth) < 25) return;
         lastWindowWidth = window.innerWidth;
+        positionTabSliders(true);
         if (resizeDebounceTimer) clearTimeout(resizeDebounceTimer);
         resizeDebounceTimer = setTimeout(() => {
           positionTabSliders(true);
@@ -11909,7 +12021,13 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       },
       { passive: true }
     );
+    window.addEventListener("pagehide", flushPendingSaveState, { passive: true });
+    window.addEventListener("beforeunload", flushPendingSaveState);
     document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        flushPendingSaveState();
+        return;
+      }
       if (document.visibilityState === "visible") {
         refreshMidnightDateIfIdle();
         if (store.syncConfig.mode === "gist" && store.syncConfig.gistToken && store.syncConfig.gistId) {
@@ -12002,6 +12120,9 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
           break;
         case "restoreSnapshot":
           restoreSnapshot(id);
+          break;
+        case "loadMoreLedger":
+          loadMoreMobileLedger();
           break;
         default:
           break;
