@@ -1,21 +1,82 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="52%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#9333ea"/>
+    <radialGradient id="vaultBg" cx="35%" cy="25%" r="82%">
+      <stop offset="0%" stop-color="#241142"/>
+      <stop offset="52%" stop-color="#0E071B"/>
+      <stop offset="100%" stop-color="#050409"/>
+    </radialGradient>
+    <linearGradient id="chassisRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F3FF" stop-opacity="0.52"/>
+      <stop offset="45%" stop-color="#A855F7" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#581C87" stop-opacity="0.22"/>
     </linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0.8" y2="0.9">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
-      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1"/>
+    <linearGradient id="doorSteel" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#1E1336"/>
+      <stop offset="55%" stop-color="#100920"/>
+      <stop offset="100%" stop-color="#080510"/>
     </linearGradient>
+    <linearGradient id="amethystRing" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#F3E8FF"/>
+      <stop offset="28%" stop-color="#C084FC"/>
+      <stop offset="68%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#581C87"/>
+    </linearGradient>
+    <linearGradient id="platinumWheel" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="42%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </radialGradient>
   </defs>
-  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
-  <rect x="8" y="8" width="496" height="496" rx="108" fill="url(#sheen)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="6"/>
-  <!-- Stylized Graduation Cap + Wallet Mark -->
-  <polygon points="256,128 416,204 256,280 96,204" fill="#ffffff"/>
-  <path d="M164,254 L164,328 C164,352 205,374 256,374 C307,374 348,352 348,328 L348,254 L256,298 Z" fill="#ffffff" fill-opacity="0.86"/>
-  <rect x="386" y="216" width="16" height="96" rx="8" fill="#34d399"/>
-  <circle cx="394" cy="322" r="14" fill="#34d399"/>
+
+  <!-- Outer Armored Chassis -->
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#vaultBg)"/>
+  <rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="url(#chassisRim)" stroke-width="5"/>
+
+  <!-- Inner Vault Door Plate -->
+  <rect x="64" y="64" width="384" height="384" rx="76" fill="url(#doorSteel)" stroke="url(#amethystRing)" stroke-opacity="0.58" stroke-width="6"/>
+  <rect x="78" y="78" width="356" height="356" rx="64" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="2.5"/>
+
+  <!-- Dual Armored Left Vault Hinge Lugs -->
+  <rect x="44" y="138" width="32" height="62" rx="11" fill="url(#amethystRing)"/>
+  <rect x="44" y="312" width="32" height="62" rx="11" fill="url(#amethystRing)"/>
+  <rect x="50" y="146" width="8" height="46" rx="4" fill="#FFFFFF" fill-opacity="0.45"/>
+  <rect x="50" y="320" width="8" height="46" rx="4" fill="#FFFFFF" fill-opacity="0.45"/>
+
+  <!-- Right Locking Deadbolt Accent -->
+  <rect x="436" y="216" width="26" height="80" rx="10" fill="url(#platinumWheel)" fill-opacity="0.88"/>
+
+  <!-- 4 Corner Security Rivets -->
+  <circle cx="114" cy="114" r="10" fill="url(#platinumWheel)" fill-opacity="0.72"/>
+  <circle cx="398" cy="114" r="10" fill="url(#platinumWheel)" fill-opacity="0.72"/>
+  <circle cx="114" cy="398" r="10" fill="url(#platinumWheel)" fill-opacity="0.72"/>
+  <circle cx="398" cy="398" r="10" fill="url(#platinumWheel)" fill-opacity="0.72"/>
+
+  <!-- Machined Vault Combination Dial Outer Ring -->
+  <circle cx="256" cy="256" r="134" fill="#07040F" stroke="url(#amethystRing)" stroke-width="16"/>
+  <!-- 12 Precision Degree Index Ticks -->
+  <circle cx="256" cy="256" r="110" fill="none" stroke="#E9D5FF" stroke-opacity="0.46" stroke-width="6" stroke-dasharray="6 51.6" stroke-linecap="round"/>
+
+  <!-- Recessed Inner Dial Chamber -->
+  <circle cx="256" cy="256" r="92" fill="#0B0618" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="3"/>
+
+  <!-- Heavy 3-Spoke Vault Locking Wheel Handle -->
+  <g stroke="url(#platinumWheel)" stroke-width="24" stroke-linecap="round">
+    <line x1="256" y1="256" x2="256" y2="156"/>
+    <line x1="256" y1="256" x2="342" y2="306"/>
+    <line x1="256" y1="256" x2="170" y2="306"/>
+  </g>
+  <!-- Wheel Handle End Grips -->
+  <circle cx="256" cy="156" r="17" fill="url(#platinumWheel)"/>
+  <circle cx="342" cy="306" r="17" fill="url(#platinumWheel)"/>
+  <circle cx="170" cy="306" r="17" fill="url(#platinumWheel)"/>
+
+  <!-- Central Armored Hub & Luminous Amethyst Vault Core -->
+  <circle cx="256" cy="256" r="46" fill="url(#platinumWheel)"/>
+  <circle cx="256" cy="256" r="32" fill="#0B0618"/>
+  <circle cx="256" cy="256" r="18" fill="url(#coreGlow)"/>
 </svg>

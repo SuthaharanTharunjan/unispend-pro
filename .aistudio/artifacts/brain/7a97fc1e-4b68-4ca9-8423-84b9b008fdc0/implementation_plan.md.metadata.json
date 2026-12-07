@@ -1,6 +1,6 @@
 {
-  "summary": "Comprehensive plan for fixing GitHub Connection modal PC clipping/scrolling, deepening the default theme's black background and richer royal purple, switching mobile to crisp matte obsidian cards for true black contrast and smooth low-end mobile animations, renaming all 7 themes to accurately match their palettes, fixing missing utility styles across PC/mobile, and cleaning up unused repo clutter while preserving the single self-contained offline HTML architecture.",
-  "updatedAt": "2026-12-06T13:35:15.195511777Z",
+  "summary": "Revised full-app bug verification and fix plan: tests all 10 items from the submitted bug report (7 confirmed/partially true, 2 already resolved, 1 expected in AI Studio), combines them with 11 additional real bugs found during our independent full-app audit, and details the unified fixes and automated post-fix bug-hunt suite.",
+  "updatedAt": "2026-12-06T15:31:32.137762102Z",
   "requestFeedback": true,
   "userFacing": true
 }

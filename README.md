@@ -25,9 +25,9 @@ npm run build    # Validates inline CSS/JS and writes dist/index.html
 - **Magic Bar & 1-Tap Presets**: Log expenses in seconds using natural shorthand or customizable quick-tap chips across university categories.
 - **Interactive Calendar & Charts**: Monthly spend calendar, 14-day zero-spend streak pulse, category doughnut chart, spending trend graph, and budget comparison bars.
 - **Student Hub**: Split group bills with partial IOU settlement, recurring semester bills, income logging, savings goals, and an affordability simulator.
-- **5 Dark & Light Themes**: Classic Dark default plus Emerald, Violet, Amber, and Slate presets — each with a paired Light Mode and customizable active campus fees.
+- **10 Rich Obsidian Dark & Light Themes**: **Obsidian Amethyst** default plus **Obsidian Gold**, **Emerald Pine**, **Midnight Sapphire**, **Glacier Cyan**, **Crimson & Gold**, **Neon Orchid**, **Obsidian Ruby**, **Obsidian Copper**, and **Obsidian Jade** — each with a paired Light Mode, Apple-style optical **Liquid Glass** with crisp, zero-blur theme-synced desktop backdrops (**Fluted Prism**, **Liquid Waves**, **Glass Rings**, **Minimal**) and a **Clear ↔ Tinted** clarity slider on PC (`>= 900px`), ultra-deep pure-matte obsidian cards on mobile (`< 900px`), crisp Phosphor Duotone UI icons, and customizable active campus fees.
 - **Multi-Account GitHub Gist Cloud Sync**:
   - **Load Cloud Vault (Safe Mode — Default)**: Cleanly loads exact remote balances when linking a new device or switching to a different GitHub API token / Gist ID without mixing local data or overwriting the remote Gist.
-  - **Merge Local + Cloud**: Optional explicit merge for combining offline edits made on the same account.
+  - **Merge Local + Cloud**: Optional explicit merge with calibrated wallet baseline protection and compact cloud payloads supporting multi-year ledgers (>1 MB truncated Gist auto-fetch & paginated Gist discovery).
   - **AES-256 Device Pairing Keys** & **Session-Only Token Mode** for shared PCs.
-- **Privacy & Data Shield**: Optional PBKDF2-hashed PIN lock, AES-256-GCM encrypted vault backups, CSV import/export, and automatic recovery snapshots.
+- **Multi-Year Privacy & Data Shield**: Schema v2 vault format with rolling shadow-backup auto-recovery, live storage & backup health status, PBKDF2-hashed PIN lock, AES-256-GCM encrypted vault backups, CSV import/export, and isolated recovery snapshots.

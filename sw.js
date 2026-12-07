@@ -1,5 +1,5 @@
 /* UniSpend Pro — Lightweight Network-First Service Worker (GitHub Pages Safe) */
-const CACHE_NAME = 'unispend-pro-v18';
+const CACHE_NAME = 'unispend-pro-v20';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -10,6 +10,10 @@ const PRECACHE_URLS = [
   './pwa-maskable-512x512.png',
   './apple-touch-icon.png'
 ];
+
+function offlineFallbackResponse() {
+  return new Response('', { status: 503, statusText: 'Offline' });
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -45,7 +49,7 @@ self.addEventListener('fetch', (event) => {
               caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
             }
             return res;
-          }).catch(() => cached);
+          }).catch(() => cached || offlineFallbackResponse());
         })
       );
     }
@@ -63,7 +67,15 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((m) => m || caches.match('./index.html')))
+        .catch(() =>
+          caches.match(req)
+            .then((m) => m || caches.match('./index.html'))
+            .then((m) => m || new Response('Offline — please reconnect to load UniSpend Pro.', {
+              status: 503,
+              statusText: 'Offline',
+              headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+            }))
+        )
     );
     return;
   }
@@ -77,7 +89,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
         }
         return res;
-      }).catch(() => cached);
+      }).catch(() => cached || offlineFallbackResponse());
       return cached || networkFetch;
     })
   );
