@@ -1,6 +1,6 @@
 {
-  "summary": "Implementation plan for fixing floating dropdown scroll-anchoring, introducing the Armored Bank Vault dial logo across the app and PWA icons, and replacing blurry desktop backdrops with 3 crisp, high-contrast theme-matched vibrant backdrops (Fluted Prism, Liquid Waves, Glass Rings) for PC Liquid Glass.",
-  "updatedAt": "2026-12-07T12:48:11.217213119Z",
+  "summary": "Plan to fix the Analytics toggle travel, header hover compositor overlay, and Ledger dropzone jagged border; replace Prism & Waves with Glass Rings, Sculpted Glass, and Crystal Lenses backdrops; and add offline custom PC background upload with a brightness/dim slider.",
+  "updatedAt": "2026-12-07T13:58:30.166540169Z",
   "requestFeedback": true,
   "userFacing": true
 }

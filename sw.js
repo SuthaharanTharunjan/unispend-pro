@@ -1,5 +1,5 @@
 /* UniSpend Pro — Lightweight Network-First Service Worker (GitHub Pages Safe) */
-const CACHE_NAME = 'unispend-pro-v20';
+const CACHE_NAME = 'unispend-pro-v21';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -34,7 +34,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-
   const url = new URL(req.url);
 
   // Never intercept GitHub API or cross-origin dynamic sync calls
@@ -90,7 +89,11 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       }).catch(() => cached || offlineFallbackResponse());
-      return cached || networkFetch;
+      if (cached) {
+        event.waitUntil(networkFetch);
+        return cached;
+      }
+      return networkFetch;
     })
   );
 });

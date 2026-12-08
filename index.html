@@ -893,8 +893,29 @@
     .usp-pulse-bar-accent {
       background: var(--usp-accent-grad) !important;
     }
+    .usp-toggle-track {
+      position: relative;
+      flex-shrink: 0;
+    }
     .usp-toggle-pill:checked + .usp-toggle-track {
       background-color: var(--usp-accent) !important;
+    }
+    #excludeFixedToggle + .usp-toggle-track::after {
+      translate: 0 0 !important;
+      transform: none !important;
+    }
+    #excludeFixedToggle:checked + .usp-toggle-track::after {
+      translate: 16px 0 !important;
+      transform: none !important;
+    }
+    .usp-dropzone {
+      border-width: 1.5px !important;
+      border-style: dashed !important;
+      border-color: rgba(148, 163, 184, 0.34) !important;
+      background-clip: padding-box !important;
+    }
+    html.light .usp-dropzone {
+      border-color: rgba(15, 23, 42, 0.22) !important;
     }
     .usp-dropzone:hover {
       border-color: var(--usp-accent) !important;
@@ -1248,7 +1269,7 @@
     }
 
     /* --- 3. ZERO-OVERLAP RESPONSIVE 1-ROW HEADER (320px TO 1920px+) --- */
-    .usp-header-shell { position: relative; overflow: visible }
+    .usp-header-shell { position: sticky; top: 0; overflow: visible; isolation: isolate }
     .usp-header-inner {
       position: relative;
       display: flex;
@@ -1712,6 +1733,44 @@
       width: 100%;
       height: 100%;
     }
+    .usp-desktop-backdrop .usp-bg-scene-custom {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--usp-bg);
+    }
+    .usp-custom-bg-img {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: scale(1.01) translateZ(0);
+    }
+    .usp-custom-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 5, 12, var(--usp-bg-custom-scrim, 0.32));
+      transition: background-color .12s ease;
+    }
+    html.light .usp-custom-bg-scrim {
+      background: rgba(248, 250, 252, var(--usp-bg-custom-scrim-light, 0.42));
+    }
+    .usp-custom-bg-thumb {
+      width: 68px;
+      height: 44px;
+      border-radius: 0.6rem;
+      background-size: cover;
+      background-position: center;
+      background-color: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+    html.light .usp-custom-bg-thumb {
+      background-color: rgba(226, 232, 240, 0.9);
+      border-color: rgba(15, 23, 42, 0.16);
+    }
     /* Custom Clear-to-Tinted Optical Range Slider */
     .usp-glass-range {
       -webkit-appearance: none;
@@ -1768,19 +1827,29 @@
         background-color: var(--usp-bg) !important;
         background-image: none !important;
       }
-      html[data-glass="on"].light:not([data-backdrop="minimal"]) .usp-desktop-backdrop {
+      html[data-glass="on"].light:not([data-backdrop="minimal"]):not([data-backdrop="custom"]) .usp-desktop-backdrop {
         opacity: 0.46;
         filter: saturate(1.18);
       }
-      html[data-glass="on"][data-backdrop="prism"] .usp-desktop-backdrop .usp-bg-scene-prism,
-      html[data-glass="on"]:not([data-backdrop]) .usp-desktop-backdrop .usp-bg-scene-prism {
+      html[data-glass="on"].light[data-backdrop="custom"] .usp-desktop-backdrop {
+        opacity: 1;
+        filter: none;
+      }
+      html[data-glass="on"][data-backdrop="rings"] .usp-desktop-backdrop .usp-bg-scene-rings,
+      html[data-glass="on"]:not([data-backdrop]) .usp-desktop-backdrop .usp-bg-scene-rings {
         display: block;
       }
-      html[data-glass="on"][data-backdrop="waves"] .usp-desktop-backdrop .usp-bg-scene-waves {
+      html[data-glass="on"][data-backdrop="sculpted"] .usp-desktop-backdrop .usp-bg-scene-sculpted {
         display: block;
       }
-      html[data-glass="on"][data-backdrop="rings"] .usp-desktop-backdrop .usp-bg-scene-rings {
+      html[data-glass="on"][data-backdrop="lenses"] .usp-desktop-backdrop .usp-bg-scene-lenses {
         display: block;
+      }
+      html[data-glass="on"][data-backdrop="custom"] .usp-desktop-backdrop .usp-bg-scene-custom {
+        display: block;
+      }
+      html[data-glass="on"]:not(.light):not([data-backdrop="custom"]) .usp-desktop-backdrop .usp-bg-scene {
+        opacity: var(--usp-bg-scene-opacity, 1);
       }
 
       /* Optical Dark Liquid Glass Cards: Clear obsidian lens with crisp dual-edge specular rim & chromatic bevel */
@@ -1798,8 +1867,15 @@
           inset 0 -1px 0 rgba(0,0,0,.52),
           0 18px 44px -12px rgba(0,0,0,.68) !important;
       }
-      /* Chromatic Specular Perimeter Rim (iOS 26/27 Liquid Glass edge catch-light) */
-      html[data-glass="on"]:not(.light) .glass-card::after,
+      html[data-glass="on"]:not(.light) .glass-card.usp-dropzone {
+        border-color: rgba(148, 163, 184, 0.36) !important;
+        box-shadow: 0 14px 34px -14px rgba(0,0,0,.56) !important;
+      }
+      html[data-glass="on"]:not(.light) .glass-card.usp-dropzone:hover {
+        border-color: var(--usp-accent) !important;
+      }
+      /* Chromatic Specular Perimeter Rim (iOS 26/27 Liquid Glass edge catch-light; excluded on dashed dropzones to keep edges smooth) */
+      html[data-glass="on"]:not(.light) .glass-card:not(.usp-dropzone)::after,
       html[data-glass="on"]:not(.light) .usp-hero-band::after {
         content: "";
         position: absolute;
@@ -1826,21 +1902,19 @@
       }
       html[data-glass="on"]:not(.light) .glass-nav {
         background-color: rgba(7, 8, 15, var(--usp-lg-nav-alpha, 0.62)) !important;
-        background-image: linear-gradient(180deg, rgba(255,255,255,.085) 0%, rgba(255,255,255,.015) 60%, rgba(255,255,255,0) 100%) !important;
-        border-bottom-color: rgba(255,255,255,.14) !important;
+        background-image: linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.012) 65%, rgba(255,255,255,0) 100%) !important;
+        border-bottom-color: rgba(255,255,255,.13) !important;
         box-shadow:
-          inset 0 1px 0 rgba(255,255,255,.22),
-          inset 0 -1px 0 rgba(255,255,255,.07),
-          0 12px 32px -10px rgba(0,0,0,.58) !important;
+          inset 0 1px 0 rgba(255,255,255,.18),
+          0 1px 0 rgba(0,0,0,.42) !important;
       }
       html[data-glass="on"]:not(.light) .usp-pc-nav-dock {
-        background-color: rgba(12, 12, 22, var(--usp-lg-nav-alpha, 0.56)) !important;
-        background-image: linear-gradient(180deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,.02) 100%) !important;
-        border-color: rgba(255,255,255,.18) !important;
+        background-color: rgba(14, 15, 26, 0.68) !important;
+        background-image: linear-gradient(180deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.015) 100%) !important;
+        border-color: rgba(255,255,255,.16) !important;
         box-shadow:
-          inset 0 1px 0 rgba(255,255,255,.28),
-          inset 0 -1px 0 rgba(0,0,0,.44),
-          0 10px 26px -8px rgba(0,0,0,.62) !important;
+          inset 0 1px 0 rgba(255,255,255,.22),
+          inset 0 -1px 0 rgba(0,0,0,.36) !important;
       }
       html[data-glass="on"]:not(.light) .usp-controls-tray,
       html[data-glass="on"]:not(.light) .usp-select-panel {
@@ -1891,7 +1965,14 @@
           0 16px 38px -10px rgba(15,23,42,.13),
           0 0 0 1px var(--usp-border) !important;
       }
-      html[data-glass="on"].light .glass-card::after,
+      html[data-glass="on"].light .glass-card.usp-dropzone {
+        border-color: rgba(15, 23, 42, 0.24) !important;
+        box-shadow: 0 12px 28px -12px rgba(15,23,42,.10) !important;
+      }
+      html[data-glass="on"].light .glass-card.usp-dropzone:hover {
+        border-color: var(--usp-accent) !important;
+      }
+      html[data-glass="on"].light .glass-card:not(.usp-dropzone)::after,
       html[data-glass="on"].light .usp-hero-band::after {
         content: "";
         position: absolute;
@@ -1909,12 +1990,12 @@
       html[data-glass="on"].light .glass-nav {
         background-color: rgba(255, 255, 255, max(0.72, var(--usp-lg-light-alpha, 0.64))) !important;
         background-image: linear-gradient(180deg, rgba(255,255,255,.90) 0%, rgba(255,255,255,.52) 100%) !important;
-        box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 8px 24px -8px rgba(15,23,42,.11) !important;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 1px 0 rgba(15,23,42,.08) !important;
       }
       html[data-glass="on"].light .usp-pc-nav-dock {
-        background-color: rgba(255, 255, 255, max(0.68, var(--usp-lg-light-alpha, 0.64))) !important;
+        background-color: rgba(255, 255, 255, 0.78) !important;
         border-color: rgba(255, 255, 255, 0.88) !important;
-        box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 8px 22px -8px rgba(15,23,42,.12), 0 0 0 1px var(--usp-border) !important;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 0 0 1px var(--usp-border) !important;
       }
       html[data-glass="on"].light .usp-controls-tray,
       html[data-glass="on"].light .usp-select-panel,
@@ -1935,11 +2016,10 @@
         box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 22px 48px -12px rgba(15,23,42,.16), 0 0 0 1px var(--usp-border) !important;
       }
 
-      /* Dynamic Slider-Driven Optical Backdrop Filter (PC only) */
+      /* Dynamic Slider-Driven Optical Backdrop Filter (PC only; single unified plane on .glass-nav, no nested dock blur) */
       html[data-glass="on"] .glass-card,
       html[data-glass="on"] .usp-hero-band,
       html[data-glass="on"] .glass-nav,
-      html[data-glass="on"] .usp-pc-nav-dock,
       html[data-glass="on"] .usp-controls-tray,
       html[data-glass="on"] .usp-select-panel {
         backdrop-filter: blur(var(--usp-lg-blur, 19px)) saturate(var(--usp-lg-sat, 200%)) brightness(var(--usp-lg-bright, 1.07));
@@ -1963,10 +2043,16 @@
       .usp-subpanel-interactive:hover {
         transform: translate3d(0, -2px, 0);
       }
-      .usp-hdr-btn, .usp-hdr-icon-btn, .usp-btn, .usp-lux-pill-white, .usp-lux-pill-dark {
+      .usp-hdr-btn, .usp-hdr-icon-btn {
+        transition: background-color .16s ease, border-color .16s ease, color .16s ease !important;
+      }
+      .usp-hdr-btn:hover, .usp-hdr-icon-btn:hover {
+        border-color: var(--usp-accent-border) !important;
+      }
+      .usp-btn, .usp-lux-pill-white, .usp-lux-pill-dark {
         transition: transform .18s cubic-bezier(.22, 1, .36, 1), filter .16s ease, background-color .16s ease, border-color .16s ease !important;
       }
-      .usp-hdr-btn:hover, .usp-hdr-icon-btn:hover, .usp-lux-pill-white:hover, .usp-lux-pill-dark:hover {
+      .usp-lux-pill-white:hover, .usp-lux-pill-dark:hover {
         transform: translate3d(0, -1px, 0);
       }
       .usp-tab-enter-right, .usp-tab-enter-left {
@@ -2120,7 +2206,17 @@
     .pt-3\.5 { padding-top: 0.875rem; }
     .pb-1 { padding-bottom: 0.25rem; }
     .pb-2 { padding-bottom: 0.5rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .h-3\.5 { height: 0.875rem; }
     .w-5 { width: 1.25rem; }
+    .w-14 { width: 3.5rem; }
+    .h-14 { height: 3.5rem; }
+    .w-\[20px\] { width: 20px; }
+    .h-\[20px\] { height: 20px; }
+    .ring-1 { box-shadow: 0 0 0 1px var(--tw-ring-color, rgba(168, 85, 247, 0.35)); }
+    .ring-purple-400\/35 { --tw-ring-color: rgba(192, 132, 252, 0.35); }
+    .border-slate-800\/70 { border-color: rgba(30, 41, 59, 0.7); }
+    .text-emerald-400\/90 { color: rgba(52, 211, 153, 0.9); }
     .bg-emerald-500\/12 { background-color: rgba(16, 185, 129, 0.12); }
     .bg-sky-500\/12 { background-color: rgba(14, 165, 233, 0.12); }
     .bg-rose-500 { background-color: #f43f5e; }
@@ -2129,7 +2225,11 @@
     .usp-help-title { display: flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 0.25rem; color: inherit; }
     .usp-help-hint-foot { margin-top: 0.45rem; padding-top: 0.35rem; border-top: 1px solid rgba(148, 163, 184, 0.22); font-size: 0.68rem; color: #94a3b8; }
     html.light .usp-help-hint-foot { color: #64748b; border-top-color: rgba(15, 23, 42, 0.12); }
-    @media (min-width: 40rem) { .sm\:flex-1 { flex: 1 1 0%; } }
+    @media (min-width: 40rem) {
+      .sm\:flex-1 { flex: 1 1 0%; }
+      .sm\:w-\[22px\] { width: 22px; }
+      .sm\:h-\[22px\] { height: 22px; }
+    }
     @media (min-width: 64rem) { .lg\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; } }
     @media (min-width: 96rem) {
       .\32 xl\:px-8 { padding-left: 2rem; padding-right: 2rem; }
@@ -2579,130 +2679,9 @@
   </defs>
  </svg>
 
- <!-- Theme-Synced Crisp High-Chroma Desktop Backdrop Canvas (Zero heavy blur; rendered strictly on PC >= 900px) -->
+ <!-- Theme-Synced Crisp Optical Glass Desktop Backdrop Canvas (Zero heavy blur; rendered strictly on PC >= 900px) -->
  <div id="uspDesktopBackdrop" class="usp-desktop-backdrop" aria-hidden="true">
-  <!-- Preset 1: Fluted Prism (Default — crisp vertical lenticular glass ribs refracting vibrant 3-color energy waves) -->
-  <svg class="usp-bg-scene usp-bg-scene-prism" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none">
-   <defs>
-    <linearGradient id="uspPrismField" x1="0%" y1="15%" x2="100%" y2="85%">
-     <stop offset="0%" style="stop-color: var(--usp-bg-c2)"/>
-     <stop offset="32%" style="stop-color: var(--usp-bg-c1)"/>
-     <stop offset="56%" style="stop-color: var(--usp-bg-hi)"/>
-     <stop offset="76%" style="stop-color: var(--usp-bg-c3)"/>
-     <stop offset="100%" style="stop-color: var(--usp-bg-c1)"/>
-    </linearGradient>
-    <linearGradient id="uspPrismBandA" x1="0%" y1="0%" x2="100%" y2="100%">
-     <stop offset="0%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.98"/>
-     <stop offset="38%" style="stop-color: var(--usp-bg-c1)" stop-opacity="1"/>
-     <stop offset="68%" style="stop-color: var(--usp-bg-c3)" stop-opacity="0.96"/>
-     <stop offset="100%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.88"/>
-    </linearGradient>
-    <linearGradient id="uspPrismCore" x1="5%" y1="75%" x2="95%" y2="25%">
-     <stop offset="0%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.95"/>
-     <stop offset="28%" style="stop-color: var(--usp-bg-hi)" stop-opacity="0.98"/>
-     <stop offset="56%" style="stop-color: var(--usp-bg-c3)" stop-opacity="1"/>
-     <stop offset="84%" style="stop-color: var(--usp-bg-c1)" stop-opacity="0.98"/>
-     <stop offset="100%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.8"/>
-    </linearGradient>
-    <radialGradient id="uspPrismVignette" cx="50%" cy="50%" r="72%">
-     <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
-     <stop offset="62%" stop-color="#020208" stop-opacity="0.22"/>
-     <stop offset="100%" stop-color="#020206" stop-opacity="0.90"/>
-    </radialGradient>
-    <!-- Razor-Sharp Vertical Lenticular Fluted Glass Rib Pattern (Zero Blur!) -->
-    <pattern id="uspFluteRibs" width="20" height="1000" patternUnits="userSpaceOnUse">
-     <rect x="0" y="0" width="2.5" height="1000" fill="#000000" fill-opacity="0.84"/>
-     <rect x="2.5" y="0" width="2" height="1000" fill="#FFFFFF" fill-opacity="0.34"/>
-     <rect x="4.5" y="0" width="6.5" height="1000" fill="#000000" fill-opacity="0.06"/>
-     <rect x="11" y="0" width="4" height="1000" fill="#000000" fill-opacity="0.46"/>
-     <rect x="15" y="0" width="1.6" height="1000" fill="#FFFFFF" fill-opacity="0.24"/>
-     <rect x="16.6" y="0" width="3.4" height="1000" fill="#000000" fill-opacity="0.72"/>
-    </pattern>
-    <linearGradient id="uspFluteSheen" x1="0%" y1="0%" x2="100%" y2="0%">
-     <stop offset="0%" stop-color="#020208" stop-opacity="0.65"/>
-     <stop offset="18%" stop-color="#FFFFFF" stop-opacity="0.24"/>
-     <stop offset="46%" stop-color="#000000" stop-opacity="0"/>
-     <stop offset="72%" stop-color="#FFFFFF" stop-opacity="0.18"/>
-     <stop offset="100%" stop-color="#020208" stop-opacity="0.78"/>
-    </linearGradient>
-    <pattern id="uspFluteFine" width="20" height="1000" patternUnits="userSpaceOnUse">
-     <rect x="0" y="0" width="20" height="1000" fill="url(#uspFluteSheen)"/>
-    </pattern>
-   </defs>
-   <!-- Deep Obsidian Stage -->
-   <rect width="1600" height="1000" style="fill: var(--usp-bg)"/>
-   <!-- Bold High-Chroma Sweeping Spectral Wave (Crisp geometry refracted through ribs) -->
-   <path d="M-80 180 C 260 60, 560 460, 960 320 C 1240 220, 1420 520, 1680 420 L 1680 960 C 1340 840, 1020 560, 620 760 C 310 915, 110 740, -80 860 Z" fill="url(#uspPrismBandA)"/>
-   <!-- Secondary Vibrant Counter-Wave -->
-   <path d="M-80 540 C 280 280, 620 680, 1040 420 C 1280 270, 1460 120, 1680 220 L 1680 680 C 1380 620, 1120 790, 720 640 C 420 530, 180 780, -80 700 Z" fill="url(#uspPrismField)" opacity="0.92"/>
-   <!-- Luminous High-Contrast Chromatic Spine -->
-   <path d="M-60 620 C 320 420, 640 610, 1020 390 C 1260 250, 1440 360, 1660 290 L 1660 450 C 1410 500, 1210 420, 960 550 C 610 730, 290 590, -60 760 Z" fill="url(#uspPrismCore)" opacity="0.96"/>
-   <!-- Crisp Sculpted Dark Obsidian Cutouts for Dramatic Contrast -->
-   <path d="M-40 -20 L 1640 -20 L 1640 175 C 1320 65, 1060 285, 720 140 C 420 12, 180 190, -40 110 Z" fill="#020207" opacity="0.88"/>
-   <path d="M-40 1020 L 1640 1020 L 1640 760 C 1360 910, 1040 700, 680 865 C 380 1005, 160 820, -40 905 Z" fill="#020207" opacity="0.88"/>
-   <!-- Razor-Sharp Vertical Fluted Glass Prism Overlay -->
-   <rect width="1600" height="1000" fill="url(#uspFluteFine)"/>
-   <rect width="1600" height="1000" fill="url(#uspFluteRibs)"/>
-   <!-- Edge Vignette -->
-   <rect width="1600" height="1000" fill="url(#uspPrismVignette)"/>
-  </svg>
-
-  <!-- Preset 2: Liquid Waves (Razor-sharp sculpted molten glass & chrome folds — zero muddy blur) -->
-  <svg class="usp-bg-scene usp-bg-scene-waves" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none">
-   <defs>
-    <linearGradient id="uspWaveA" x1="0%" y1="15%" x2="100%" y2="85%">
-     <stop offset="0%" style="stop-color: var(--usp-bg-c2)"/>
-     <stop offset="35%" style="stop-color: var(--usp-bg-c1)"/>
-     <stop offset="68%" style="stop-color: var(--usp-bg-c3)"/>
-     <stop offset="100%" stop-color="#03030A"/>
-    </linearGradient>
-    <linearGradient id="uspWaveB" x1="15%" y1="95%" x2="85%" y2="5%">
-     <stop offset="0%" style="stop-color: var(--usp-bg-c3)"/>
-     <stop offset="34%" style="stop-color: var(--usp-bg-c1)"/>
-     <stop offset="64%" style="stop-color: var(--usp-bg-c2)"/>
-     <stop offset="100%" style="stop-color: var(--usp-bg-hi)"/>
-    </linearGradient>
-    <linearGradient id="uspWaveChrome" x1="0%" y1="0%" x2="100%" y2="100%">
-     <stop offset="0%" style="stop-color: var(--usp-bg-hi)" stop-opacity="0.98"/>
-     <stop offset="28%" style="stop-color: var(--usp-bg-c3)" stop-opacity="0.95"/>
-     <stop offset="56%" style="stop-color: var(--usp-bg-hi)" stop-opacity="0.98"/>
-     <stop offset="82%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.92"/>
-     <stop offset="100%" style="stop-color: var(--usp-bg-hi)" stop-opacity="0.15"/>
-    </linearGradient>
-    <radialGradient id="uspWavePool" cx="30%" cy="68%" r="58%">
-     <stop offset="0%" style="stop-color: var(--usp-bg-c3)" stop-opacity="0.92"/>
-     <stop offset="42%" style="stop-color: var(--usp-bg-c1)" stop-opacity="0.82"/>
-     <stop offset="76%" stop-color="#05040E" stop-opacity="0.96"/>
-     <stop offset="100%" stop-color="#020206" stop-opacity="1"/>
-    </radialGradient>
-    <radialGradient id="uspWavePool2" cx="76%" cy="22%" r="52%">
-     <stop offset="0%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.96"/>
-     <stop offset="46%" style="stop-color: var(--usp-bg-c1)" stop-opacity="0.72"/>
-     <stop offset="82%" stop-color="#04040C" stop-opacity="0.96"/>
-     <stop offset="100%" stop-color="#020206" stop-opacity="1"/>
-    </radialGradient>
-   </defs>
-   <!-- Pure Deep Obsidian Canvas -->
-   <rect width="1600" height="1000" fill="#020206"/>
-   <!-- Sculpted Glossy Color Pools (Crisp Edges, No Blur!) -->
-   <path d="M-80 280 C 160 120, 460 440, 740 160 C 980 -80, 1280 140, 1680 -40 L 1680 460 C 1340 580, 1140 280, 840 520 C 560 740, 220 560, -80 780 Z" fill="url(#uspWavePool2)"/>
-   <path d="M-80 520 C 260 360, 520 740, 880 490 C 1180 280, 1380 660, 1680 430 L 1680 1060 L -80 1060 Z" fill="url(#uspWavePool)"/>
-   <!-- Primary Razor-Sharp Molten Glass S-Fold -->
-   <path d="M-100 840 C 180 510, 440 240, 770 380 C 1070 508, 1220 140, 1690 220 L 1690 410 C 1270 340, 1120 705, 760 560 C 445 432, 230 715, -100 990 Z" fill="url(#uspWaveA)"/>
-   <!-- Deep Pitch-Black Sculpted Liquid Valley (Creates 3D Molten Glass Relief) -->
-   <path d="M-80 890 C 200 580, 460 330, 775 458 C 1065 576, 1240 230, 1680 295 L 1680 375 C 1265 320, 1085 655, 765 525 C 460 400, 225 660, -80 960 Z" fill="#030309" opacity="0.92"/>
-   <!-- Secondary Vibrant Counter-Wave Ribbon -->
-   <path d="M-80 210 C 240 430, 560 45, 920 260 C 1210 435, 1390 790, 1680 650 L 1680 795 C 1360 925, 1170 565, 890 390 C 555 180, 255 565, -80 345 Z" fill="url(#uspWaveB)" opacity="0.90"/>
-   <path d="M-80 245 C 245 462, 560 88, 910 298 C 1195 470, 1380 818, 1680 692 L 1680 742 C 1375 868, 1185 520, 898 348 C 558 142, 250 515, -80 298 Z" fill="#03030A" opacity="0.88"/>
-   <!-- Razor-Thin High-Contrast Specular Chrome Ridge Lines (Liquid Glass Caustic Glints) -->
-   <path d="M-100 835 C 180 505, 440 235, 770 375 C 1070 503, 1220 135, 1690 215" stroke="url(#uspWaveChrome)" stroke-width="4.5" stroke-linecap="round"/>
-   <path d="M-90 852 C 190 528, 448 260, 772 396 C 1070 522, 1225 158, 1690 236" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.5" stroke-linecap="round"/>
-   <path d="M-80 208 C 240 428, 560 43, 920 258 C 1210 433, 1390 788, 1680 648" stroke="url(#uspWaveChrome)" stroke-width="4" stroke-linecap="round"/>
-   <path d="M-80 990 C 230 715, 445 432, 760 560 C 1120 705, 1270 340, 1690 410" stroke="url(#uspWaveChrome)" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
-   <path d="M120 980 C 460 720, 810 860, 1180 620 C 1390 485, 1520 530, 1660 480" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="2" stroke-linecap="round"/>
-  </svg>
-
-  <!-- Preset 3: Glass Rings (Stacked overlapping optical crystal lenses with razor-crisp rim caustics — zero blur) -->
+  <!-- Preset 1 (Default): Glass Rings (Stacked overlapping optical crystal discs with razor-crisp rim caustics) -->
   <svg class="usp-bg-scene usp-bg-scene-rings" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none">
    <defs>
     <radialGradient id="uspRingDisc1" cx="32%" cy="28%" r="72%">
@@ -2736,36 +2715,153 @@
      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/>
     </linearGradient>
    </defs>
-   <!-- Deep Obsidian Stage -->
    <rect width="1600" height="1000" fill="#020308"/>
-   <!-- Back Crystal Lens (Upper Left) -->
    <g transform="translate(410 210) rotate(-18)">
     <ellipse cx="0" cy="0" rx="540" ry="340" fill="url(#uspRingDisc1)" stroke="#020308" stroke-width="18"/>
     <ellipse cx="0" cy="0" rx="531" ry="331" stroke="url(#uspRingSpec)" stroke-width="5.5"/>
     <ellipse cx="0" cy="0" rx="518" ry="318" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.5"/>
    </g>
-   <!-- Bottom Right Deep Sculpted Crystal Lens -->
    <g transform="translate(1220 820) rotate(22)">
     <ellipse cx="0" cy="0" rx="560" ry="355" fill="url(#uspRingDisc3)" stroke="#020308" stroke-width="20"/>
     <ellipse cx="0" cy="0" rx="550" ry="345" stroke="url(#uspRingSpec2)" stroke-width="6"/>
     <ellipse cx="0" cy="0" rx="535" ry="330" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.5"/>
    </g>
-   <!-- Center Hero Overlapping Optical Glass Disc (Razor Rim Bevel) -->
    <g transform="translate(830 490) rotate(-26)">
     <ellipse cx="0" cy="0" rx="510" ry="320" fill="url(#uspRingDisc2)" stroke="#020206" stroke-width="22"/>
     <ellipse cx="0" cy="0" rx="498" ry="308" stroke="url(#uspRingSpec)" stroke-width="6.5"/>
     <ellipse cx="0" cy="0" rx="482" ry="292" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="2"/>
-    <!-- Sharp Internal Refractive Crescent Glint -->
     <path d="M-430 -95 A 455 270 0 0 1 395 -125" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="3.5" stroke-linecap="round"/>
     <path d="M-360 155 A 455 270 0 0 0 420 72" stroke="url(#uspRingSpec2)" stroke-width="4" stroke-linecap="round"/>
    </g>
-   <!-- Secondary Foreground Accent Glass Lens (Upper Right) -->
    <g transform="translate(1310 215) rotate(14)">
     <ellipse cx="0" cy="0" rx="310" ry="205" fill="url(#uspRingDisc1)" stroke="#020308" stroke-width="16"/>
     <ellipse cx="0" cy="0" rx="301" ry="196" stroke="url(#uspRingSpec2)" stroke-width="5"/>
     <path d="M-240 -68 A 275 170 0 0 1 235 -72" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="2.8" stroke-linecap="round"/>
    </g>
   </svg>
+
+  <!-- Preset 2: Sculpted Glass (Organic contoured dark crystal loops with razor-sharp chrome & theme rim bevels) -->
+  <svg class="usp-bg-scene usp-bg-scene-sculpted" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+   <defs>
+    <radialGradient id="uspSculptFillA" cx="28%" cy="30%" r="74%">
+     <stop offset="0%" style="stop-color: var(--usp-bg-c1)" stop-opacity="0.76"/>
+     <stop offset="46%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.28"/>
+     <stop offset="82%" stop-color="#04050E" stop-opacity="0.96"/>
+     <stop offset="100%" style="stop-color: var(--usp-bg-c3)" stop-opacity="0.88"/>
+    </radialGradient>
+    <radialGradient id="uspSculptFillB" cx="72%" cy="34%" r="70%">
+     <stop offset="0%" style="stop-color: var(--usp-bg-c3)" stop-opacity="0.82"/>
+     <stop offset="44%" style="stop-color: var(--usp-bg-c1)" stop-opacity="0.34"/>
+     <stop offset="82%" stop-color="#03040B" stop-opacity="0.97"/>
+     <stop offset="100%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.90"/>
+    </radialGradient>
+    <radialGradient id="uspSculptFillC" cx="52%" cy="66%" r="68%">
+     <stop offset="0%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.78"/>
+     <stop offset="46%" style="stop-color: var(--usp-bg-c3)" stop-opacity="0.30"/>
+     <stop offset="84%" stop-color="#03040A" stop-opacity="0.97"/>
+     <stop offset="100%" style="stop-color: var(--usp-bg-hi)" stop-opacity="0.86"/>
+    </radialGradient>
+    <linearGradient id="uspSculptRim1" x1="0%" y1="0%" x2="100%" y2="100%">
+     <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+     <stop offset="28%" style="stop-color: var(--usp-bg-c3)" stop-opacity="0.82"/>
+     <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+     <stop offset="82%" style="stop-color: var(--usp-bg-c1)" stop-opacity="0.88"/>
+     <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="uspSculptRim2" x1="100%" y1="0%" x2="0%" y2="100%">
+     <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+     <stop offset="32%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.86"/>
+     <stop offset="64%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+     <stop offset="100%" style="stop-color: var(--usp-bg-c3)" stop-opacity="0.94"/>
+    </linearGradient>
+   </defs>
+   <rect width="1600" height="1000" fill="#020307"/>
+   <!-- Upper-Left Organic Sculpted Glass Loop -->
+   <path d="M-90 120 C 120 -70, 560 -55, 690 165 C 815 375, 590 610, 315 585 C 45 560, -195 310, -90 120 Z" fill="url(#uspSculptFillA)" stroke="#020206" stroke-width="24"/>
+   <path d="M-84 126 C 122 -58, 552 -44, 680 172 C 802 376, 582 600, 315 576 C 52 552, -184 308, -84 126 Z" stroke="url(#uspSculptRim1)" stroke-width="5.5"/>
+   <path d="M-66 138 C 128 -36, 536 -24, 658 182 C 774 374, 568 580, 316 558 C 72 536, -162 308, -66 138 Z" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.6"/>
+   <!-- Center-Right Sculpted Kidney Glass Loop -->
+   <path d="M685 115 C 940 -85, 1440 -55, 1620 185 C 1765 380, 1595 660, 1300 630 C 1075 608, 1020 435, 845 450 C 660 466, 515 248, 685 115 Z" fill="url(#uspSculptFillB)" stroke="#020206" stroke-width="26"/>
+   <path d="M694 124 C 944 -72, 1432 -43, 1608 192 C 1750 382, 1584 648, 1298 619 C 1080 598, 1024 426, 846 441 C 668 456, 530 250, 694 124 Z" stroke="url(#uspSculptRim2)" stroke-width="6.5"/>
+   <path d="M714 140 C 954 -48, 1412 -20, 1582 204 C 1715 382, 1558 626, 1292 600 C 1088 580, 1030 408, 850 424 C 684 438, 558 256, 714 140 Z" stroke="#FFFFFF" stroke-opacity="0.44" stroke-width="1.8"/>
+   <!-- Bottom-Center Overlapping Dark Crystal Ribbon Loop -->
+   <path d="M210 615 C 460 410, 960 420, 1225 655 C 1440 845, 1270 1110, 915 1075 C 625 1045, 480 865, 290 920 C 90 978, -25 808, 210 615 Z" fill="url(#uspSculptFillC)" stroke="#020206" stroke-width="26"/>
+   <path d="M220 624 C 466 424, 954 434, 1214 664 C 1424 850, 1258 1096, 912 1062 C 630 1034, 485 854, 294 908 C 102 964, -8 806, 220 624 Z" stroke="url(#uspSculptRim1)" stroke-width="6.5"/>
+   <path d="M244 642 C 478 448, 940 458, 1188 678 C 1388 854, 1230 1072, 904 1040 C 640 1014, 495 836, 304 888 C 126 938, 24 804, 244 642 Z" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1.8"/>
+   <!-- Crisp Specular Glint Arcs -->
+   <path d="M265 628 C 480 462, 870 462, 1115 622" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="3.2" stroke-linecap="round"/>
+   <path d="M775 112 C 1020 -20, 1345 -2, 1515 162" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="3" stroke-linecap="round"/>
+   <path d="M40 52 C 245 -24, 485 2, 608 158" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>
+
+  <!-- Preset 3: Crystal Lenses (Concentric architectural optical glass apertures & orbital bevel arcs) -->
+  <svg class="usp-bg-scene usp-bg-scene-lenses" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+   <defs>
+    <radialGradient id="uspLensCoreA" cx="38%" cy="32%" r="72%">
+     <stop offset="0%" style="stop-color: var(--usp-bg-c3)" stop-opacity="0.90"/>
+     <stop offset="40%" style="stop-color: var(--usp-bg-c1)" stop-opacity="0.54"/>
+     <stop offset="78%" stop-color="#050714" stop-opacity="0.96"/>
+     <stop offset="100%" style="stop-color: var(--usp-bg-c1)" stop-opacity="0.96"/>
+    </radialGradient>
+    <radialGradient id="uspLensCoreB" cx="62%" cy="42%" r="70%">
+     <stop offset="0%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.88"/>
+     <stop offset="44%" style="stop-color: var(--usp-bg-c1)" stop-opacity="0.46"/>
+     <stop offset="82%" stop-color="#040510" stop-opacity="0.97"/>
+     <stop offset="100%" style="stop-color: var(--usp-bg-c3)" stop-opacity="0.96"/>
+    </radialGradient>
+    <radialGradient id="uspLensCoreC" cx="46%" cy="55%" r="68%">
+     <stop offset="0%" style="stop-color: var(--usp-bg-c1)" stop-opacity="0.86"/>
+     <stop offset="46%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.42"/>
+     <stop offset="84%" stop-color="#03040C" stop-opacity="0.97"/>
+     <stop offset="100%" style="stop-color: var(--usp-bg-hi)" stop-opacity="0.92"/>
+    </radialGradient>
+    <linearGradient id="uspLensEdge1" x1="0%" y1="0%" x2="100%" y2="100%">
+     <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+     <stop offset="28%" style="stop-color: var(--usp-bg-c3)" stop-opacity="0.90"/>
+     <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+     <stop offset="100%" style="stop-color: var(--usp-bg-c1)" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="uspLensEdge2" x1="100%" y1="0%" x2="0%" y2="100%">
+     <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+     <stop offset="36%" style="stop-color: var(--usp-bg-c2)" stop-opacity="0.90"/>
+     <stop offset="70%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+     <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+    </linearGradient>
+   </defs>
+   <rect width="1600" height="1000" fill="#020308"/>
+   <!-- Large Architectural Back Aperture (Left) -->
+   <g transform="translate(340 520)">
+    <circle cx="0" cy="0" r="560" fill="url(#uspLensCoreA)" stroke="#020206" stroke-width="24"/>
+    <circle cx="0" cy="0" r="548" stroke="url(#uspLensEdge1)" stroke-width="6"/>
+    <circle cx="0" cy="0" r="415" fill="#03040C" fill-opacity="0.44" stroke="#020206" stroke-width="18"/>
+    <circle cx="0" cy="0" r="406" stroke="url(#uspLensEdge2)" stroke-width="4.5"/>
+    <path d="M-340 -195 A 390 390 0 0 1 245 -305" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="3" stroke-linecap="round"/>
+   </g>
+   <!-- Hero Concentric Crystal Aperture (Center-Right) -->
+   <g transform="translate(1140 450)">
+    <circle cx="0" cy="0" r="515" fill="url(#uspLensCoreB)" stroke="#020206" stroke-width="26"/>
+    <circle cx="0" cy="0" r="502" stroke="url(#uspLensEdge2)" stroke-width="6.5"/>
+    <circle cx="0" cy="0" r="485" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="355" fill="url(#uspLensCoreC)" stroke="#020206" stroke-width="22"/>
+    <circle cx="0" cy="0" r="344" stroke="url(#uspLensEdge1)" stroke-width="5.5"/>
+    <circle cx="0" cy="0" r="215" fill="#03040B" fill-opacity="0.58" stroke="#020206" stroke-width="16"/>
+    <circle cx="0" cy="0" r="207" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="3.5"/>
+    <path d="M-280 -175 A 328 328 0 0 1 268 -190" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M-265 200 A 328 328 0 0 0 285 165" stroke="url(#uspLensEdge2)" stroke-width="4" stroke-linecap="round"/>
+   </g>
+   <!-- Foreground Floating Refractive Lens Jewel (Lower-Center) -->
+   <g transform="translate(760 820)">
+    <circle cx="0" cy="0" r="285" fill="url(#uspLensCoreA)" stroke="#020206" stroke-width="20"/>
+    <circle cx="0" cy="0" r="275" stroke="url(#uspLensEdge1)" stroke-width="5.5"/>
+    <path d="M-210 -145 A 255 255 0 0 1 215 -140" stroke="#FFFFFF" stroke-opacity="0.84" stroke-width="3.2" stroke-linecap="round"/>
+   </g>
+  </svg>
+
+  <!-- Preset 4: Custom Uploaded Desktop Wallpaper (100% local offline IndexedDB + Dim Scrim) -->
+  <div id="uspCustomBackdropLayer" class="usp-bg-scene usp-bg-scene-custom" aria-hidden="true">
+   <div id="uspCustomBackdropImg" class="usp-custom-bg-img"></div>
+   <div class="usp-custom-bg-scrim"></div>
+  </div>
  </div>
 
  <!-- ===================================================================
@@ -3422,7 +3518,7 @@ class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 te
  </div>
  <label class="usp-subpanel flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl text-xs text-slate-200 select-none">
  <input type="checkbox" id="excludeFixedToggle" onchange="updateDashboard()" checked class="sr-only peer usp-toggle-pill">
- <div class="usp-toggle-track w-8 h-4 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all relative"></div>
+ <div class="usp-toggle-track w-8 h-4 bg-slate-700 rounded-full peer after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all relative"></div>
  <span>Focus on Daily Living (Exclude Tuition &amp; Housing)</span>
  </label>
  </div>
@@ -4253,7 +4349,7 @@ class="w-full sm:w-44 bg-slate-900/90 border border-slate-700/80 rounded-xl pl-8
  </div>
  <label class="relative inline-flex items-center cursor-pointer shrink-0">
  <input type="checkbox" id="sessionOnlyTokenToggle" onchange="toggleSessionOnlyToken(this.checked)" class="sr-only peer usp-toggle-pill">
- <div class="usp-toggle-track w-9 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+ <div class="usp-toggle-track w-9 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all relative"></div>
  </label>
  </div>
  </div>
@@ -4295,7 +4391,7 @@ class="w-full sm:w-44 bg-slate-900/90 border border-slate-700/80 rounded-xl pl-8
  </div>
  <label class="relative inline-flex items-center cursor-pointer shrink-0">
  <input type="checkbox" id="modalAutoCsvToggle" onchange="toggleAutoCsvSetting(this.checked)" class="sr-only peer usp-toggle-pill">
- <div class="usp-toggle-track w-9 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+ <div class="usp-toggle-track w-9 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all relative"></div>
  </label>
  </div>
  <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pt-1.5 border-t border-slate-800/80">
@@ -4787,13 +4883,48 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  <div class="space-y-1.5">
  <div class="flex items-center justify-between gap-2">
  <span class="text-[11px] font-bold text-slate-200">Desktop Backdrop Scene</span>
- <span class="text-[10px] text-slate-400">Auto-colored to active theme</span>
+ <span class="text-[10px] text-slate-400">Theme-synced glass or your own photo</span>
  </div>
- <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
- <button type="button" id="custBackdropPrism" onclick="setGlassBackdrop('prism', true)" class="usp-btn usp-btn-sm usp-cta-primary usp-solid-btn">Fluted Prism</button>
- <button type="button" id="custBackdropWaves" onclick="setGlassBackdrop('waves', true)" class="usp-btn usp-btn-sm usp-btn-secondary">Liquid Waves</button>
- <button type="button" id="custBackdropRings" onclick="setGlassBackdrop('rings', true)" class="usp-btn usp-btn-sm usp-btn-secondary">Glass Rings</button>
- <button type="button" id="custBackdropMinimal" onclick="setGlassBackdrop('minimal', true)" class="usp-btn usp-btn-sm usp-btn-secondary">Minimal</button>
+ <div class="flex flex-wrap gap-1.5">
+ <button type="button" id="custBackdropRings" onclick="setGlassBackdrop('rings', true)" class="usp-btn usp-btn-sm usp-cta-primary usp-solid-btn flex-1">Glass Rings</button>
+ <button type="button" id="custBackdropSculpted" onclick="setGlassBackdrop('sculpted', true)" class="usp-btn usp-btn-sm usp-btn-secondary flex-1">Sculpted Glass</button>
+ <button type="button" id="custBackdropLenses" onclick="setGlassBackdrop('lenses', true)" class="usp-btn usp-btn-sm usp-btn-secondary flex-1">Crystal Lenses</button>
+ <button type="button" id="custBackdropCustom" onclick="selectCustomBackdrop()" class="usp-btn usp-btn-sm usp-btn-secondary flex-1">Custom Photo</button>
+ <button type="button" id="custBackdropMinimal" onclick="setGlassBackdrop('minimal', true)" class="usp-btn usp-btn-sm usp-btn-secondary flex-1">Minimal</button>
+ </div>
+ </div>
+ <!-- Custom Local Wallpaper Controls (100% Offline IndexedDB) -->
+ <div id="custCustomBackdropBar" class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
+ <div class="flex items-center gap-2.5 min-w-0">
+ <div id="custCustomBackdropThumb" class="usp-custom-bg-thumb flex items-center justify-center text-slate-400">
+ <i class="ph-duotone ph-cloud-arrow-up text-base"></i>
+ </div>
+ <div class="min-w-0">
+ <p id="custCustomBackdropStatus" class="text-[11px] font-bold text-slate-200 truncate">Custom PC Wallpaper</p>
+ <p id="custCustomBackdropMeta" class="text-[10px] text-slate-400 truncate">Upload PNG, JPG, or WebP • Saved locally offline</p>
+ </div>
+ </div>
+ <div class="flex items-center gap-1.5 shrink-0">
+ <input type="file" id="custBackdropFileInput" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" onchange="handleCustomBackdropUpload(event)" class="hidden">
+ <button type="button" id="custBackdropUploadBtn" onclick="triggerCustomBackdropPicker()" class="usp-btn usp-btn-sm usp-btn-secondary">
+ <i class="ph-bold ph-cloud-arrow-up"></i><span id="custBackdropUploadLabel">Upload</span>
+ </button>
+ <button type="button" id="custBackdropClearBtn" onclick="clearCustomBackdrop()" class="hidden usp-btn usp-btn-sm bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30" aria-label="Remove Custom Wallpaper">
+ <i class="ph-bold ph-trash"></i><span>Remove</span>
+ </button>
+ </div>
+ </div>
+ <!-- Backdrop Brightness / Dim Control -->
+ <div class="space-y-1.5 pt-2 border-t border-slate-800/70">
+ <div class="flex items-center justify-between gap-2">
+ <label for="custBackdropDimSlider" class="text-[11px] font-bold text-slate-200">Backdrop Brightness</label>
+ <span id="custBackdropDimLabel" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-900 text-slate-200 border border-slate-700/80">Balanced · 70%</span>
+ </div>
+ <input type="range" id="custBackdropDimSlider" min="15" max="100" step="1" value="70" oninput="setBackdropDim(this.value, false)" onchange="setBackdropDim(this.value, true)" class="usp-glass-range" aria-label="Desktop backdrop brightness and dim level">
+ <div class="flex items-center justify-between text-[10px] text-slate-400">
+ <span>Dimmed (High Contrast)</span>
+ <span>Balanced</span>
+ <span>Vivid Full</span>
  </div>
  </div>
  <div class="space-y-1.5 pt-2 border-t border-slate-800/70">
@@ -6500,7 +6631,7 @@ ${item.savings > 0 ? `<span class="font-mono font-semibold text-emerald-400">Sav
     if (/^[=+\-@\t\r]/.test(str)) {
       str = "'" + str;
     }
-    return str.includes(",") || str.includes('"') || str.includes("\n") ? '"' + str.replace(/"/g, '""') + '"' : str;
+    return str.includes(",") || str.includes('"') || str.includes("\n") || str.includes("\r") ? '"' + str.replace(/"/g, '""') + '"' : str;
   }
   __name(escapeCSVField, "escapeCSVField");
   function isValidISODate(str) {
@@ -6678,7 +6809,8 @@ ${item.savings > 0 ? `<span class="font-mono font-semibold text-emerald-400">Sav
     }
   }
   __name(handleDrop, "handleDrop");
-  function parseCSV(text) {
+  function parseCSV(rawText) {
+    const text = String(rawText == null ? "" : rawText).replace(/^\uFEFF/, "");
     const rows = [];
     let row = [];
     let cur = "";
@@ -11169,14 +11301,18 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     const glassOn = prefs.liquidGlass !== false;
     const glassBackdrop = resolveGlassBackdrop(prefs.glassBackdrop);
     const glassTint = clampGlassTint(prefs.glassTint);
+    const backdropDim = clampBackdropDim(prefs.glassBackdropDim);
     const displayName = sanitizeDisplayName(prefs.displayName);
     const html = document.documentElement;
+    const hasCustomImg = Boolean(customBackdropCache && customBackdropCache.dataUrl);
+    const effectiveBackdrop = glassBackdrop === "custom" && !hasCustomImg ? "rings" : glassBackdrop;
     html.setAttribute("data-theme", theme);
     html.setAttribute("data-density", density);
     html.setAttribute("data-glass", glassOn ? "on" : "off");
-    html.setAttribute("data-backdrop", glassBackdrop);
+    html.setAttribute("data-backdrop", effectiveBackdrop);
     html.setAttribute("data-glass-clarity", glassTint <= 30 ? "clear" : glassTint >= 70 ? "tinted" : "balanced");
     const t = glassTint / 100;
+    const d = (backdropDim - 15) / 85;
     html.style.setProperty("--usp-lg-blur", `${(11 + t * 19).toFixed(1)}px`);
     html.style.setProperty("--usp-lg-sat", `${Math.round(220 - t * 45)}%`);
     html.style.setProperty("--usp-lg-bright", (1.11 - t * 0.08).toFixed(2));
@@ -11185,6 +11321,10 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     html.style.setProperty("--usp-lg-light-alpha", (0.44 + t * 0.44).toFixed(3));
     html.style.setProperty("--usp-lg-rim-alpha", (0.44 - t * 0.22).toFixed(3));
     html.style.setProperty("--usp-lg-caustic", (0.22 - t * 0.14).toFixed(3));
+    html.style.setProperty("--usp-bg-custom-scrim", (0.76 - d * 0.66).toFixed(3));
+    html.style.setProperty("--usp-bg-custom-scrim-light", (0.74 - d * 0.56).toFixed(3));
+    html.style.setProperty("--usp-bg-scene-opacity", (0.30 + d * 0.70).toFixed(3));
+    syncCustomBackdropDOM();
     const dispMap = $("uspLiquidDispMap");
     if (dispMap) dispMap.setAttribute("scale", String(Math.round(10 - t * 7)));
     html.classList.toggle("dark", colorMode === "dark");
@@ -11297,6 +11437,200 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     showToast(next ? "Desktop Optical Liquid Glass enabled." : "Solid Matte Cards enabled (max performance).", "info");
   }
   __name(toggleLiquidGlass, "toggleLiquidGlass");
+  var USP_MEDIA_DB_NAME = "unispend_media_v1";
+  var USP_MEDIA_STORE_NAME = "kv";
+  var USP_CUSTOM_BG_KEY = "custom_backdrop_v1";
+  var USP_CUSTOM_BG_LS_KEY = "unispend_pro_custom_bg_v1";
+  var customBackdropCache = { loaded: false, dataUrl: "", name: "", width: 0, height: 0 };
+
+  function openMediaDB() {
+    return new Promise((resolve) => {
+      if (typeof indexedDB === "undefined") {
+        resolve(null);
+        return;
+      }
+      try {
+        const req = indexedDB.open(USP_MEDIA_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(USP_MEDIA_STORE_NAME)) {
+            db.createObjectStore(USP_MEDIA_STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_e) {
+        resolve(null);
+      }
+    });
+  }
+  __name(openMediaDB, "openMediaDB");
+
+  function syncCustomBackdropDOM() {
+    const imgEl = $("uspCustomBackdropImg");
+    if (imgEl) {
+      if (customBackdropCache.dataUrl) {
+        imgEl.style.backgroundImage = `url("${customBackdropCache.dataUrl}")`;
+      } else {
+        imgEl.style.backgroundImage = "none";
+      }
+    }
+  }
+  __name(syncCustomBackdropDOM, "syncCustomBackdropDOM");
+
+  async function loadCustomBackdropFromStorage() {
+    let record = null;
+    try {
+      const db = await openMediaDB();
+      if (db) {
+        record = await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(USP_MEDIA_STORE_NAME, "readonly");
+            const req = tx.objectStore(USP_MEDIA_STORE_NAME).get(USP_CUSTOM_BG_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (_e) {
+            resolve(null);
+          }
+        });
+        db.close();
+      }
+    } catch (_e) {}
+    if (!record) {
+      try {
+        const raw = localStorage.getItem(USP_CUSTOM_BG_LS_KEY);
+        if (raw) record = JSON.parse(raw);
+      } catch (_e) {}
+    }
+    const safeDataUrlRe = /^data:image\/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/;
+    const validUrl = record && typeof record.dataUrl === "string" && safeDataUrlRe.test(record.dataUrl) ? record.dataUrl : "";
+    customBackdropCache = {
+      loaded: true,
+      dataUrl: validUrl,
+      name: validUrl ? String(record.name || "Custom Wallpaper").slice(0, 64) : "",
+      width: validUrl ? Number(record.width) || 0 : 0,
+      height: validUrl ? Number(record.height) || 0 : 0
+    };
+    syncCustomBackdropDOM();
+    if (validUrl && store.state.preferences && resolveGlassBackdrop(store.state.preferences.glassBackdrop) === "custom") {
+      document.documentElement.setAttribute("data-backdrop", "custom");
+    }
+    const custModal = $("customizeModal");
+    if (custModal && !custModal.classList.contains("hidden")) {
+      renderCustomizeModal();
+    }
+  }
+  __name(loadCustomBackdropFromStorage, "loadCustomBackdropFromStorage");
+
+  async function saveCustomBackdropToStorage(record) {
+    let savedIdb = false;
+    try {
+      const db = await openMediaDB();
+      if (db) {
+        savedIdb = await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(USP_MEDIA_STORE_NAME, "readwrite");
+            tx.objectStore(USP_MEDIA_STORE_NAME).put(record, USP_CUSTOM_BG_KEY);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (_e) {
+            resolve(false);
+          }
+        });
+        db.close();
+      }
+    } catch (_e) {}
+    if (savedIdb) {
+      try { localStorage.removeItem(USP_CUSTOM_BG_LS_KEY); } catch (_e) {}
+      return true;
+    }
+    try {
+      localStorage.setItem(USP_CUSTOM_BG_LS_KEY, JSON.stringify(record));
+      return true;
+    } catch (_e) {
+      return false;
+    }
+  }
+  __name(saveCustomBackdropToStorage, "saveCustomBackdropToStorage");
+
+  async function deleteCustomBackdropFromStorage() {
+    try {
+      const db = await openMediaDB();
+      if (db) {
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(USP_MEDIA_STORE_NAME, "readwrite");
+            tx.objectStore(USP_MEDIA_STORE_NAME).delete(USP_CUSTOM_BG_KEY);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (_e) {
+            resolve(false);
+          }
+        });
+        db.close();
+      }
+    } catch (_e) {}
+    try { localStorage.removeItem(USP_CUSTOM_BG_LS_KEY); } catch (_e) {}
+  }
+  __name(deleteCustomBackdropFromStorage, "deleteCustomBackdropFromStorage");
+
+  function compressWallpaperImageFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !String(file.type || "").startsWith("image/")) {
+        reject(new Error("Please choose a valid PNG, JPG, or WebP image file."));
+        return;
+      }
+      if (file.size > 20 * 1024 * 1024) {
+        reject(new Error("Image is too large (20 MB max). Please choose a smaller photo."));
+        return;
+      }
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxEdge = 1920;
+          let targetW = img.naturalWidth || img.width || 1600;
+          let targetH = img.naturalHeight || img.height || 1000;
+          if (targetW > maxEdge || targetH > maxEdge) {
+            const ratio = Math.min(maxEdge / targetW, maxEdge / targetH);
+            targetW = Math.max(1, Math.round(targetW * ratio));
+            targetH = Math.max(1, Math.round(targetH * ratio));
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) throw new Error("Canvas image processor unavailable.");
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+          let dataUrl = "";
+          try {
+            dataUrl = canvas.toDataURL("image/webp", 0.86);
+          } catch (_e) {}
+          if (!dataUrl || !dataUrl.startsWith("data:image/webp")) {
+            dataUrl = canvas.toDataURL("image/jpeg", 0.86);
+          }
+          resolve({
+            dataUrl,
+            name: String(file.name || "Custom Wallpaper").replace(/[\r\n\t]+/g, " ").trim().slice(0, 64),
+            width: targetW,
+            height: targetH,
+            updatedAt: Date.now()
+          });
+        } catch (err) {
+          reject(err);
+        } finally {
+          URL.revokeObjectURL(objectUrl);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error("Could not decode that image file. Try a standard PNG, JPG, or WebP."));
+      };
+      img.src = objectUrl;
+    });
+  }
+  __name(compressWallpaperImageFile, "compressWallpaperImageFile");
+
   function setGlassBackdrop(preset, notify = false) {
     const resolved = resolveGlassBackdrop(preset);
     if (!store.state.preferences) store.state.preferences = buildDefaultPreferences(nextOpTs());
@@ -11310,15 +11644,97 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     renderCustomizeModal();
     if (notify) {
       const labels = {
-        prism: "Fluted Prism",
-        waves: "Liquid Waves",
         rings: "Glass Rings",
+        sculpted: "Sculpted Glass",
+        lenses: "Crystal Lenses",
+        custom: "Custom Wallpaper",
         minimal: "Minimal Obsidian"
       };
       showToast(`Desktop backdrop set to ${labels[resolved] || resolved}.`, "info");
     }
   }
   __name(setGlassBackdrop, "setGlassBackdrop");
+
+  function selectCustomBackdrop() {
+    if (customBackdropCache.dataUrl) {
+      setGlassBackdrop("custom", true);
+    } else {
+      triggerCustomBackdropPicker();
+    }
+  }
+  __name(selectCustomBackdrop, "selectCustomBackdrop");
+
+  function triggerCustomBackdropPicker() {
+    const input = $("custBackdropFileInput");
+    if (!input) return;
+    input.value = "";
+    input.click();
+  }
+  __name(triggerCustomBackdropPicker, "triggerCustomBackdropPicker");
+
+  async function handleCustomBackdropUpload(event) {
+    const file = event && event.target && event.target.files ? event.target.files[0] : null;
+    if (!file) return;
+    try {
+      const record = await compressWallpaperImageFile(file);
+      const persisted = await saveCustomBackdropToStorage(record);
+      customBackdropCache = {
+        loaded: true,
+        dataUrl: record.dataUrl,
+        name: record.name,
+        width: record.width,
+        height: record.height
+      };
+      if (!store.state.preferences) store.state.preferences = buildDefaultPreferences(nextOpTs());
+      store.state.preferences.liquidGlass = true;
+      store.state.preferences.glassBackdrop = "custom";
+      store.state.preferences.updatedAt = nextOpTs();
+      applyPreferencesToDOM();
+      saveState(true);
+      renderCustomizeModal();
+      showToast(
+        persisted
+          ? `Custom wallpaper "${record.name}" saved locally offline!`
+          : `Custom wallpaper applied for this session (browser storage full).`,
+        persisted ? "success" : "warning"
+      );
+    } catch (err) {
+      showToast((err && err.message) || "Unable to load custom wallpaper image.", "error");
+    }
+  }
+  __name(handleCustomBackdropUpload, "handleCustomBackdropUpload");
+
+  async function clearCustomBackdrop() {
+    customBackdropCache = { loaded: true, dataUrl: "", name: "", width: 0, height: 0 };
+    await deleteCustomBackdropFromStorage();
+    if (!store.state.preferences) store.state.preferences = buildDefaultPreferences(nextOpTs());
+    if (resolveGlassBackdrop(store.state.preferences.glassBackdrop) === "custom") {
+      store.state.preferences.glassBackdrop = "rings";
+      store.state.preferences.updatedAt = nextOpTs();
+      saveState(true);
+    }
+    applyPreferencesToDOM();
+    renderCustomizeModal();
+    showToast("Custom desktop wallpaper removed. Switched to Glass Rings.", "info");
+  }
+  __name(clearCustomBackdrop, "clearCustomBackdrop");
+
+  function setBackdropDim(rawVal, commit = true) {
+    const clamped = clampBackdropDim(rawVal);
+    if (!store.state.preferences) store.state.preferences = buildDefaultPreferences(nextOpTs());
+    store.state.preferences.glassBackdropDim = clamped;
+    const dimLabel = $("custBackdropDimLabel");
+    if (dimLabel) dimLabel.textContent = `${getBackdropDimDescriptor(clamped)} · ${clamped}%`;
+    const slider = $("custBackdropDimSlider");
+    if (slider && String(slider.value) !== String(clamped)) slider.value = String(clamped);
+    applyPreferencesToDOM();
+    if (commit) {
+      store.state.preferences.updatedAt = nextOpTs();
+      saveState(true);
+    }
+  }
+  __name(setBackdropDim, "setBackdropDim");
+
   function setGlassTint(rawVal, commit = true) {
     const clamped = clampGlassTint(rawVal);
     if (!store.state.preferences) store.state.preferences = buildDefaultPreferences(nextOpTs());
@@ -11568,18 +11984,54 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       advWrap.classList.toggle("pointer-events-none", !glassOn);
     }
     const activeBackdrop = resolveGlassBackdrop(prefs.glassBackdrop);
+    const hasCustomImg = Boolean(customBackdropCache && customBackdropCache.dataUrl);
+    const effectiveActive = activeBackdrop === "custom" && !hasCustomImg ? "rings" : activeBackdrop;
     const backdropBtns = [
-      ["custBackdropPrism", "prism"],
-      ["custBackdropWaves", "waves"],
       ["custBackdropRings", "rings"],
+      ["custBackdropSculpted", "sculpted"],
+      ["custBackdropLenses", "lenses"],
+      ["custBackdropCustom", "custom"],
       ["custBackdropMinimal", "minimal"]
     ];
     backdropBtns.forEach(([id, key]) => {
       const btn = $(id);
       if (btn) {
-        btn.className = activeBackdrop === key ? "usp-btn usp-btn-sm usp-cta-primary usp-solid-btn" : "usp-btn usp-btn-sm usp-btn-secondary";
+        btn.className = effectiveActive === key ? "usp-btn usp-btn-sm usp-cta-primary usp-solid-btn flex-1" : "usp-btn usp-btn-sm usp-btn-secondary flex-1";
       }
     });
+    const thumbEl = $("custCustomBackdropThumb");
+    const statusEl = $("custCustomBackdropStatus");
+    const metaEl = $("custCustomBackdropMeta");
+    const uploadLbl = $("custBackdropUploadLabel");
+    const clearBtn = $("custBackdropClearBtn");
+    if (thumbEl) {
+      if (hasCustomImg) {
+        thumbEl.style.backgroundImage = `url("${customBackdropCache.dataUrl}")`;
+        thumbEl.innerHTML = "";
+      } else {
+        thumbEl.style.backgroundImage = "none";
+        thumbEl.innerHTML = '<i class="ph-duotone ph-cloud-arrow-up text-base"></i>';
+      }
+    }
+    if (statusEl) {
+      statusEl.textContent = hasCustomImg ? (customBackdropCache.name || "Custom Wallpaper") : "Custom PC Wallpaper";
+    }
+    if (metaEl) {
+      metaEl.textContent = hasCustomImg
+        ? `${customBackdropCache.width || "HD"}×${customBackdropCache.height || ""} • Stored locally offline`
+        : "Upload PNG, JPG, or WebP • Saved locally offline";
+    }
+    if (uploadLbl) uploadLbl.textContent = hasCustomImg ? "Change" : "Upload";
+    if (clearBtn) clearBtn.classList.toggle("hidden", !hasCustomImg);
+    const backdropDim = clampBackdropDim(prefs.glassBackdropDim);
+    const dimSlider = $("custBackdropDimSlider");
+    if (dimSlider && document.activeElement !== dimSlider) {
+      dimSlider.value = String(backdropDim);
+    }
+    const dimLabel = $("custBackdropDimLabel");
+    if (dimLabel) {
+      dimLabel.textContent = `${getBackdropDimDescriptor(backdropDim)} · ${backdropDim}%`;
+    }
     const glassTint = clampGlassTint(prefs.glassTint);
     const tintSlider = $("custGlassTintSlider");
     if (tintSlider && document.activeElement !== tintSlider) {
@@ -12654,6 +13106,8 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     });
     if (!res || !res.confirmed) return;
     disconnectCloudSync();
+    customBackdropCache = { loaded: true, dataUrl: "", name: "", width: 0, height: 0 };
+    await deleteCustomBackdropFromStorage();
     invalidateStaleToasts();
     store.state = {
       schemaVersion: SCHEMA_VERSION,
@@ -12791,8 +13245,8 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
   // ==========================================================================
   var VALID_THEME_IDS = ["noir", "obsidian", "mint", "cobalt", "stark", "ironman", "cyberpunk", "ruby", "copper", "jade"];
   var LEGACY_THEME_MAP = { classic: "cobalt", emerald: "mint", violet: "noir", amber: "obsidian", slate: "noir" };
-  var VALID_GLASS_BACKDROPS = ["prism", "waves", "rings", "minimal"];
-  var LEGACY_BACKDROP_MAP = { ribbon: "waves", streaks: "prism", orb: "rings" };
+  var VALID_GLASS_BACKDROPS = ["rings", "sculpted", "lenses", "custom", "minimal"];
+  var LEGACY_BACKDROP_MAP = { prism: "sculpted", waves: "lenses", ribbon: "lenses", streaks: "sculpted", orb: "rings" };
   function resolveThemeId(rawTheme) {
     const mapped = LEGACY_THEME_MAP[rawTheme] || rawTheme;
     return VALID_THEME_IDS.includes(mapped) ? mapped : "noir";
@@ -12800,7 +13254,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
   __name(resolveThemeId, "resolveThemeId");
   function resolveGlassBackdrop(rawBackdrop) {
     const mapped = LEGACY_BACKDROP_MAP[rawBackdrop] || rawBackdrop;
-    return VALID_GLASS_BACKDROPS.includes(mapped) ? mapped : "prism";
+    return VALID_GLASS_BACKDROPS.includes(mapped) ? mapped : "rings";
   }
   __name(resolveGlassBackdrop, "resolveGlassBackdrop");
   function clampGlassTint(rawVal) {
@@ -12816,13 +13270,27 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     return "Deep Tinted";
   }
   __name(getGlassTintDescriptor, "getGlassTintDescriptor");
+  function clampBackdropDim(rawVal) {
+    const n = Number(rawVal);
+    if (!Number.isFinite(n)) return 70;
+    return Math.min(100, Math.max(15, Math.round(n)));
+  }
+  __name(clampBackdropDim, "clampBackdropDim");
+  function getBackdropDimDescriptor(dim) {
+    if (dim <= 35) return "Deep Dim";
+    if (dim <= 55) return "Dimmed";
+    if (dim <= 82) return "Balanced";
+    return "Vivid";
+  }
+  __name(getBackdropDimDescriptor, "getBackdropDimDescriptor");
   function buildDefaultPreferences(ts = 1e3) {
     return {
       theme: "noir",
       luxThemeV10: true,
       colorMode: "dark",
       liquidGlass: true,
-      glassBackdrop: "prism",
+      glassBackdrop: "rings",
+      glassBackdropDim: 70,
       glassTint: 45,
       displayName: "Student",
       hiddenCategories: [],
@@ -12954,6 +13422,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       colorMode,
       liquidGlass: rawPrefs.liquidGlass !== false,
       glassBackdrop: resolveGlassBackdrop(rawPrefs.glassBackdrop),
+      glassBackdropDim: clampBackdropDim(rawPrefs.glassBackdropDim),
       glassTint: clampGlassTint(rawPrefs.glassTint),
       luxThemeV10: Boolean(rawPrefs.luxThemeV10),
       displayName: sanitizeDisplayName(rawPrefs.displayName),
@@ -14191,6 +14660,10 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     handleSetupOrChangePin,
     openCustomizeModal,
     resetCustomizationsToDefaults,
+    clearCustomBackdrop,
+    handleCustomBackdropUpload,
+    selectCustomBackdrop,
+    setBackdropDim,
     setColorMode,
     setDisplayDensity,
     setGlassBackdrop,
@@ -14201,6 +14674,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     toggleDashboardSection,
     toggleHelpHints,
     toggleLiquidGlass,
+    triggerCustomBackdropPicker,
     // PWA Install & Guide
     closePwaIosModal,
     triggerPWAInstall,
@@ -14530,6 +15004,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     loadSecurityConfig();
     loadUnifiedState();
     applyPreferencesToDOM();
+    loadCustomBackdropFromStorage();
     populateCategoryDropdowns();
     loadSyncConfig();
     const currencySel = $("currencySelector");

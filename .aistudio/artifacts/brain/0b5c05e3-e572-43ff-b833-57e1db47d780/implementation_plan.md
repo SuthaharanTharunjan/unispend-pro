@@ -1,135 +1,111 @@
-# Dropdown Scroll-Anchoring Fix, Armored Vault Logo & Crisp Vibrant Desktop Backdrops
+# UI Polish, Glass Rings Backdrop Suite & Custom PC Backgrounds
 
-Fixes desktop dropdown menus so they stay locked directly to their trigger box while scrolling, introduces a custom **Armored Bank Vault dial emblem** across the interface and PWA icons, and replaces the soft-blurred desktop backdrops with three razor-sharp, high-contrast, ultra-vibrant backdrops (**Fluted Prism**, **Liquid Waves**, and **Glass Rings**) that dynamically match all 10 Dark and Light themes.
+Fix three visual polish issues—the Analytics toggle switch stopping short of the track end, the slight hover bar artifact below the top header, and the jagged dashed edge on the first Ledger import card—while replacing Fluted Prism and Liquid Waves with a curated Glass Rings-style backdrop collection plus local offline custom background upload and a brightness/dim control for PC Liquid Glass.
 
 ---
 
 ## User Review & Critical Decisions
 
 > [!IMPORTANT]
-> All core visual and interaction decisions below were confirmed during clarification. Review this blueprint and select **Proceed** to begin implementation, or request any adjustments.
+> Your choices from our quick alignment are locked in below. Review the plan and click **Proceed** to build, or request any tweaks before code changes begin.
 
-- **App Logo Style (Confirmed)**: **Armored Bank Vault dial emblem** — a precision machined vault chassis with corner security rivets, hinge lugs, perimeter dial ticks, and a 3-spoke locking wheel. Theme-synced inside the app header, and finished in Obsidian Amethyst & brushed platinum across onboarding, PIN lock, and PWA install icons.
-- **Desktop Backdrop Presets (Confirmed)**: **All 3 crisp high-contrast sets** — **Fluted Prism** (default), **Liquid Waves**, and **Glass Rings** (plus **Minimal**) — built with razor-sharp specular geometry and dedicated vibrant 3-color chroma palettes for all 10 Dark & Light themes (zero muddy background blur).
-- **Dropdown Scroll Behavior (Confirmed)**: **Stay glued to the dropdown box while scrolling** — live viewport tracking keeps every open desktop dropdown (such as University Category) flush against its trigger box as the page or modal scrolls, and cleanly dismisses only if the trigger scrolls off-screen.
+- **Confirmed Decision 1 — Desktop Backdrop Lineup**: Replace Fluted Prism and Liquid Waves with **Glass Rings** (new default), **Sculpted Glass**, **Crystal Lenses**, **Custom Image**, and **Minimal**.
+- **Confirmed Decision 2 — Custom Background Storage**: Upload any image directly from your device and store it **100% locally offline** (auto-optimized on-device so it loads fast and never bloats cloud Gist sync or browser storage limits).
+- **Confirmed Decision 3 — Custom Background Blending**: Pair the existing **Liquid Glass Clarity (Clear ↔ Tinted)** slider with a new **Backdrop Brightness / Dim** slider so bright or high-contrast photos stay legible behind every glass card.
 
 ---
 
 ## 1. Overview & Core Concept
 
-- **What It Delivers**:
-  1. **Glued Dropdown Popovers**: Eliminates the floating/detached dropdown bug on desktop by continuously re-anchoring open menus to their trigger's live bounding coordinates during page and modal scrolling, while removing the invisible scroll-blocking desktop backdrop wall.
-  2. **Armored Bank Vault Identity**: Replaces the geometric "U" icon with a distinctive, tactile Armored Bank Vault combination dial that communicates financial security at every icon size—from the 16px browser favicon up to the 512px installable PWA icon.
-  3. **Crisp High-Chroma Liquid Glass Backdrops**: Eliminates heavy Gaussian blurs in the desktop wallpaper layer so PC Liquid Glass cards refract sharp, luminous light ridges, fluted prism columns, and sculpted glass rings with unmistakable clarity and vibrant color across all 10 themes.
-- **Target Audience**: Students and personal finance users running UniSpend Pro on PC (wide desktop viewport with Liquid Glass Studio) and mobile (ultra-fast pure-matte obsidian mode).
-- **Key Value**: Fixes a frustrating everyday form-entry bug while making the Liquid Glass aesthetic genuinely crisp, vibrant, and cohesive with the app's financial vault brand.
+- **What It Does**: Eliminates three specific desktop UI artifacts across Analytics, the top navigation bar, and the Ledger tab, while upgrading Customize Studio into a crisp optical-glass backdrop studio featuring three curved-glass vector scenes and full custom wallpaper support on desktop.
+- **Target Audience / Persona**: Desktop and mobile UniSpend Pro users who want a sleek, distraction-free liquid glass aesthetic on PC with zero visual glitches and uncompromised 60fps speed on mobile.
+- **Key Value**: Precision hardware-grade micro-interactions (properly aligned toggles, clean card borders, stable sticky header) paired with personalizable desktop backdrops that keep financial numbers crisp and readable.
 
 ---
 
 ## 2. User Experience & Visual Design
 
 ### Key User Flows
-
-1. **Opening & Scrolling With a Dropdown (e.g., University Category)**:
-   - User clicks **University Category** (or any dropdown in the Expense Form, Filters, Wallet, or Budget modal) on PC.
-   - The menu opens flush against the trigger's exact left and bottom edges (automatically flipping above the trigger if near the bottom of the screen), matching or cleanly exceeding the trigger width.
-   - As the user scrolls the page or a scrollable modal, the dropdown glides smoothly in lockstep with the trigger box without lagging or drifting. If the trigger scrolls behind the sticky header or past the viewport bottom, the menu closes automatically.
-   - Clicking anywhere outside the menu or pressing `Escape` closes it immediately. Mobile (`< 900px`) continues using its fast thumb-friendly bottom sheet.
-2. **Switching Crisp Backdrops & Themes in Customize Studio**:
-   - User opens **Customize Studio → Desktop Liquid Glass Studio (PC)** and selects between **Fluted Prism**, **Liquid Waves**, **Glass Rings**, or **Minimal**, then tunes clarity with the **Clear ↔ Tinted** slider (`0%–100%`).
-   - Switching any of the 10 Dark or Light themes instantly recolors the active backdrop's vibrant 3-color jewel spectrum with zero page reload.
+1. **Analytics Toggle Switch**: Opening Analytics and toggling *"Focus on Daily Living (Exclude Tuition & Housing)"* now smoothly slides the white thumb all the way to the right edge of the track with symmetric `2px` margins on both ends.
+2. **Header Navigation & Hover**: Moving the cursor across navigation tabs, Wallet, Sync, or Tools in the top bar highlights controls cleanly with zero horizontal shading bar or flicker bleeding onto cards underneath.
+3. **Ledger Import Dropzone**: Opening the Ledger tab shows the CSV / JSON / Vault import card with a smooth, crisp dashed perimeter and clean rounded corners—free of double-border jaggedness.
+4. **Desktop Backdrop & Custom Wallpaper Studio**:
+   - Open **Tools → Themes & Glass** on PC (`>= 900px`).
+   - Switch instantly between **Glass Rings**, **Sculpted Glass**, **Crystal Lenses**, **Custom**, and **Minimal**.
+   - Selecting **Custom** (or clicking **Upload Wallpaper**) opens the native file picker for PNG/JPG/WebP/AVIF images, displays a live thumbnail preview, lets you adjust **Backdrop Brightness / Dim** (`15%`–`100%`) alongside **Liquid Glass Clarity**, and lets you swap or remove the custom wallpaper at any time.
 
 ### Visual Identity & Theme
-
-- **Aesthetic Direction**: High-precision optical fintech vault — crisp architectural surfaces, hairline glass bezels, and jewel-toned chromatic light refraction behind translucent obsidian cards (PC only).
-- **Color Palette & Mood (Per-Theme 3-Color Vibrant Chroma Tokens)**:
-  - Each of the 10 Dark & Light themes receives dedicated high-saturation backdrop tokens (`--usp-bg-c1`, `--usp-bg-c2`, `--usp-bg-c3`, `--usp-bg-hi`) tuned to avoid washed-out grays while preserving strict 4.5:1 text legibility inside glass cards:
-    - *Obsidian Amethyst*: Electric Violet · Hyper Magenta · Electric Cyan
-    - *Obsidian Gold*: Molten Gold · Solar Tangerine · Warm Champagne
-    - *Emerald Pine*: Neon Emerald · Electric Teal · Vivid Lime
-    - *Midnight Sapphire*: Electric Sapphire · Glacial Cyan · Indigo Violet
-    - *Glacier Cyan*: Arc Cyan · Deep Azure · Solar Gold
-    - *Crimson & Gold*: Hyper Crimson · Molten Gold · Electric Orange
-    - *Neon Orchid*: Hot Magenta · Cyber Aqua · Ultraviolet
-    - *Obsidian Ruby*: Vivid Ruby · Neon Coral · Electric Fuchsia
-    - *Obsidian Copper*: Burnished Copper · Amber Flame · Crimson Glow
-    - *Obsidian Jade*: Radiant Jade · Aqua Mint · Deep Turquoise
-  - Light Mode automatically softens backdrop opacity so dark text over light frosted/tinted glass maintains high contrast.
-- **Armored Bank Vault Dial Emblem**:
-  - Heavy chamfered vault door silhouette with subtle corner rivets and side hinge lugs.
-  - Machined outer combination dial ring with crisp 12-point index ticks.
-  - Balanced 3-spoke metallic locking handle with central jewel-lit vault core.
-  - Synced to theme accent in the top navigation bar; rendered in Obsidian Amethyst & brushed platinum across onboarding, PIN lock, iOS install guide, favicon, and all PWA icons.
-- **Typography & Hierarchy**: Preserves the app's existing typography pairing (`Plus Jakarta Sans` + tabular `JetBrains Mono` for all financial figures and dropdown totals) with zero layout shifts.
-- **Interactive Feedback & Motion**:
-  - Dropdown anchor updates coalesce inside `requestAnimationFrame` for silky 60fps scroll tracking with zero layout thrash.
-  - Zero background blur filters on mobile (`< 900px`): desktop backdrops and Liquid Glass layers stay completely disabled on phones to guarantee fast scrolling and deep pure-black obsidian cards.
+- **Aesthetic Direction**: High-contrast optical sculpted glass on deep obsidian—curved dark lenses, sharp metallic rim caustics, and zero muddy blur blobs.
+- **Color Palette & Mood**: All three built-in optical scenes (`Glass Rings`, `Sculpted Glass`, `Crystal Lenses`) bind dynamically to each theme's vibrant 3-color palette (`--usp-bg-c1`, `--usp-bg-c2`, `--usp-bg-c3`, `--usp-bg-hi`) across all 10 Dark and Light themes.
+- **Component Styling & Layout**:
+  - **Analytics Toggle**: Exact `16px` travel inside the `32px × 16px` pill track for `12px` thumb symmetry (`2px` inset left and right).
+  - **Header Glass Plane**: Single unified `backdrop-filter` plane on the sticky header shell with a crisp hairline bottom edge (eliminating nested backdrop-filter compositor seams and vertical button-lift repaint artifacts).
+  - **Ledger Dropzone**: Clean `1.5px` anti-aliased dashed border with `background-clip: padding-box` and no conflicting solid `::after` specular rim overlay.
+- **Interactive Feedback & Motion**: Instant live preview when dragging either the **Liquid Glass Clarity** or **Backdrop Brightness / Dim** slider, clean toast confirmation on wallpaper upload/removal, and smooth GPU-composited transitions on PC while keeping mobile `< 900px` pure matte obsidian.
 
 ---
 
 ## 3. Key Product Decisions & Trade-Offs
 
-- **Decision 1: Capture-Phase Scroll Anchoring vs. Inline DOM Reparenting for Dropdowns**
-  - *Chosen Approach*: Keep the dropdown mounted in the top-level portal (preventing `overflow: hidden` clipping inside glass cards and modals), remove the scroll-blocking desktop backdrop overlay in favor of a lightweight outside-click listener, and run a passive capture-phase scroll + resize tracker coalesced via `requestAnimationFrame`.
-  - *Why*: Moving dropdowns inside cards causes them to be sliced off by `overflow: hidden` and modal bounds; live portal tracking solves BOTH clipping and scroll-detachment simultaneously.
-  - *Alternatives Considered*: Auto-closing on any scroll event (rejected by user preference in favor of staying glued to the trigger).
+- **Decision 1 — Local IndexedDB Storage + Auto-Optimization for Custom Wallpapers**
+  - *Chosen Approach*: Downscale uploaded images client-side via offscreen canvas (capped at `1920px` max edge, high-quality WebP/JPEG) and save the resulting asset in a dedicated local IndexedDB store (`unispend_media_v1`) with graceful `localStorage` fallback, keeping custom image binary data completely outside the synced financial ledger JSON.
+  - *Why*: Raw desktop photos are often 4–12 MB and would exceed `localStorage` quotas or bloat GitHub Gist cloud sync. Local IndexedDB storage loads instantly offline, handles high-res wallpapers reliably for years, and keeps financial sync payloads lightweight.
+  - *Alternatives Considered*: Embedding raw base64 images directly in `localStorage` preferences (rejected due to 5 MB quota failures and sync bloat).
 
-- **Decision 2: Zero-Blur Vector Geometry Backdrops vs. Embedded Raster PNG Wallpapers**
-  - *Chosen Approach*: Craft **Fluted Prism**, **Liquid Waves**, and **Glass Rings** as razor-sharp procedural vector geometry driven by per-theme CSS custom properties, removing all heavy `feGaussianBlur` filters (`44px`/`52px`) from the backdrop scenes.
-  - *Why*: Keeps UniSpend Pro 100% single-file, lightweight, resolution-independent on 4K displays, and dynamically color-matched across all 10 Dark & Light themes without bloating the file with 10+ megabytes of static images.
-  - *Alternatives Considered*: Embedding raster wallpapers via CSS `hue-rotate` (rejected because `hue-rotate` produces muddy skin/brown tones on gold, copper, and crimson themes and bloats offline file size).
+- **Decision 2 — Single-Plane Header Glass to Eliminate Hover Bar Artifacts**
+  - *Chosen Approach*: Keep `backdrop-filter` exclusively on the outer sticky header bar, remove the duplicate nested `backdrop-filter` from the inner pill dock, tighten the bottom shadow to a crisp hairline bevel, and replace vertical `translate3d` hover jumps on header buttons with smooth border/luminance emphasis.
+  - *Why*: Nested `backdrop-filter` layers inside a sticky header cause Chromium/Safari compositors to paint a faint rectangular artifact band below the header whenever a child transitions on hover. Flattening to one optical plane eliminates the artifact completely without losing the glass look.
+  - *Alternatives Considered*: Disabling glass on the header entirely (rejected because users want a cohesive Liquid Glass desktop shell).
 
-- **Decision 3: Backward-Compatible Backdrop Preference Migration**
-  - *Chosen Approach*: Map legacy saved backdrop values (`ribbon` → `waves`, `streaks` → `prism`, `orb` → `rings`) inside preference sanitization.
-  - *Why*: Existing local vaults and GitHub Gist cloud backups upgrade cleanly with zero broken states.
+- **Decision 3 — Seamless Migration of Legacy Backdrop Preferences**
+  - *Chosen Approach*: Automatically map saved `prism`/`streaks` preferences to **Sculpted Glass**, `waves`/`ribbon` to **Crystal Lenses**, and `orb` to **Glass Rings**, making **Glass Rings** the fresh default.
+  - *Why*: Existing vaults upgrade smoothly with zero broken states or blank backgrounds.
 
 ---
 
 ## 4. Technical Architecture & Data Strategy *(Technical Reference)*
 
 ### Architecture & Component Flow
-
 ```
-┌────────────────────────────────────────────────────────────────────────────┐
-│  DESKTOP VIEWPORT (>= 900px) — FIXED COMPOSITOR STACK                      │
-│                                                                            │
-│  Layer 0 (Fixed, pointer-events: none, hidden on mobile < 900px)           │
-│  ┌──────────────────────────────────────────────────────────────────────┐  │
-│  │ Crisp Theme-Synced Backdrop Canvas (Zero Heavy Blur)                 │  │
-│  │  • Fluted Prism : Vertical lenticular prism flutes + 3-color wave    │  │
-│  │  • Liquid Waves : Sharp molten metallic ribbons + specular ridges    │  │
-│  │  • Glass Rings  : Overlapping sculpted crystal discs + crisp rims    │  │
-│  │  • Minimal      : Pure deep obsidian / pearl canvas                  │  │
-│  └──────────────────────────────────────────────────────────────────────┘  │
-│                                  ▼ refracted cleanly through               │
-│  Layer 10 (Scrollable Main Workspace)                                      │
-│  ┌──────────────────────────────────────────────────────────────────────┐  │
-│  │ Sticky Header (Armored Vault Dial Mark) + Liquid Glass Cards         │  │
-│  │  • Tinted / Clear optical surface driven by Clear ↔ Tinted slider    │  │
-│  └──────────────────────────────────────────────────────────────────────┘  │
-│                                  ▲ live bounding-rect sync (rAF)           │
-│  Layer 120 (Top-Level Custom Select Portal)                                │
-│  ┌──────────────────────────────────────────────────────────────────────┐  │
-│  │ Desktop Attached Popover (no blocking backdrop; outside pointerdown) │  │
-│  │  • Passive capture scroll listener on document + window resize       │  │
-│  │  • Ignores internal options-list scroll; auto-closes if off-screen   │  │
-│  └──────────────────────────────────────────────────────────────────────┘  │
-└────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────┐
+│                      UniSpend Pro Single-File PWA                    │
+├──────────────────────────────┬───────────────────────────────────────┤
+│   UI Surface Polish Fixes    │   Desktop Backdrop & Wallpaper Engine │
+│                              │                                       │
+│ • Analytics Toggle Track     │  ┌──────────────────────────────┐     │
+│   (exact 16px thumb travel)  │  │   #uspDesktopBackdrop (PC)   │     │
+│                              │  │ 1. Glass Rings (default SVG) │     │
+│ • Sticky Header Shell        │  │ 2. Sculpted Glass (SVG)      │     │
+│   (single backdrop plane,    │  │ 3. Crystal Lenses (SVG)      │     │
+│    hairline bevel, no jump)  │  │ 4. Custom Photo Layer + Dim  │     │
+│                              │  └──────────────┬───────────────┘     │
+│ • Ledger CSV Dropzone        │                 │                     │
+│   (no ::after rim collision, │   ┌─────────────┴──────────────┐      │
+│    crisp 1.5px dashed edge)  │   │  Customize Studio Controls │      │
+│                              │   │ • 5 Backdrop Mode Buttons  │      │
+│                              │   │ • Upload / Preview / Clear │      │
+│                              │   │ • Backdrop Dim Slider      │      │
+│                              │   │ • Glass Clarity Slider     │      │
+│                              │   └─────────────┬──────────────┘      │
+│                              │                 │                     │
+│                              │   ┌─────────────▼──────────────┐      │
+│                              │   │ Local Media Store (IDB)    │      │
+│                              │   │ Canvas resize <=1920px     │      │
+│                              │   │ Offline-only, never synced │      │
+│                              │   └────────────────────────────┘      │
+└──────────────────────────────┴───────────────────────────────────────┘
 ```
 
 ### Data Model & State
-
-- **Preferences State (`preferences.glassBackdrop`)**: Supports `"prism"` (default), `"waves"`, `"rings"`, and `"minimal"`, with automatic migration from legacy keys (`"ribbon"`, `"streaks"`, `"orb"`). Persists to local storage and GitHub Gist cloud sync.
-- **PWA & Brand Asset Pipeline**: Regenerate the vector favicon and PNG icon suite (`192×192`, `512×512`, maskable `512×512`, `180×180` Apple touch icon, `32×32` favicon) from the new Armored Bank Vault dial SVG so browser tabs, mobile home screens, and desktop installs stay visually unified.
+- **Preferences (`store.state.preferences`)**:
+  - `glassBackdrop`: `"rings" | "sculpted" | "lenses" | "custom" | "minimal"` (default `"rings"`).
+  - `glassBackdropDim`: integer `15..100` representing backdrop brightness percentage (default `68` so glass cards pop cleanly over custom images).
+  - `hasCustomBackdrop`: boolean metadata flag indicating a locally stored wallpaper is available on this device.
+- **Local Media Store (IndexedDB `unispend_media_v1`)**:
+  - Key `"custom_backdrop_v1"` stores `{ dataUrl, name, width, height, updatedAt }` exclusively on the local device (excluded from JSON/CSV/Gist ledger exports).
 
 ### Interactive Component & State Mapping
-
-- **Custom Select Portal Controller**:
-  - `openPicker` → attaches capture-phase `scroll` listener, `resize`/`visualViewport` listener, and outside `pointerdown` dismissal handler (desktop only), then calls `positionDesktopPopover`.
-  - `scheduleDesktopReposition` → ignores scroll events inside the dropdown panel itself, batches recalculation inside `requestAnimationFrame`, snaps `top`/`bottom`/`left`/`width`/`maxHeight` directly to `activeTrigger.getBoundingClientRect()`, and calls `closePicker(false)` if the trigger scrolls behind the header or out of viewport bounds.
-  - `closePicker` → detaches all active scroll/outside-pointer listeners cleanly to guarantee zero memory leaks.
-- **Customize Studio Backdrop Switcher**:
-  - Four interactive buttons (**Fluted Prism**, **Liquid Waves**, **Glass Rings**, **Minimal**) bound to `setGlassBackdrop`, updating `data-backdrop` on the root element, saving state, syncing active button highlights, and automatically recoloring with `setThemePreset` / `setColorMode`.
-- **Verification Plan**:
-  - Verify live dropdown scroll-tracking math (normal scroll, modal scroll, flip-above near bottom edge, auto-close when off-screen, internal option-list scroll immunity).
-  - Verify all SVG gradient/pattern IDs, Phosphor icons, regenerated PWA icon files, preference migration tests, single-file packaging build, and TypeScript/lint checks.
+- **Analytics Focus Toggle**: Checkbox change continues triggering `updateDashboard()`, while the track pseudo-element now translates exactly `16px` (`translate-x-4`) to align flush against the right edge.
+- **Backdrop Mode Buttons**: Clicking any preset updates `glassBackdrop`, writes `data-backdrop` to `<html>`, toggles active button state, and persists preferences. Clicking **Custom** without an uploaded image prompts the file picker automatically; with a saved image, switches immediately to the stored wallpaper.
+- **Upload & Remove Wallpaper Handlers**: File input validates image MIME type (`image/*`, up to 20 MB source), compresses cleanly via `<canvas>` to `<= 1920px`, saves to IndexedDB, updates the live background layer + studio thumbnail, and sets `glassBackdrop = "custom"`. Removing clears the IndexedDB record, resets the preview, and falls back smoothly to **Glass Rings**.
+- **Backdrop Brightness / Dim Slider**: Updates `--usp-bg-dim` live on `input` (zero lag) and commits to state on `change`, modulating the protective contrast scrim over custom images (and overall scene brightness) while working harmoniously with `--usp-lg-dark-alpha` / `--usp-lg-blur` from the Liquid Glass Clarity slider.
