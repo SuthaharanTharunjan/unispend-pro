@@ -50,9 +50,17 @@ function main() {
     throw new Error('index.html must not contain <script type="module"> so file:// double-click always works');
   }
 
-  // Validate classic non-module JS syntax for both embedded scripts
+  // Validate classic non-module JS syntax for both embedded scripts and sw.js
   new vm.Script(chartsMatch[1], { filename: 'index.html#unispend-charts' });
   new vm.Script(appMatch[1], { filename: 'index.html#unispend-app' });
+  const swPath = path.join(ROOT, 'sw.js');
+  if (fs.existsSync(swPath)) {
+    new vm.Script(fs.readFileSync(swPath, 'utf8'), { filename: 'sw.js' });
+  }
+  const headHtml = html.slice(0, html.indexOf('</head>'));
+  if (/\b(?:href|src)=["']\/(?!\/)/i.test(headHtml)) {
+    throw new Error('Root-relative leading slash path found in <head>; use ./ relative paths for GitHub Pages subpaths');
+  }
 
   // Mirror self-contained index.html + companion PWA assets into dist/
   fs.rmSync(DIST_DIR, { recursive: true, force: true });

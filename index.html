@@ -17,6 +17,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -2193,8 +2195,21 @@
       box-shadow: 0 2px 10px rgba(15,23,42,.06) !important;
     }
 
-    /* Utility Safety Net: guarantee all responsive & badge classes resolve offline */
+    /* Utility Safety Net: guarantee all responsive, dvh & badge classes resolve offline */
+    .min-h-screen { min-height: 100vh; min-height: 100dvh; }
+    .max-h-\[85vh\] { max-height: min(85vh, 85dvh); }
     .max-h-\[90vh\] { max-height: min(90vh, 90dvh); }
+    .max-h-\[92vh\] { max-height: min(92vh, 92dvh); }
+    .z-\[140\] { z-index: 140; }
+    .usp-sync-busy { opacity: 0.6; pointer-events: none; cursor: progress; }
+    @media (max-width: 639px) {
+      #customizeModal > .glass-card,
+      #onboardingModal > .glass-card,
+      #securePromptModal > .glass-card,
+      #partialIouModal > .glass-card {
+        max-height: min(92vh, 92dvh) !important;
+      }
+    }
     .min-h-\[36px\] { min-height: 36px; }
     .min-w-\[36px\] { min-width: 36px; }
     .items-baseline { align-items: baseline; }
@@ -4272,7 +4287,7 @@ class="w-full sm:w-44 bg-slate-900/90 border border-slate-700/80 rounded-xl pl-8
  <p id="lastSyncTimestampLabel" class="text-[11px] text-slate-300 truncate">Connect a free GitHub Gist below to sync devices</p>
  </div>
  </div>
- <button type="button" onclick="syncNowManual()" class="usp-btn-secondary px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 transition">
+ <button type="button" id="modalQuickSyncBtn" onclick="syncNowManual()" class="usp-btn-secondary px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 transition">
  <span id="modalQuickSyncIcon" class="inline-flex items-center justify-center usp-brand-accent"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5a8.5 8.5 0 0 1 14.85-5.65L20.5 8"/><path d="M20.5 3.75V8h-4.25"/><path d="M20.5 12.5a8.5 8.5 0 0 1-14.85 5.65L3.5 16"/><path d="M3.5 20.25V16h4.25"/></svg></span>
  <span>Sync</span>
  </button>
@@ -4372,7 +4387,7 @@ class="w-full sm:w-44 bg-slate-900/90 border border-slate-700/80 rounded-xl pl-8
  <div class="flex gap-1.5">
  <input type="text" id="pairingKeyInput" placeholder="Paste unispend_pair_v2:... key here"
  class="flex-1 min-w-0 bg-slate-950 border border-slate-700/90 rounded-xl px-3 py-2 text-xs font-mono text-slate-200 placeholder-slate-500 focus:outline-none">
- <button type="button" onclick="applyDevicePairingKey()" class="usp-btn usp-btn-sm usp-cta-primary usp-solid-btn shrink-0" data-help="Decrypt a pairing key and connect this device to your GitHub Gist vault">
+ <button type="button" id="pairDeviceBtn" onclick="applyDevicePairingKey()" class="usp-btn usp-btn-sm usp-cta-primary usp-solid-btn shrink-0" data-help="Decrypt a pairing key and connect this device to your GitHub Gist vault">
  <i class="ph-bold ph-lightning"></i>
  <span>Pair</span>
  </button>
@@ -4406,16 +4421,16 @@ class="w-full sm:w-44 bg-slate-900/90 border border-slate-700/80 rounded-xl pl-8
 
  <!-- STICKY ACTION FOOTER: Always visible on Mobile & PC -->
  <div class="p-3 border-t border-slate-800 bg-slate-900/95 shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
- <button type="button" onclick="connectAndSyncGist(false)" class="usp-btn usp-btn-md usp-cta-primary usp-solid-btn sm:flex-1">
+ <button type="button" id="connectSyncBtn" onclick="connectAndSyncGist(false)" class="usp-btn usp-btn-md usp-cta-primary usp-solid-btn sm:flex-1">
  <i class="ph-bold ph-cloud-check text-sm"></i>
  <span id="connectSyncBtnLabel">Connect &amp; Load Vault</span>
  </button>
  <div class="grid grid-cols-3 sm:flex items-center gap-1.5 shrink-0">
- <button type="button" onclick="pullFromActiveCloud(true)" class="usp-btn usp-btn-md usp-btn-secondary" data-help="Pull latest records from your active GitHub Gist">
+ <button type="button" id="modalPullSyncBtn" onclick="pullFromActiveCloud(true)" class="usp-btn usp-btn-md usp-btn-secondary" data-help="Pull latest records from your active GitHub Gist">
  <i class="ph-bold ph-cloud-arrow-down usp-brand-accent"></i>
  <span>Pull</span>
  </button>
- <button type="button" onclick="syncWithCloud(true)" class="usp-btn usp-btn-md usp-btn-secondary" data-help="Pull, merge safely, and push your latest vault to your active GitHub Gist">
+ <button type="button" id="modalPushSyncBtn" onclick="syncWithCloud(true)" class="usp-btn usp-btn-md usp-btn-secondary" data-help="Pull, merge safely, and push your latest vault to your active GitHub Gist">
  <i class="ph-bold ph-cloud-arrow-up text-emerald-400"></i>
  <span>Push</span>
  </button>
@@ -5199,7 +5214,7 @@ class="w-full sm:w-40 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.
  </div>
 
  <!-- Custom Toast Notification Container -->
- <div id="toastContainer" class="fixed bottom-20 lg:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
+ <div id="toastContainer" class="fixed bottom-20 lg:bottom-6 right-4 z-[140] flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm" role="status" aria-live="polite"></div>
 
  <!-- ===================================================================
  MODULAR PRODUCTION APPLICATION SCRIPT
@@ -5828,12 +5843,31 @@ ${item.savings > 0 ? `<span class="font-mono font-semibold text-emerald-400">Sav
     return u.toString();
   }
   __name(buildGitHubGistUrl, "buildGitHubGistUrl");
+  function isValidUniSpendVaultPayload(payload) {
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) return false;
+    return Boolean(
+      Array.isArray(payload.expenses) ||
+      typeof payload.schemaVersion === "number" ||
+      (payload.wallet && typeof payload.wallet === "object" && !Array.isArray(payload.wallet)) ||
+      (payload.budgets && typeof payload.budgets === "object" && !Array.isArray(payload.budgets))
+    );
+  }
+  __name(isValidUniSpendVaultPayload, "isValidUniSpendVaultPayload");
   function sanitizeApiError(err, httpStatus = null) {
+    if (httpStatus == null && err && typeof err.httpStatus === "number") {
+      httpStatus = err.httpStatus;
+    }
     if (err && err.name === "AbortError") {
       return "GitHub request timed out. Check your internet connection and retry.";
     }
     if (httpStatus === 401) {
-      return "GitHub rejected the token (401 Unauthorized). Check that your token is valid and not expired.";
+      return "GitHub rejected the token (401 Unauthorized). Your expired/invalid token was cleared — please paste a valid token.";
+    }
+    if (httpStatus === 429 || (httpStatus === 403 && err && err.isRateLimited)) {
+      const retryAfter = Number(err && err.retryAfterSec) || 0;
+      return retryAfter > 0
+        ? `GitHub API rate limit reached (HTTP ${httpStatus}). Please wait ~${retryAfter}s before syncing again.`
+        : `GitHub API rate limit reached (HTTP ${httpStatus}). Wait a minute before syncing again.`;
     }
     if (httpStatus === 403) {
       return 'GitHub denied access (403 Forbidden). Ensure your token has the "gist" permission and rate limit is not exceeded.';
@@ -6447,11 +6481,7 @@ ${item.savings > 0 ? `<span class="font-mono font-semibold text-emerald-400">Sav
 
   // ==========================================================================
   function getExpLinkedIds(exp) {
-    if (!exp) return [];
-    if (Array.isArray(exp.linkedIouIds) && exp.linkedIouIds.length > 0) {
-      return Array.from(new Set(exp.linkedIouIds.filter(Boolean)));
-    }
-    return exp.linkedIouId ? [exp.linkedIouId] : [];
+    return getLinkedIouIds(exp);
   }
   __name(getExpLinkedIds, "getExpLinkedIds");
   function loadRecoverySnapshots() {
@@ -6603,7 +6633,7 @@ ${item.savings > 0 ? `<span class="font-mono font-semibold text-emerald-400">Sav
       (s) => `
 <button type="button" data-action="restoreSnapshot" data-id="${escapeHTML(s.id)}" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-mono flex items-center gap-1.5 transition" data-help="Restore your ledger and wallet back to this automatic recovery snapshot">
 <i class="ph-bold ph-arrow-arc-left"></i>
-<span>${escapeHTML(s.reason)} (${s.count} @ ${escapeHTML(s.timestamp)})</span>
+<span>${escapeHTML(s.reason)} (${Math.max(0, Number(s.count) || 0)} @ ${escapeHTML(s.timestamp)})</span>
 </button>
 `
     ).join("");
@@ -11121,7 +11151,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     const pct = Math.min(100, Math.round(totalBytes / (5 * 1024 * 1024) * 1e3) / 10);
     const backupTs = Math.max(
       Number(store.state.lastBackupAt) || 0,
-      Number(store.syncConfig && store.syncConfig.lastSyncAt) || 0
+      Number(store.syncConfig && store.syncConfig.lastSyncedAt) || 0
     );
     const expenseCount = Array.isArray(store.state.expenses) ? store.state.expenses.length : 0;
     let backupText = "No backup yet";
@@ -11499,11 +11529,11 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     if (!record) {
       try {
         const raw = localStorage.getItem(USP_CUSTOM_BG_LS_KEY);
-        if (raw) record = JSON.parse(raw);
+        if (raw) record = safeJsonParse(raw);
       } catch (_e) {}
     }
-    const safeDataUrlRe = /^data:image\/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/;
-    const validUrl = record && typeof record.dataUrl === "string" && safeDataUrlRe.test(record.dataUrl) ? record.dataUrl : "";
+    const safeDataUrlRe = /^data:image\/(?:png|jpeg|jpg|webp|avif|gif);base64,[A-Za-z0-9+/=]+$/i;
+    const validUrl = record && typeof record.dataUrl === "string" && record.dataUrl.length <= 6e6 && safeDataUrlRe.test(record.dataUrl) ? record.dataUrl : "";
     customBackdropCache = {
       loaded: true,
       dataUrl: validUrl,
@@ -11576,8 +11606,10 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
 
   function compressWallpaperImageFile(file) {
     return new Promise((resolve, reject) => {
-      if (!file || !String(file.type || "").startsWith("image/")) {
-        reject(new Error("Please choose a valid PNG, JPG, or WebP image file."));
+      const allowedRasterMimes = new Set(["image/png", "image/jpeg", "image/jpg", "image/webp", "image/avif", "image/gif"]);
+      const fileType = String((file && file.type) || "").toLowerCase();
+      if (!file || !allowedRasterMimes.has(fileType)) {
+        reject(new Error("Please choose a valid PNG, JPG, WebP, AVIF, or GIF image file."));
         return;
       }
       if (file.size > 20 * 1024 * 1024) {
@@ -12053,13 +12085,39 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
   // ==========================================================================
   var SESSION_TOKEN_KEY = "unispend_pro_session_token_v1";
   var isSyncInFlight = false;
-  async function fetchWithTimeout(url, options = {}, timeoutMs = 12e3) {
+  var syncSessionEpoch = 0;
+  var activeSyncAbortController = null;
+  var lastAutoPullTs = 0;
+  var AUTO_PULL_COOLDOWN_MS = 3e4;
+  function setSyncButtonsBusy(busy) {
+    const isBusy = Boolean(busy);
+    ["topSyncNowBtn", "modalQuickSyncBtn", "connectSyncBtn", "modalPullSyncBtn", "modalPushSyncBtn", "pairDeviceBtn"].forEach((id) => {
+      const btn = $(id);
+      if (!btn) return;
+      btn.disabled = isBusy;
+      btn.setAttribute("aria-busy", isBusy ? "true" : "false");
+      btn.classList.toggle("usp-sync-busy", isBusy);
+    });
+  }
+  __name(setSyncButtonsBusy, "setSyncButtonsBusy");
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 12e3, externalSignal = null) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const onExternalAbort = /* @__PURE__ */ __name(() => controller.abort(), "onExternalAbort");
+    if (externalSignal) {
+      if (externalSignal.aborted) {
+        clearTimeout(timer);
+        const abortErr = new Error("Sync cancelled");
+        abortErr.name = "AbortError";
+        throw abortErr;
+      }
+      externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+    }
     try {
       return await fetch(url, { ...options, signal: controller.signal });
     } finally {
       clearTimeout(timer);
+      if (externalSignal) externalSignal.removeEventListener("abort", onExternalAbort);
     }
   }
   __name(fetchWithTimeout, "fetchWithTimeout");
@@ -12222,7 +12280,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     updateSyncStatusUI();
   }
   __name(saveSyncConfig, "saveSyncConfig");
-  function updateSyncStatusUI(transientState = null) {
+  function updateSyncStatusUI(transientState = null, detailMessage = "") {
     const pill = $("syncStatusPill");
     const icon = $("syncStatusIcon");
     const text = $("syncStatusText");
@@ -12236,6 +12294,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     const modalSyncIcon = $("modalQuickSyncIcon");
     const timeStr = store.syncConfig.lastSyncedAt ? new Date(store.syncConfig.lastSyncedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : null;
     const basePill = "inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono font-semibold whitespace-nowrap max-w-full transition";
+    setSyncButtonsBusy(transientState === "syncing");
     if (transientState === "syncing") {
       if (pill) pill.className = `${basePill} bg-sky-500/15 text-sky-300 border border-sky-500/30`;
       if (icon) icon.className = "ph-duotone ph-arrows-clockwise text-xs sm:text-sm animate-spin";
@@ -12251,7 +12310,9 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       if (icon) icon.className = "ph-duotone ph-cloud-arrow-up text-xs sm:text-sm";
       if (text) text.textContent = "QUEUED";
       if (dot) dot.className = "absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-400 ring-2 ring-slate-950";
+      if (banner) banner.className = "p-3 rounded-2xl border border-amber-500/35 bg-amber-500/10 flex items-center justify-between gap-2.5";
       if (bannerTitle) bannerTitle.textContent = "Offline \u2014 Changes Queued";
+      if (lastSyncEl) lastSyncEl.textContent = "Saved locally; will sync automatically once online";
       return;
     }
     if (transientState === "error") {
@@ -12259,7 +12320,9 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       if (icon) icon.className = "ph-duotone ph-warning-circle text-xs sm:text-sm";
       if (text) text.textContent = "SYNC ERROR";
       if (dot) dot.className = "absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-rose-500 ring-2 ring-slate-950";
+      if (banner) banner.className = "p-3 rounded-2xl border border-rose-500/40 bg-rose-500/10 flex items-center justify-between gap-2.5";
       if (bannerTitle) bannerTitle.textContent = "Sync Error \u2014 Check Token/ID";
+      if (lastSyncEl && detailMessage) lastSyncEl.textContent = detailMessage;
       return;
     }
     if (store.syncConfig.mode === "gist" && store.syncConfig.gistToken && store.syncConfig.gistId) {
@@ -12568,25 +12631,69 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
   __name(serializeCloudPayload, "serializeCloudPayload");
   function isNonRetryableSyncError(err) {
     const status = err && err.httpStatus;
-    if (status === 401 || status === 403 || status === 404 || status === 422) return true;
+    if (status === 401 || status === 403 || status === 404 || status === 422 || status === 429) return true;
     const msg = String((err && err.message) || "").toLowerCase();
-    return /\b(401|403|404|422)\b/.test(msg) || msg.includes("invalid gist") || msg.includes("5 mb") || msg.includes("could not be parsed") || msg.includes("payload is invalid") || msg.includes("untrusted gist raw_url");
+    return /\b(401|403|404|422|429)\b/.test(msg) || msg.includes("invalid gist") || msg.includes("5 mb") || msg.includes("could not be parsed") || msg.includes("payload is invalid") || msg.includes("not a valid unispend") || msg.includes("untrusted gist raw_url");
   }
   __name(isNonRetryableSyncError, "isNonRetryableSyncError");
-  async function readGistFileContent(fileObj) {
+  function buildGitHubHttpError(res, fallbackMessage) {
+    const err = new Error(fallbackMessage);
+    err.httpStatus = res.status;
+    try {
+      const retryAfterRaw = res.headers && res.headers.get("retry-after");
+      const rateRemRaw = res.headers && res.headers.get("x-ratelimit-remaining");
+      const rateResetRaw = res.headers && res.headers.get("x-ratelimit-reset");
+      const retrySec = retryAfterRaw ? parseInt(retryAfterRaw, 10) : 0;
+      if (Number.isFinite(retrySec) && retrySec > 0) err.retryAfterSec = Math.min(retrySec, 3600);
+      if (res.status === 429 || rateRemRaw === "0") {
+        err.isRateLimited = true;
+        if (!err.retryAfterSec && rateResetRaw) {
+          const resetDelta = Math.ceil(Number(rateResetRaw) - Date.now() / 1e3);
+          if (Number.isFinite(resetDelta) && resetDelta > 0) err.retryAfterSec = Math.min(resetDelta, 3600);
+        }
+      }
+    } catch (_) {
+    }
+    return err;
+  }
+  __name(buildGitHubHttpError, "buildGitHubHttpError");
+  function handleUnauthorizedTokenError() {
+    if (store.syncDebounceTimer) {
+      clearTimeout(store.syncDebounceTimer);
+      store.syncDebounceTimer = null;
+    }
+    if (store.cloudRetryTimer) {
+      clearTimeout(store.cloudRetryTimer);
+      store.cloudRetryTimer = null;
+    }
+    store.hasPendingCloudPush = false;
+    store.cloudRetryCount = 0;
+    store.syncConfig.gistToken = "";
+    try {
+      sessionStorage.removeItem(SESSION_TOKEN_KEY);
+    } catch (_) {
+    }
+    saveSyncConfig();
+    if ($("gistTokenInput")) $("gistTokenInput").value = "";
+  }
+  __name(handleUnauthorizedTokenError, "handleUnauthorizedTokenError");
+  async function readGistFileContent(fileObj, signal = null) {
     if (!fileObj || typeof fileObj !== "object") {
       throw new Error("Selected Gist does not contain a readable UniSpend Pro vault file.");
     }
     if (fileObj.truncated) {
       const rawUrl = typeof fileObj.raw_url === "string" ? fileObj.raw_url.trim() : "";
-      if (!rawUrl.startsWith("https://gist.githubusercontent.com/")) {
+      let parsedRawUrl = null;
+      try {
+        parsedRawUrl = new URL(rawUrl);
+      } catch (_) {
+      }
+      if (!parsedRawUrl || parsedRawUrl.protocol !== "https:" || parsedRawUrl.hostname !== "gist.githubusercontent.com" || parsedRawUrl.username || parsedRawUrl.password) {
         throw new Error("Untrusted Gist raw_url encountered. Aborted sync to protect your vault.");
       }
-      const rawRes = await fetchWithTimeout(rawUrl, { method: "GET", cache: "no-store" }, 15e3);
+      const rawRes = await fetchWithTimeout(parsedRawUrl.toString(), { method: "GET", cache: "no-store" }, 15e3, signal);
       if (!rawRes.ok) {
-        const err = new Error("Failed to download full Gist vault content.");
-        err.httpStatus = rawRes.status;
-        throw err;
+        throw buildGitHubHttpError(rawRes, "Failed to download full Gist vault content.");
       }
       const fullText = await rawRes.text();
       if (fullText.length > MAX_REMOTE_VAULT_BYTES) {
@@ -12603,38 +12710,38 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     return fileObj.content;
   }
   __name(readGistFileContent, "readGistFileContent");
-  async function findExistingVaultGist(token) {
-    try {
-      for (let page = 1; page <= 3; page++) {
-        const listUrl = buildGitHubGistUrl("", `per_page=100&page=${page}`);
-        const res = await fetchWithTimeout(
-          listUrl,
-          {
-            method: "GET",
-            cache: "no-store",
-            headers: {
-              Accept: "application/vnd.github+json",
-              Authorization: "Bearer " + token
-            }
-          },
-          1e4
-        );
-        if (!res.ok) return null;
-        const gists = safeJsonParse(await res.text());
-        if (!Array.isArray(gists) || gists.length === 0) break;
-        for (const g of gists) {
-          if (g && g.files && (g.files["unispend_pro_vault.json"] || g.description === "UniSpend Pro Cloud Sync Vault")) {
-            if (isValidGitHubGistId(g.id)) return g.id;
+  async function findExistingVaultGist(token, signal = null) {
+    for (let page = 1; page <= 3; page++) {
+      const listUrl = buildGitHubGistUrl("", `per_page=100&page=${page}`);
+      const res = await fetchWithTimeout(
+        listUrl,
+        {
+          method: "GET",
+          cache: "no-store",
+          headers: {
+            Accept: "application/vnd.github+json",
+            Authorization: "Bearer " + token
           }
-        }
-        if (gists.length < 100) break;
+        },
+        1e4,
+        signal
+      );
+      if (!res.ok) {
+        throw buildGitHubHttpError(res, "GitHub vault lookup failed");
       }
-    } catch (_) {
+      const gists = safeJsonParse(await res.text());
+      if (!Array.isArray(gists) || gists.length === 0) break;
+      for (const g of gists) {
+        if (g && g.files && (g.files["unispend_pro_vault.json"] || g.description === "UniSpend Pro Cloud Sync Vault")) {
+          if (isValidGitHubGistId(g.id)) return g.id;
+        }
+      }
+      if (gists.length < 100) break;
     }
     return null;
   }
   __name(findExistingVaultGist, "findExistingVaultGist");
-  async function loadRemoteVaultCleanly(token, gistId, sessionOnly) {
+  async function loadRemoteVaultCleanly(token, gistId, sessionOnly, expectedEpoch = syncSessionEpoch, signal = null) {
     const cleanId = extractCleanGistId(gistId);
     const cleanTok = cleanGitHubToken(token);
     const gistUrl = buildGitHubGistUrl(cleanId);
@@ -12648,30 +12755,37 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
           Authorization: "Bearer " + cleanTok
         }
       },
-      12e3
+      12e3,
+      signal
     );
+    if (expectedEpoch !== syncSessionEpoch) return false;
     if (!res.ok) {
-      const err = new Error("GitHub pull failed");
-      err.httpStatus = res.status;
-      throw err;
+      throw buildGitHubHttpError(res, "GitHub pull failed");
     }
     const rawText = await res.text();
+    if (expectedEpoch !== syncSessionEpoch) return false;
     if (rawText.length > MAX_REMOTE_VAULT_BYTES) {
       throw new Error("Remote vault exceeds the 5 MB safety limit.");
     }
     const data = safeJsonParse(rawText);
     const fileObj = data && data.files && (data.files["unispend_pro_vault.json"] || Object.values(data.files)[0]);
-    const fileContent = await readGistFileContent(fileObj);
+    const fileContent = await readGistFileContent(fileObj, signal);
+    if (expectedEpoch !== syncSessionEpoch) return false;
     const parsed = safeJsonParse(fileContent);
-    if (!parsed || typeof parsed !== "object") {
-      throw new Error("Remote vault JSON could not be parsed.");
+    if (!isValidUniSpendVaultPayload(parsed)) {
+      throw new Error("Selected Gist is not a valid UniSpend Pro vault backup.");
     }
     if (store.syncDebounceTimer) {
       clearTimeout(store.syncDebounceTimer);
       store.syncDebounceTimer = null;
     }
+    if (store.cloudRetryTimer) {
+      clearTimeout(store.cloudRetryTimer);
+      store.cloudRetryTimer = null;
+    }
     store.hasPendingCloudPush = false;
     store.cloudRetryCount = 0;
+    lastAutoPullTs = Date.now();
     store.syncConfig = {
       mode: "gist",
       gistToken: cleanTok,
@@ -12721,12 +12835,16 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       if ($("gistIdInput")) $("gistIdInput").value = "";
     }
     const sessionOnly = $("sessionOnlyTokenToggle") ? Boolean($("sessionOnlyTokenToggle").checked) : Boolean(store.syncConfig.sessionOnlyToken);
+    const myEpoch = syncSessionEpoch;
+    const syncCtrl = new AbortController();
+    activeSyncAbortController = syncCtrl;
     isSyncInFlight = true;
     store.cloudRetryCount = 0;
     updateSyncStatusUI("syncing");
     try {
       if (!gistId && !forceNew) {
-        const discoveredId = await findExistingVaultGist(token);
+        const discoveredId = await findExistingVaultGist(token, syncCtrl.signal);
+        if (myEpoch !== syncSessionEpoch) return;
         if (discoveredId) {
           gistId = discoveredId;
           if ($("gistIdInput")) $("gistIdInput").value = gistId;
@@ -12753,14 +12871,15 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
               }
             })
           },
-          12e3
+          12e3,
+          syncCtrl.signal
         );
+        if (myEpoch !== syncSessionEpoch) return;
         if (!createRes.ok) {
-          const err = new Error("GitHub create failed");
-          err.httpStatus = createRes.status;
-          throw err;
+          throw buildGitHubHttpError(createRes, "GitHub create failed");
         }
         const createdData = safeJsonParse(await createRes.text());
+        if (myEpoch !== syncSessionEpoch) return;
         if (!createdData || !isValidGitHubGistId(createdData.id)) {
           throw new Error("Unexpected response while creating Gist.");
         }
@@ -12776,11 +12895,11 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
           connectedAccountKey: computeAccountKey(token, gistId),
           lastTokenHint: getTokenHint(token)
         };
+        lastAutoPullTs = Date.now();
         store.state.lastBackupAt = Date.now();
         saveState(false);
         saveSyncConfig();
         if (typeof updateVaultHealthUI === "function") updateVaultHealthUI();
-        isSyncInFlight = false;
         showToast("Created private Cloud Vault! Use Encrypted Pairing Key to link other devices.", "success");
       } else {
         const targetKey = computeAccountKey(token, gistId);
@@ -12804,8 +12923,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
           hasEmptyLocalFinancialData()
         );
         if (shouldLoadCleanly) {
-          await loadRemoteVaultCleanly(token, gistId, sessionOnly);
-          isSyncInFlight = false;
+          await loadRemoteVaultCleanly(token, gistId, sessionOnly, myEpoch, syncCtrl.signal);
         } else {
           const prevSyncConfig = { ...store.syncConfig };
           store.syncConfig = {
@@ -12819,18 +12937,29 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
             lastTokenHint: getTokenHint(token)
           };
           isSyncInFlight = false;
+          if (activeSyncAbortController === syncCtrl) activeSyncAbortController = null;
           const ok = await syncWithCloud(true);
+          if (myEpoch !== syncSessionEpoch) return;
           if (!ok) {
             store.syncConfig = prevSyncConfig;
             saveSyncConfig();
             updateSyncStatusUI("error");
           }
+          return;
         }
       }
     } catch (err) {
+      if (myEpoch !== syncSessionEpoch) return;
+      if (err && err.httpStatus === 401) {
+        handleUnauthorizedTokenError();
+      }
+      const errMsg = sanitizeApiError(err, (err == null ? void 0 : err.httpStatus) || null);
+      updateSyncStatusUI("error", errMsg);
+      showToast(errMsg, "warning");
+    } finally {
       isSyncInFlight = false;
-      updateSyncStatusUI("error");
-      showToast(sanitizeApiError(err, (err == null ? void 0 : err.httpStatus) || null), "warning");
+      if (activeSyncAbortController === syncCtrl) activeSyncAbortController = null;
+      setSyncButtonsBusy(false);
     }
   }
   __name(connectAndSyncGist, "connectAndSyncGist");
@@ -12847,6 +12976,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     }
     if (isSyncInFlight) {
       store.hasPendingCloudPush = true;
+      if (manualNotify) showToast("Sync already in progress \u2014 your latest changes are queued.", "info");
       return false;
     }
     if (store.syncDebounceTimer) {
@@ -12857,6 +12987,9 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       clearTimeout(store.cloudRetryTimer);
       store.cloudRetryTimer = null;
     }
+    const myEpoch = syncSessionEpoch;
+    const syncCtrl = new AbortController();
+    activeSyncAbortController = syncCtrl;
     isSyncInFlight = true;
     updateSyncStatusUI("syncing");
     let syncFailedError = null;
@@ -12877,14 +13010,15 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
             Authorization: "Bearer " + cleanTok
           }
         },
-        12e3
+        12e3,
+        syncCtrl.signal
       );
+      if (myEpoch !== syncSessionEpoch) return false;
       if (!getRes.ok) {
-        const err = new Error("GitHub pull failed");
-        err.httpStatus = getRes.status;
-        throw err;
+        throw buildGitHubHttpError(getRes, "GitHub pull failed");
       }
       const rawText = await getRes.text();
+      if (myEpoch !== syncSessionEpoch) return false;
       if (rawText.length > MAX_REMOTE_VAULT_BYTES) {
         throw new Error("Remote vault exceeds the 5 MB safety limit.");
       }
@@ -12894,7 +13028,8 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
         const fileObj = gistData.files["unispend_pro_vault.json"] || Object.values(gistData.files)[0];
         if (fileObj) {
           if (fileObj.filename) targetFileName = String(fileObj.filename);
-          const fileContent = await readGistFileContent(fileObj);
+          const fileContent = await readGistFileContent(fileObj, syncCtrl.signal);
+          if (myEpoch !== syncSessionEpoch) return false;
           if (typeof fileContent === "string" && fileContent.trim().length > 0) {
             let parsedRemote = null;
             try {
@@ -12902,7 +13037,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
             } catch (_) {
               throw new Error("Remote vault JSON could not be parsed cleanly. Aborted push to protect your cloud backup.");
             }
-            if (!parsedRemote || typeof parsedRemote !== "object") {
+            if (!isValidUniSpendVaultPayload(parsedRemote)) {
               throw new Error("Remote vault payload is invalid. Aborted push to protect your cloud backup.");
             }
             mergeRemoteVaultPayload(parsedRemote, false);
@@ -12929,15 +13064,16 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
           },
           body: JSON.stringify({ files: filesPayload })
         },
-        12e3
+        12e3,
+        syncCtrl.signal
       );
+      if (myEpoch !== syncSessionEpoch) return false;
       if (!patchRes.ok) {
         store.hasPendingCloudPush = true;
-        const err = new Error("GitHub push failed");
-        err.httpStatus = patchRes.status;
-        throw err;
+        throw buildGitHubHttpError(patchRes, "GitHub push failed");
       }
       store.cloudRetryCount = 0;
+      lastAutoPullTs = Date.now();
       store.syncConfig.gistId = cleanId;
       store.syncConfig.gistToken = cleanTok;
       store.syncConfig.gistFileName = "unispend_pro_vault.json";
@@ -12951,32 +13087,39 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       if (manualNotify) showToast(`Synced & backed up (${store.state.expenses.length} expenses)!`, "success");
       return true;
     } catch (e) {
+      if (myEpoch !== syncSessionEpoch) return false;
       syncFailedError = e;
-      updateSyncStatusUI("error");
+      if (e && e.httpStatus === 401) {
+        handleUnauthorizedTokenError();
+      }
+      const errMsg = sanitizeApiError(e, (e == null ? void 0 : e.httpStatus) || null);
+      updateSyncStatusUI("error", errMsg);
       if (isNonRetryableSyncError(e)) {
         store.hasPendingCloudPush = false;
         store.cloudRetryCount = 0;
       }
-      if (manualNotify) {
-        showToast(sanitizeApiError(e, (e == null ? void 0 : e.httpStatus) || null), "warning");
+      if (manualNotify || (e && (e.httpStatus === 401 || e.httpStatus === 429 || e.isRateLimited))) {
+        showToast(errMsg, "warning");
       }
       return false;
     } finally {
       isSyncInFlight = false;
-      if (store.hasPendingCloudPush) {
+      if (activeSyncAbortController === syncCtrl) activeSyncAbortController = null;
+      setSyncButtonsBusy(false);
+      if (myEpoch === syncSessionEpoch && store.hasPendingCloudPush) {
         if (syncFailedError) {
           store.cloudRetryCount = (store.cloudRetryCount || 0) + 1;
           if (store.cloudRetryCount <= 3) {
             const backoffMs = [1500, 4e3, 1e4][store.cloudRetryCount - 1] || 1e4;
             store.cloudRetryTimer = setTimeout(() => {
               store.cloudRetryTimer = null;
-              if (store.hasPendingCloudPush && !isSyncInFlight) syncWithCloud(false);
+              if (myEpoch === syncSessionEpoch && store.hasPendingCloudPush && !isSyncInFlight) syncWithCloud(false);
             }, backoffMs);
           }
         } else {
           if (store.syncDebounceTimer) clearTimeout(store.syncDebounceTimer);
           store.syncDebounceTimer = setTimeout(() => {
-            if (store.hasPendingCloudPush && !isSyncInFlight) syncWithCloud(false);
+            if (myEpoch === syncSessionEpoch && store.hasPendingCloudPush && !isSyncInFlight) syncWithCloud(false);
           }, 300);
         }
       }
@@ -12988,11 +13131,17 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       if (manualNotify) openSyncModal();
       return false;
     }
-    if (isSyncInFlight) return false;
+    if (isSyncInFlight) {
+      if (manualNotify) showToast("Sync already in progress. Please wait a moment.", "info");
+      return false;
+    }
     if (store.syncDebounceTimer) {
       clearTimeout(store.syncDebounceTimer);
       store.syncDebounceTimer = null;
     }
+    const myEpoch = syncSessionEpoch;
+    const syncCtrl = new AbortController();
+    activeSyncAbortController = syncCtrl;
     isSyncInFlight = true;
     updateSyncStatusUI("syncing");
     let pullSucceeded = false;
@@ -13011,25 +13160,28 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
             Authorization: "Bearer " + cleanTok
           }
         },
-        12e3
+        12e3,
+        syncCtrl.signal
       );
+      if (myEpoch !== syncSessionEpoch) return false;
       if (!res.ok) {
-        const err = new Error("GitHub pull failed");
-        err.httpStatus = res.status;
-        throw err;
+        throw buildGitHubHttpError(res, "GitHub pull failed");
       }
       const rawText = await res.text();
+      if (myEpoch !== syncSessionEpoch) return false;
       if (rawText.length > MAX_REMOTE_VAULT_BYTES) {
         throw new Error("Remote vault exceeds the 5 MB safety limit.");
       }
       const data = safeJsonParse(rawText);
       const fileObj = data && data.files && (data.files["unispend_pro_vault.json"] || Object.values(data.files)[0]);
       if (fileObj) {
-        const fileContent = await readGistFileContent(fileObj);
+        const fileContent = await readGistFileContent(fileObj, syncCtrl.signal);
+        if (myEpoch !== syncSessionEpoch) return false;
         if (typeof fileContent === "string" && fileContent.trim().length > 0) {
           const parsed = safeJsonParse(fileContent);
-          if (parsed && typeof parsed === "object") {
+          if (isValidUniSpendVaultPayload(parsed)) {
             mergeRemoteVaultPayload(parsed, manualNotify);
+            lastAutoPullTs = Date.now();
             store.syncConfig.lastSyncedAt = Date.now();
             store.state.lastBackupAt = Date.now();
             saveState(false);
@@ -13042,16 +13194,27 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       }
       if (manualNotify) showToast("Remote Gist did not contain a valid UniSpend vault file.", "warning");
     } catch (e) {
+      if (myEpoch !== syncSessionEpoch) return false;
       pullErrored = true;
-      updateSyncStatusUI("error");
-      if (manualNotify) showToast(sanitizeApiError(e, (e == null ? void 0 : e.httpStatus) || null), "warning");
+      if (e && e.httpStatus === 401) {
+        handleUnauthorizedTokenError();
+      }
+      const errMsg = sanitizeApiError(e, (e == null ? void 0 : e.httpStatus) || null);
+      updateSyncStatusUI("error", errMsg);
+      if (manualNotify || (e && (e.httpStatus === 401 || e.httpStatus === 429 || e.isRateLimited))) {
+        showToast(errMsg, "warning");
+      }
     } finally {
       isSyncInFlight = false;
-      if (!pullSucceeded && !pullErrored) updateSyncStatusUI();
-      if (store.hasPendingCloudPush && !pullErrored) {
-        setTimeout(() => {
-          if (store.hasPendingCloudPush && !isSyncInFlight) syncWithCloud(false);
-        }, 300);
+      if (activeSyncAbortController === syncCtrl) activeSyncAbortController = null;
+      setSyncButtonsBusy(false);
+      if (myEpoch === syncSessionEpoch) {
+        if (!pullSucceeded && !pullErrored) updateSyncStatusUI();
+        if (store.hasPendingCloudPush && !pullErrored) {
+          setTimeout(() => {
+            if (myEpoch === syncSessionEpoch && store.hasPendingCloudPush && !isSyncInFlight) syncWithCloud(false);
+          }, 300);
+        }
       }
     }
     return false;
@@ -13067,10 +13230,24 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
   }
   __name(syncNowManual, "syncNowManual");
   function disconnectCloudSync() {
+    syncSessionEpoch++;
+    if (activeSyncAbortController) {
+      try {
+        activeSyncAbortController.abort();
+      } catch (_) {
+      }
+      activeSyncAbortController = null;
+    }
+    isSyncInFlight = false;
     if (store.syncDebounceTimer) {
       clearTimeout(store.syncDebounceTimer);
       store.syncDebounceTimer = null;
     }
+    if (store.cloudRetryTimer) {
+      clearTimeout(store.cloudRetryTimer);
+      store.cloudRetryTimer = null;
+    }
+    store.cloudRetryCount = 0;
     store.syncConfig = {
       mode: "none",
       gistToken: "",
@@ -13086,6 +13263,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       sessionStorage.removeItem(SESSION_TOKEN_KEY);
     } catch (_) {
     }
+    setSyncButtonsBusy(false);
     saveSyncConfig();
     if ($("gistTokenInput")) $("gistTokenInput").value = "";
     if ($("gistIdInput")) $("gistIdInput").value = "";
@@ -13502,6 +13680,14 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     if (!Array.isArray(store.state.wallet.absorbedOpIds)) store.state.wallet.absorbedOpIds = [];
     if (!Array.isArray(store.state.wallet.transfers)) store.state.wallet.transfers = [];
     if (!Array.isArray(store.state.wallet.history)) store.state.wallet.history = [];
+    store.state.wallet.history = store.state.wallet.history.filter((h) => h && typeof h === "object").slice(0, 30).map((h) => {
+      h.id = sanitizeId(h.id, "WH");
+      h.label = String(h.label || "Wallet Update").slice(0, 120);
+      h.date = isValidISODate(String(h.date || "")) ? String(h.date) : getLocalISODate();
+      h.account = h.account === "bank" ? "bank" : "cash";
+      h.deltaUSD = clampFiniteNumber(h.deltaUSD, { min: -1e9, max: 1e9, fallback: 0 });
+      return h;
+    });
     if (!Array.isArray(store.state.expenses)) store.state.expenses = [];
     store.state.expenses = store.state.expenses.filter((e) => e && typeof e === "object").map((e) => {
       e.id = sanitizeId(e.id, "EXP");
@@ -13518,6 +13704,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     if (!Array.isArray(store.state.recurring)) store.state.recurring = [];
     store.state.recurring = store.state.recurring.filter((r) => r && typeof r === "object").map((r) => {
       r.id = sanitizeId(r.id, "REC");
+      r.title = String(r.title || "Recurring Bill").slice(0, 120);
       r.category = normalizeCategoryName(r.category);
       r.baseUSD = clampFiniteNumber(r.baseUSD, { min: 0, max: 1e9, fallback: 0 });
       r.dueDay = Math.min(31, Math.max(1, parseInt(r.dueDay, 10) || 5));
@@ -13530,6 +13717,8 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     if (!Array.isArray(store.state.incomes)) store.state.incomes = [];
     store.state.incomes = store.state.incomes.filter((i) => i && typeof i === "object").map((i) => {
       i.id = sanitizeId(i.id, "INC");
+      i.title = String(i.title || "Income").slice(0, 120);
+      i.source = String(i.source || "Allowance").slice(0, 80);
       i.baseUSD = clampFiniteNumber(i.baseUSD, { min: 0, max: 1e9, fallback: 0 });
       if (i.account !== "cash" && i.account !== "bank") {
         i.account = String(i.source || "").toLowerCase().includes("tutor") ? "cash" : "bank";
@@ -13540,6 +13729,8 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     if (!Array.isArray(store.state.ious)) store.state.ious = [];
     store.state.ious = store.state.ious.filter((u) => u && typeof u === "object").map((u) => {
       u.id = sanitizeId(u.id, "IOU");
+      u.person = String(u.person || "Classmate").slice(0, 80);
+      u.description = String(u.description || "Shared Bill").slice(0, 140);
       u.baseUSD = clampFiniteNumber(u.baseUSD, { min: 0, max: 1e9, fallback: 0 });
       u.originalBaseUSD = clampFiniteNumber(
         u.originalBaseUSD !== void 0 ? u.originalBaseUSD : u.baseUSD,
@@ -13553,6 +13744,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     if (!Array.isArray(store.state.goals)) store.state.goals = [];
     store.state.goals = store.state.goals.filter((g) => g && typeof g === "object").map((g) => {
       g.id = sanitizeId(g.id, "GOAL");
+      g.title = String(g.title || "Campus Goal").slice(0, 120);
       g.targetUSD = clampFiniteNumber(g.targetUSD, { min: 0.01, max: 1e9, fallback: 100 });
       g.savedUSD = clampFiniteNumber(g.savedUSD, { min: 0, max: g.targetUSD, fallback: 0 });
       return g;
@@ -13562,6 +13754,8 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     }
     store.state.presets = store.state.presets.filter((p) => p && typeof p === "object").map((p) => {
       p.id = sanitizeId(p.id, "PRE");
+      p.label = String(p.label || "Quick Item").slice(0, 60);
+      p.emoji = String(p.emoji || "\u{1F4B8}").slice(0, 12);
       p.category = normalizeCategoryName(p.category);
       p.baseUSD = clampFiniteNumber(p.baseUSD, { min: 0.01, max: 1e9, fallback: 1 });
       const acc = getWalletAccountForPayment(p.payment);
@@ -14883,10 +15077,11 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
       }
       if (document.visibilityState === "visible") {
         refreshMidnightDateIfIdle();
+        if (isPinEnabled() && !appUnlockedInSession) return;
         if (store.syncConfig.mode === "gist" && store.syncConfig.gistToken && store.syncConfig.gistId) {
           if (store.hasPendingCloudPush) {
             syncWithCloud(false);
-          } else {
+          } else if (Date.now() - lastAutoPullTs >= AUTO_PULL_COOLDOWN_MS) {
             pullFromActiveCloud(false);
           }
         }
@@ -14895,6 +15090,7 @@ class="cat-limit-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2
     window.addEventListener("online", () => {
       updateOfflineBanner();
       store.cloudRetryCount = 0;
+      if (isPinEnabled() && !appUnlockedInSession) return;
       if (store.syncConfig.mode === "gist" && store.syncConfig.gistToken && store.syncConfig.gistId) {
         syncWithCloud(false);
       }

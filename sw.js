@@ -1,5 +1,5 @@
 /* UniSpend Pro — Lightweight Network-First Service Worker (GitHub Pages Safe) */
-const CACHE_NAME = 'unispend-pro-v21';
+const CACHE_NAME = 'unispend-pro-v22';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -79,21 +79,20 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for local static PWA assets
+  // Stale-while-revalidate for local static PWA assets (register waitUntil synchronously)
+  const networkFetch = fetch(req).then((res) => {
+    if (res && res.ok) {
+      const copy = res.clone();
+      caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+    }
+    return res;
+  }).catch(() => null);
+
+  event.waitUntil(networkFetch);
   event.respondWith(
     caches.match(req).then((cached) => {
-      const networkFetch = fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      }).catch(() => cached || offlineFallbackResponse());
-      if (cached) {
-        event.waitUntil(networkFetch);
-        return cached;
-      }
-      return networkFetch;
+      if (cached) return cached;
+      return networkFetch.then((res) => res || offlineFallbackResponse());
     })
   );
 });
