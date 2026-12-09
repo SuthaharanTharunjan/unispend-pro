@@ -61,6 +61,27 @@ function main() {
   if (/\b(?:href|src)=["']\/(?!\/)/i.test(headHtml)) {
     throw new Error('Root-relative leading slash path found in <head>; use ./ relative paths for GitHub Pages subpaths');
   }
+  const manifestPath = path.join(ROOT, 'manifest.webmanifest');
+  if (fs.existsSync(manifestPath)) {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    const manifestPaths = [
+      manifest.id,
+      manifest.start_url,
+      manifest.scope,
+      ...(Array.isArray(manifest.icons) ? manifest.icons.map((ic) => ic && ic.src) : []),
+    ].filter((v) => typeof v === 'string');
+    const badManifestPath = manifestPaths.find((p) => p.startsWith('/'));
+    if (badManifestPath) {
+      throw new Error(`Root-relative path "${badManifestPath}" in manifest.webmanifest breaks GitHub Pages subpaths; use ./`);
+    }
+  }
+  if (fs.existsSync(swPath)) {
+    const swSrc = fs.readFileSync(swPath, 'utf8');
+    const precacheMatch = swSrc.match(/PRECACHE_URLS\s*=\s*\[([^\]]*)\]/);
+    if (precacheMatch && /['"]\/(?!\/)/.test(precacheMatch[1])) {
+      throw new Error('Root-relative leading slash path found in sw.js PRECACHE_URLS; use ./ relative paths');
+    }
+  }
 
   // Mirror self-contained index.html + companion PWA assets into dist/
   fs.rmSync(DIST_DIR, { recursive: true, force: true });

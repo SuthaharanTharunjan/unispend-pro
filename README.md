@@ -1,33 +1,51 @@
 # UniSpend Pro
 
-A fast, zero-dependency, single-file personal finance and university expense suite built to run identically when double-clicked locally on your PC, hosted on GitHub Pages, or used on mobile browsers (Brave, Chrome, Safari, Firefox).
+A zero-dependency, single-file personal finance and university expense suite built to run identically when double-clicked locally on your PC (`file://`), hosted statically on GitHub Pages, or installed as a mobile/desktop PWA.
+
+## Repository Structure
+
+```text
+.
+├── index.html                  # Self-contained app (Tailwind CSS, Phosphor icons, Chart.js, & app logic)
+├── manifest.webmanifest        # PWA manifest (relative ./ paths for GitHub Pages subpaths)
+├── sw.js                       # Network-first offline Service Worker (never intercepts GitHub API)
+├── icon.svg                    # Vector app icon
+├── pwa-192x192.png             # Standard PWA icon (192x192)
+├── pwa-512x512.png             # Standard PWA icon (512x512)
+├── pwa-maskable-512x512.png    # Maskable Android/PWA icon (512x512)
+├── apple-touch-icon.png        # iOS home-screen icon
+├── scripts/
+│   └── verify-and-build.mjs    # Validates classic JS syntax, relative paths, & packages dist/
+├── vite.config.ts              # Optional local dev server (base: './')
+├── package.json                # Dev, build/verify, and lint scripts
+└── tsconfig.json               # TypeScript compiler check config
+```
 
 ## Quick Start
 
 ### 1. Open Locally on PC (Zero Setup)
-Just download the repository and **double-click `index.html`**. All styles, Phosphor Duotone icons, Chart.js graphs, and application logic are self-contained inside `index.html` — no server, build step, or local companion files required.
+Download the repository and **double-click `index.html`**. All styles, Phosphor Duotone icons, Chart.js graphs, and application logic are embedded inside `index.html` using classic non-module scripts — no server or build step required.
 
-### 2. Host on GitHub Pages
-1. Push this repository to GitHub (only `index.html` is required at the root).
-2. Go to **Settings → Pages → Build and deployment** and deploy from your main branch root (`/`).
-3. Open your GitHub Pages URL on PC or phone.
+### 2. Host on GitHub Pages (with PWA & Offline Support)
+1. Push the root files (`index.html`, `manifest.webmanifest`, `sw.js`, and the icon files) — or deploy `dist/` produced by `npm run build`.
+2. Go to **Settings → Pages → Build and deployment** and deploy from your branch root (`/`) or `dist/`.
+3. Open your GitHub Pages URL on PC or phone (supports repository subpaths like `username.github.io/repo-name/`).
 
-### 3. Optional Local Dev Server
+### 3. Local Development & Verification
 ```bash
 npm install
 npm run dev      # Serves index.html on http://localhost:3000
-npm run build    # Validates inline CSS/JS and writes dist/index.html
+npm run build    # Validates inline CSS/JS, relative paths, and packages dist/
+npm run lint     # Runs TypeScript verification (tsc --noEmit)
 ```
 
 ## Key Features
 
-- **Dual Live Wallets**: Track **Physical Cash** and **Bank / QR Pay** separately, with ATM transfers, quick top-ups, balance calibration, and an interactive banknote counter.
-- **Magic Bar & 1-Tap Presets**: Log expenses in seconds using natural shorthand or customizable quick-tap chips across university categories.
-- **Interactive Calendar & Charts**: Monthly spend calendar, 14-day zero-spend streak pulse, category doughnut chart, spending trend graph, and budget comparison bars.
-- **Student Hub**: Split group bills with partial IOU settlement, recurring semester bills, income logging, savings goals, and an affordability simulator.
-- **10 Rich Obsidian Dark & Light Themes**: **Obsidian Amethyst** default plus **Obsidian Gold**, **Emerald Pine**, **Midnight Sapphire**, **Glacier Cyan**, **Crimson & Gold**, **Neon Orchid**, **Obsidian Ruby**, **Obsidian Copper**, and **Obsidian Jade** — each with a paired Light Mode, Apple-style optical **Liquid Glass** with crisp, zero-blur theme-synced desktop backdrops (**Fluted Prism**, **Liquid Waves**, **Glass Rings**, **Minimal**) and a **Clear ↔ Tinted** clarity slider on PC (`>= 900px`), ultra-deep pure-matte obsidian cards on mobile (`< 900px`), crisp Phosphor Duotone UI icons, and customizable active campus fees.
-- **Multi-Account GitHub Gist Cloud Sync**:
-  - **Load Cloud Vault (Safe Mode — Default)**: Cleanly loads exact remote balances when linking a new device or switching to a different GitHub API token / Gist ID without mixing local data or overwriting the remote Gist.
-  - **Merge Local + Cloud**: Optional explicit merge with calibrated wallet baseline protection and compact cloud payloads supporting multi-year ledgers (>1 MB truncated Gist auto-fetch & paginated Gist discovery).
-  - **AES-256 Device Pairing Keys** & **Session-Only Token Mode** for shared PCs.
-- **Multi-Year Privacy & Data Shield**: Schema v2 vault format with rolling shadow-backup auto-recovery, live storage & backup health status, PBKDF2-hashed PIN lock, AES-256-GCM encrypted vault backups, CSV import/export, and isolated recovery snapshots.
+- **Dual Live Wallets**: Track **Physical Cash** and **Bank / QR Pay** separately with ATM transfers, quick top-ups, balance calibration, and an interactive banknote counter.
+- **Magic Bar & 1-Tap Presets**: Log expenses quickly using natural shorthand (`"Cafeteria lunch 8.50+3"`) or customizable 1-tap category chips.
+- **Printable Monthly PDF Summary Reports**: Generate print-ready monthly PDF reports or standalone `.html` summaries directly from the Expense Ledger (with PIN-lock print protection and automatic print-buffer cleanup).
+- **Interactive Calendar & Analytics**: Monthly spend calendar, 14-day zero-spend streak pulse, category doughnut chart, spending trend graph, and budget cap comparison bars.
+- **Student Hub**: Group bill splitting with exact minor-unit remainder handling, partial IOU settlement, recurring semester bills, income tracking, savings goals, and an affordability simulator.
+- **10 Obsidian Dark & Light Themes + Liquid Glass**: 10 paired Dark/Light themes with translucent desktop Liquid Glass backdrops (`>= 900px`), crisp matte obsidian mobile layout (`< 900px`), and customizable campus categories.
+- **GitHub Gist Cloud Sync**: Safe **Load Cloud Vault** mode (with confirmation + automatic recovery snapshot), optional **Merge Local + Cloud**, paginated Gist discovery, `truncated: true` auto-fetch, `409 Conflict` merge retry, AES-256 device pairing keys, and session-only PAT mode.
+- **Privacy & Data Shield**: Schema v2 vault with rolling shadow-backup recovery, PBKDF2-hashed PIN lock, AES-256-GCM encrypted JSON exports, CSV formula-safe import/export, and local recovery snapshots.
